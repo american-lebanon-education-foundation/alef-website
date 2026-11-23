@@ -235,6 +235,14 @@ export async function generateMetadata({
                 "Educational resources on Lebanon's political and economic challenges"
               ],
               "areaServed": ["Lebanon", "United States", "Global"],
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "445 Park Avenue, 9th Floor",
+                "addressLocality": "New York",
+                "addressRegion": "NY",
+                "postalCode": "10022",
+                "addressCountry": "US"
+              },
               "sameAs": [
                 "https://twitter.com/usalef",
                 "https://www.facebook.com/usalef",
