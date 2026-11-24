@@ -65,50 +65,8 @@ interface SanityImage {
     alt?: string;
 }
 
-interface SanityTableRow {
-    _key?: string;
-    cells?: string[];
-}
-
-interface SanityTable {
-    rows?: SanityTableRow[];
-}
-
 const portableTextComponents: PortableTextComponents = {
     types: {
-        table: ({ value }: { value: SanityTable }) => {
-            if (!value?.rows || value.rows.length === 0) return null;
-            const [headerRow, ...bodyRows] = value.rows;
-
-            return (
-                <div className="my-10 overflow-x-auto rounded-sm border border-white/10 bg-white/5 backdrop-blur-xs">
-                    <table className="w-full text-left rtl:text-right font-oswald text-base border-collapse">
-                        {headerRow && (
-                            <thead>
-                                <tr className="bg-white/10 border-b border-white/20 text-white font-bold uppercase tracking-wider text-sm md:text-base">
-                                    {headerRow.cells?.map((cell, idx) => (
-                                        <th key={idx} className="p-4 md:p-5 border-r border-white/10 last:border-r-0">
-                                            {cell}
-                                        </th>
-                                    ))}
-                                </tr>
-                            </thead>
-                        )}
-                        <tbody className="divide-y divide-white/10 text-foreground/85">
-                            {bodyRows.map((row, rowIdx) => (
-                                <tr key={row._key || rowIdx} className="hover:bg-white/5 transition-colors">
-                                    {row.cells?.map((cell, cellIdx) => (
-                                        <td key={cellIdx} className="p-4 md:p-5 border-r border-white/10 last:border-r-0 leading-relaxed align-top">
-                                            {cell}
-                                        </td>
-                                    ))}
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            );
-        },
         image: ({ value }: { value: SanityImage }) => {
             if (!value?.asset?._ref) return null;
             return (

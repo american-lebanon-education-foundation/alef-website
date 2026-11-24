@@ -50,9 +50,5 @@ export const blockContentType = defineType({
         }
       ]
     }),
-    defineArrayMember({
-      type: 'table',
-      title: 'Table',
-    }),
   ],
 })
