@@ -151,7 +151,6 @@
     "transparency": "Transparency News",
     "winep": "Washington Institute for Near East Policy",
     "blackhawk": "Blackhawk Partners",
-    "guardians": "Guardians of the Cedars",
     "capitol": "The Capitol Institute",
     "nic": "National Iranian Congress"
   },
@@ -1060,10 +1059,6 @@
         "nic": {
           "name": "National Iranian Congress",
           "description": "National Iranian Congress is a U.S.-based political organization founded in 2013. as an offshoot of his Confederation of Iranian Students (CIS), it is a proponent of regime change in Iran and has drafted a constitution for the future regime."
-        },
-        "guardians": {
-          "name": "Guardians of the Cedars",
-          "description": "Guardians of the Cedars is a patriotic national organization at the service of Lebanon"
         },
         "lpsn": {
           "name": "Lebanese Private Sector Network",

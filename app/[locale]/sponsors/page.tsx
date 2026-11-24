@@ -15,10 +15,6 @@ const sponsors = [
     {
         id: "nic",
         logo: "/ourSponsors/National Iranian Congress.png"
-    },
-    {
-        id: "guardians",
-        logo: "/ourSponsors/Flag_of_the_Guardians_of_the_Cedars.svg.png"
     }
 ];
 
@@ -57,7 +53,7 @@ export default function SponsorsPage() {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
                     {activeSponsors.map((sponsor) => (
                         <div
                             key={sponsor.id}

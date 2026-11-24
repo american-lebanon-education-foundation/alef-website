@@ -151,7 +151,6 @@
     "transparency": "Transparency News",
     "winep": "Washington Institute for Near East Policy",
     "blackhawk": "Blackhawk Partners",
-    "guardians": "Gardiens des Cèdres",
     "capitol": "L'Institut du Capitole",
     "nic": "Congrès National Iranien"
   },
@@ -1060,10 +1059,6 @@
         "nic": {
           "name": "National Iranian Congress",
           "description": "National Iranian Congress est une organisation politique basée aux États-Unis, fondée en 2013. En tant que branche de sa Confédération des étudiants iraniens (CIS), il est partisan d'un changement de régime en Iran et a rédigé une constitution pour le futur régime."
-        },
-        "guardians": {
-          "name": "Gardiens du Cèdre (Guardians of the Cedars)",
-          "description": "Gardiens du Cèdre est une organisation nationale patriotique au service du Liban."
         },
         "lpsn": {
           "name": "Réseau du Secteur Privé Libanais (Lebanese Private Sector Network)",
