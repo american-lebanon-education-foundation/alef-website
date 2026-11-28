@@ -104,7 +104,28 @@ const portableTextComponents: PortableTextComponents = {
         ),
     },
     list: {
-        bullet: ({ children }: { children?: ReactNode }) => <ul className="list-disc list-inside mb-8 space-y-4">{children}</ul>,
+        bullet: ({ children }: { children?: ReactNode }) => (
+            <ul className="list-disc list-outside pl-6 rtl:pl-0 rtl:pr-6 mb-8 space-y-4 font-oswald text-lg md:text-xl text-foreground/80 leading-relaxed">
+                {children}
+            </ul>
+        ),
+        number: ({ children }: { children?: ReactNode }) => (
+            <ol className="list-decimal list-outside pl-6 rtl:pl-0 rtl:pr-6 mb-8 space-y-4 font-oswald text-lg md:text-xl text-foreground/80 leading-relaxed">
+                {children}
+            </ol>
+        ),
+    },
+    listItem: {
+        bullet: ({ children }: { children?: ReactNode }) => (
+            <li className="font-oswald text-lg md:text-xl text-foreground/80 leading-relaxed pl-2 rtl:pl-0 rtl:pr-2">
+                {children}
+            </li>
+        ),
+        number: ({ children }: { children?: ReactNode }) => (
+            <li className="font-oswald text-lg md:text-xl text-foreground/80 leading-relaxed pl-2 rtl:pl-0 rtl:pr-2">
+                {children}
+            </li>
+        ),
     },
     marks: {
         link: ({ children, value }: { children: ReactNode; value?: { href?: string } }) => (
@@ -253,7 +274,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 }
 
                 {/* Article Body */}
-                <article className="mb-24">
+                <article className="mb-24 font-oswald">
                     <ArticleProgressClient>
                         <PortableText value={post.body} components={portableTextComponents} />
                     </ArticleProgressClient>
