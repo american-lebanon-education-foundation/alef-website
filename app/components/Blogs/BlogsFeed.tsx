@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { Link } from "@/i18n/routing";
+import Image from "next/image";
 import SkeletonImage from "../CommonCom/SkeletonImage";
 import { ArrowRight, User, ChevronLeft, ChevronRight, Sparkles, Flame } from "lucide-react";
 import FilterBar from "../CommonCom/FilterBar";
@@ -24,12 +25,23 @@ interface Sanityblog {
     author?: {
         name: string;
         discloseName?: boolean;
+        position?: string;
         image?: {
             asset: {
                 _ref: string;
             };
         };
     };
+}
+
+function isAlefTeamAuthor(author?: { name?: string | null; position?: string | null; discloseName?: boolean } | null): boolean {
+    if (!author) return true;
+    const name = author.name?.trim().toLowerCase();
+    const position = author.position?.trim().toLowerCase();
+    if (!name && !position) return true;
+    if (name && (name.includes('alef') || name === 'team' || name === 'alef team')) return true;
+    if (position && (position.includes('alef') || position === 'team' || position === 'alef team')) return true;
+    return false;
 }
 
 interface BlogsFeedProps {
@@ -66,7 +78,10 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
     const filteredBlogs = useMemo(() => {
         return baseBlogs.filter(blog => {
             const blogYear = blog.publishedAt ? new Date(blog.publishedAt).getFullYear().toString() : "N/A";
-            const blogAuthor = blog.author?.discloseName ? blog.author.name : t('anonymous');
+            const isAlef = isAlefTeamAuthor(blog.author);
+            const blogAuthor = isAlef
+                ? (blog.author?.name || t('alefTeam'))
+                : (blog.author?.discloseName ? blog.author.name : t('anonymous'));
 
             const matchesYear = filter === "All" || blogYear === filter;
             const matchesSearch = blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -192,10 +207,20 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
                                             <div className="relative w-8 h-8 rounded-full overflow-hidden ring-2 ring-red/30">
                                                 <SkeletonImage
                                                     src={urlFor(blog.author.image).width(64).height(64).url()}
-                                                    alt={blog.author.discloseName === true ? (blog.author.name || 'Author') : 'Author'}
+                                                    alt={isAlefTeamAuthor(blog.author) ? (blog.author?.name || t('alefTeam')) : (blog.author.discloseName === true ? (blog.author.name || 'Author') : 'Author')}
                                                     fill
                                                     className="object-cover"
                                                     unoptimized
+                                                />
+                                            </div>
+                                        ) : isAlefTeamAuthor(blog.author) ? (
+                                            <div className="relative w-8 h-8 rounded-full bg-white/5 flex items-center justify-center ring-2 ring-red/30 p-1 overflow-hidden">
+                                                <Image
+                                                    src="/home/logo.webp"
+                                                    alt="ALEF Logo"
+                                                    width={24}
+                                                    height={24}
+                                                    className="object-contain max-w-[20px] max-h-[20px]"
                                                 />
                                             </div>
                                         ) : (
@@ -204,7 +229,12 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
                                             </div>
                                         )}
                                         <span className="font-oswald text-sm text-white/60">
-                                            {highlightText(blog.author?.discloseName === true ? (blog.author?.name || t('anonymous')) : '★★★★★★', searchQuery)}
+                                            {highlightText(
+                                                isAlefTeamAuthor(blog.author)
+                                                    ? (blog.author?.name || t('alefTeam'))
+                                                    : (blog.author?.discloseName === true ? (blog.author?.name || t('anonymous')) : '★★★★★★'),
+                                                searchQuery
+                                            )}
                                         </span>
                                     </div>
 

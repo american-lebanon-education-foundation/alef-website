@@ -9,6 +9,17 @@ import ArticleProgressClient from './ArticleProgressClient';
 import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
 import { ReactNode } from 'react';
+import Image from 'next/image';
+
+function isAlefTeamAuthor(author?: { name?: string | null; position?: string | null; discloseName?: boolean } | null): boolean {
+    if (!author) return true;
+    const name = author.name?.trim().toLowerCase();
+    const position = author.position?.trim().toLowerCase();
+    if (!name && !position) return true;
+    if (name && (name.includes('alef') || name === 'team' || name === 'alef team')) return true;
+    if (position && (position.includes('alef') || position === 'team' || position === 'alef team')) return true;
+    return false;
+}
 
 export const revalidate = 60;
 
@@ -166,6 +177,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         notFound();
     }
 
+    const isAlef = isAlefTeamAuthor(post.author);
+    const authorDisplayName = isAlef
+        ? (post.author?.discloseName && post.author?.name ? post.author.name : t('alefTeam'))
+        : (post.author?.discloseName === true ? (post.author?.name || t('alefAnalysts')) : '★★★★★★');
+    const authorSubline = isAlef
+        ? (post.author?.position && !post.author.position.toLowerCase().includes('alef team')
+            ? post.author.position
+            : t('alefAnalysts'))
+        : (post.author?.position || t('alefTeam'));
+
     const blogSchema = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -174,8 +195,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         "datePublished": post.publishedAt || post._createdAt,
         "dateModified": post._updatedAt || post.publishedAt,
         "author": {
-            "@type": "Person",
-            "name": post.author?.discloseName !== false ? (post.author?.name || "ALEF Expert") : "ALEF Expert"
+            "@type": isAlef ? "Organization" : "Person",
+            "name": isAlef ? "American Lebanon Education Foundation (ALEF)" : (post.author?.discloseName !== false ? (post.author?.name || "ALEF Expert") : "ALEF Expert")
         },
         "publisher": {
             "@type": "Organization",
@@ -220,10 +241,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             <div className="relative w-14 h-14 rounded-full overflow-hidden ring-2 ring-red/20">
                                 <SkeletonImage
                                     src={urlFor(post.author.image).width(128).height(128).url()}
-                                    alt={post.author.discloseName === true ? post.author.name : 'Author'}
+                                    alt={authorDisplayName}
                                     fill
                                     className="object-cover"
                                     unoptimized
+                                />
+                            </div>
+                        ) : isAlef ? (
+                            <div className="relative w-14 h-14 rounded-full bg-foreground/5 flex items-center justify-center ring-2 ring-red/30 p-2 overflow-hidden shadow-sm">
+                                <Image
+                                    src="/home/logo.webp"
+                                    alt="ALEF Logo"
+                                    width={44}
+                                    height={44}
+                                    className="object-contain w-auto h-auto max-w-[38px] max-h-[38px]"
                                 />
                             </div>
                         ) : (
@@ -233,9 +264,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         )}
                         <div>
                             <p className="font-oswald text-foreground font-medium uppercase tracking-wider">
-                                {post.author?.discloseName === true ? (post.author?.name || t('alefAnalysts')) : '★★★★★★'}
+                                {authorDisplayName}
                             </p>
-                            <p className="font-oswald text-foreground/40 text-xs uppercase tracking-widest">{post.author?.position || t('alefTeam')}</p>
+                            <p className="font-oswald text-foreground/40 text-xs uppercase tracking-widest">{authorSubline}</p>
                         </div>
                     </div>
 

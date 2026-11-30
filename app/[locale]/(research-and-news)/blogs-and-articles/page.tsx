@@ -22,7 +22,8 @@ export default async function BlogsPage() {
       author->{
         "name": coalesce(name[$locale], name.en, name),
         discloseName,
-        image
+        image,
+        "position": coalesce(position[$locale], position.en, position)
       }
     }
   `;
