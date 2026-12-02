@@ -56,14 +56,24 @@ const MemberCard = ({ member, searchQuery }: { member: Member; searchQuery: stri
             <div className="absolute inset-0 bg-blue/90 opacity-0 lg:group-hover:opacity-90 transition-opacity duration-500 mix-blend-multiply hidden lg:block" />
 
             {/* Content Container */}
-            <div className="absolute bottom-0 left-0 w-full p-6 text-white z-10">
+            <div className="absolute bottom-0 left-0 w-full p-4 sm:p-5 text-white z-10">
                 {/* Name/State Container */}
                 <div className="transform transition-transform duration-500 lg:group-hover:-translate-y-1">
-                    <div className="flex items-center gap-3 mb-2">
-                        <h3 className={`${isArabicName ? 'font-oswald text-2xl' : 'font-bebas text-3xl tracking-wide'} drop-shadow-md`}>
+                    <div className="flex items-center gap-2 mb-2">
+                        <h3
+                            className={`${
+                                isArabicName
+                                    ? 'font-oswald text-lg sm:text-xl'
+                                    : member.name.length >= 18
+                                        ? 'font-bebas text-xl sm:text-[22px] tracking-wide'
+                                        : member.name.length >= 14
+                                            ? 'font-bebas text-2xl sm:text-[26px] tracking-wide'
+                                            : 'font-bebas text-2xl sm:text-3xl tracking-wide'
+                            } whitespace-nowrap drop-shadow-md leading-none`}
+                        >
                             {highlightText(member.name, searchQuery)}
                         </h3>
-                        <span className={`bg-red text-white text-[10px] font-bold px-2 py-0.5 rounded font-oswald shadow-sm border border-red/50 ${isArabicName ? '' : 'tracking-widest'}`}>{member.state}</span>
+                        <span className={`shrink-0 bg-red text-white text-[10px] font-bold px-2 py-0.5 rounded font-oswald shadow-sm border border-red/50 ${isArabicName ? '' : 'tracking-widest'}`}>{member.state}</span>
                     </div>
                 </div>
 

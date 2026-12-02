@@ -1239,20 +1239,6 @@
           "contact": "https://risch.senate.gov/public/index.cfm/email"
         },
         {
-          "name": "Joe Wilson",
-          "state": "SC",
-          "desc": "Presidente del Subcomité sobre el Medio Oriente y el Comité de Servicios Armados de la Cámara",
-          "img": "Joe Wilson.jpg",
-          "contact": "https://joewilson.house.gov/contact/email-me"
-        },
-        {
-          "name": "Darin Lahood",
-          "state": "IL",
-          "desc": "Copresidente del Grupo de Amistad Bipartidista EE. UU.-Líbano.",
-          "img": "Darin Lahood.jpg",
-          "contact": "https://lahood.house.gov/contact"
-        },
-        {
           "name": "James Lankford",
           "state": "OK",
           "desc": "Copresidente del Grupo Bipartidista de los Acuerdos de Abraham en el Senado.",
@@ -1260,22 +1246,8 @@
           "contact": "https://lankford.senate.gov/contact/email"
         },
         {
-          "name": "Joni Ernst",
-          "state": "IA",
-          "desc": "Copresidenta del Grupo Bipartidista de los Acuerdos de Abraham en el Senado,",
-          "img": "Joni Ernst.jpg",
-          "contact": "https://ernst.senate.gov/content/contact-joni"
-        },
-        {
-          "name": "Lindsey Graham",
-          "state": "SC",
-          "desc": "Comité de Asignaciones del Senado.",
-          "img": "Lindsey Graham.jpg",
-          "contact": "https://lgraham.senate.gov/public/index.cfm/e-mail-senator-graham"
-        },
-        {
           "name": "Tom Cotton",
-          "state": "AZ",
+          "state": "AR",
           "desc": "Seguridad nacional y política exterior.",
           "img": "Tom Cotton.jpg",
           "contact": "https://cotton.senate.gov/contact"
@@ -1295,13 +1267,6 @@
           "contact": "https://wicker.senate.gov/public/index.cfm/contact"
         },
         {
-          "name": "Steve Daines",
-          "state": "MT",
-          "desc": "Miembro del Comité de Relaciones Exteriores del Senado con experiencia directa en Hezbollah",
-          "img": "Steve Daines.jpg",
-          "contact": "https://daines.senate.gov/contact"
-        },
-        {
           "name": "Rick Scott",
           "state": "FL",
           "desc": "Opositor vocal de Irán y su representante terrorista Hezbollah.",
@@ -1314,6 +1279,34 @@
           "desc": "Opositor vocal de Irán y su representante terrorista Hezbollah.",
           "img": "Ted Cruz.jpg",
           "contact": "https://cruz.senate.gov/contact/write-ted"
+        },
+        {
+          "name": "David McCormick",
+          "state": "PA",
+          "desc": "Miembro del Comité de Relaciones Exteriores del Senado.",
+          "img": "dave mc cormick.jpg",
+          "contact": "https://mccormick.senate.gov/contact"
+        },
+        {
+          "name": "John R. Curtis",
+          "state": "UT",
+          "desc": "Patrocinador de la ley No Hezbollah en Nuestro Hemisferio.",
+          "img": "John R. Curtis.jpg",
+          "contact": "https://www.curtis.senate.gov/contact/"
+        },
+        {
+          "name": "Bill Hagerty",
+          "state": "TN",
+          "desc": "Presidente del Subcomité de Relaciones Exteriores del Senado sobre la gestión del Departamento de Estado y USAID.",
+          "img": "Bill Hagerty.jpg",
+          "contact": "https://www.hagerty.senate.gov/email-me/"
+        },
+        {
+          "name": "Mike Lee",
+          "state": "UT",
+          "desc": "Miembro del Subcomité de Relaciones Exteriores del Senado sobre el Cercano Oriente, Asia del Sur, Asia Central y el contraterrorismo.",
+          "img": "Mike Lee.jpg",
+          "contact": "https://www.lee.senate.gov/public/index.cfm/contact"
         }
       ],
       "senate_democrats": [
@@ -1344,57 +1337,57 @@
           "desc": "Ex analista de la CIA con experiencia en el Medio Oriente y miembro del Comité de Servicios Armados del Senado",
           "img": "Elissa Slotkin.jpg",
           "contact": "https://slotkin.senate.gov/contact"
+        },
+        {
+          "name": "Jacky Rosen",
+          "state": "NV",
+          "desc": "Co-lideró la Ley bipartidista No Hezbollah en Nuestro Hemisferio para contrarrestar las operaciones de Hezbollah en América Latina",
+          "img": "jacky rosen.jpg",
+          "contact": "https://rosen.senate.gov/email-jacky"
+        },
+        {
+          "name": "Chris Van Hollen",
+          "state": "MD",
+          "desc": "Miembro de mayor rango del Subcomité de Relaciones Exteriores del Senado sobre la gestión del Departamento de Estado y USAID.",
+          "img": "Chris Van Hollen.jpg",
+          "contact": "https://www.vanhollen.senate.gov/contact/email"
+        },
+        {
+          "name": "Tim Kaine",
+          "state": "VA",
+          "desc": "Miembro del Subcomité de Relaciones Exteriores del Senado sobre el Cercano Oriente, Asia del Sur, Asia Central y el contraterrorismo.",
+          "img": "Tim Kaine.jpg",
+          "contact": "https://www.kaine.senate.gov/contact"
+        },
+        {
+          "name": "Christopher Murphy",
+          "state": "CT",
+          "desc": "Miembro del Subcomité de Relaciones Exteriores del Senado sobre el Cercano Oriente, Asia del Sur, Asia Central y el contraterrorismo.",
+          "img": "Christopher Murphy.jpg",
+          "contact": "https://www.murphy.senate.gov/contact"
+        },
+        {
+          "name": "Cory A. Booker",
+          "state": "NJ",
+          "desc": "Miembro del Subcomité de Relaciones Exteriores del Senado sobre el Cercano Oriente, Asia del Sur, Asia Central y el contraterrorismo.",
+          "img": "Cory A. Booker.jpg",
+          "contact": "https://www.booker.senate.gov/?p=contact"
+        },
+        {
+          "name": "Christopher A. Coons",
+          "state": "DE",
+          "desc": "Miembro del Comité de Relaciones Exteriores del Senado.",
+          "img": "Christopher A. Coons.jpg",
+          "contact": "https://www.coons.senate.gov/contact"
         }
       ],
       "house_republicans": [
-        {
-          "name": "Michael McCaul",
-          "state": "TX",
-          "desc": "Presidente del Comité de Asuntos Exteriores de la Cámara",
-          "img": "Michael McCaul.jpg",
-          "contact": "https://mccaul.house.gov/contact"
-        },
-        {
-          "name": "Mike Lawler",
-          "state": "NY",
-          "desc": "Presidente del Subcomité de Asuntos Exteriores de la Cámara sobre el Medio Oriente y África del Norte,",
-          "img": "Mike Lawler.jpg",
-          "contact": "https://lawler.house.gov/contact"
-        },
-        {
-          "name": "Zach Nunn",
-          "state": "IA",
-          "desc": "Presidente del Grupo de Trabajo de Seguridad Nacional Republicano",
-          "img": "zach nunn.jpg",
-          "contact": "https://nunn.house.gov/contact/email-zach"
-        },
-        {
-          "name": "Dave McCormick",
-          "state": "PA",
-          "desc": "Presidente del Subcomité de Contraterrorismo",
-          "img": "dave mc cormick.jpg",
-          "contact": "https://mccormick.senate.gov/contact"
-        },
-        {
-          "name": "Darrell Issa",
-          "state": "CA",
-          "desc": "Vicepresidente del Comité de Asuntos Exteriores de la Cámara",
-          "img": "darrell issa.jpg",
-          "contact": "https://issa.house.gov/contact"
-        },
         {
           "name": "Joe Wilson",
           "state": "SC",
           "desc": "Miembro del Comité de Asuntos Exteriores de la Cámara",
           "img": "Joe Wilson.jpg",
           "contact": "https://joewilson.house.gov/contact/email-me"
-        },
-        {
-          "name": "Don Bacon",
-          "state": "IL",
-          "desc": "Sirve en el Comité de Servicios Armados de la Cámara y el Comité Selecto Permanente de Inteligencia de la Cámara",
-          "img": "Don Bacon.jpg",
-          "contact": "https://bacon.house.gov/contact"
         },
         {
           "name": "Mark Messmer",
@@ -1404,9 +1397,9 @@
           "contact": "https://messmer.house.gov/contact"
         },
         {
-          "name": "Brian Mast",
+          "name": "Brian J. Mast",
           "state": "FL",
-          "desc": "Sirve en el Comité de Asuntos Exteriores de la Cámara",
+          "desc": "Presidente del Comité de Asuntos Exteriores de la Cámara",
           "img": "Brian Mast.jpg",
           "contact": "https://mast.house.gov/email"
         },
@@ -1437,6 +1430,34 @@
           "desc": "Legislación de la Ley PAGER",
           "img": "Greg Steube.jpg",
           "contact": "https://steube.house.gov/contact/"
+        },
+        {
+          "name": "Darin LaHood",
+          "state": "IL",
+          "desc": "Copresidente del Grupo de Amistad Bipartidista EE. UU.-Líbano.",
+          "img": "Darin Lahood.jpg",
+          "contact": "https://lahood.house.gov/contact"
+        },
+        {
+          "name": "Abraham J. Hamadeh",
+          "state": "AZ",
+          "desc": "Copatrocinador de la ley No Hezbollah en Nuestro Hemisferio.",
+          "img": "Abraham J. Hamadeh.jpg",
+          "contact": "https://hamadeh.house.gov/contact"
+        },
+        {
+          "name": "Keith Self",
+          "state": "TX",
+          "desc": "Patrocinador de la Ley de Revisión del Alivio de Sanciones a Irán. Presidente del Subcomité de Asuntos Exteriores de la Cámara sobre Europa.",
+          "img": "Keith Self.jpg",
+          "contact": "https://keithself.house.gov/contact"
+        },
+        {
+          "name": "Tim Burchett",
+          "state": "TN",
+          "desc": "Miembro del Subcomité de Asuntos Exteriores de la Cámara sobre el Medio Oriente y África del Norte.",
+          "img": "Tim Burchett.jpg",
+          "contact": "https://burchett.house.gov/contact"
         }
       ],
       "house_democrats": [
@@ -1469,13 +1490,6 @@
           "contact": "https://dondavis.house.gov/contact"
         },
         {
-          "name": "Jacky Rosen",
-          "state": "NV",
-          "desc": "Co-lideró la Ley bipartidista No Hezbollah en Nuestro Hemisferio para contrarrestar las operaciones de Hezbollah en América Latina",
-          "img": "jacky rosen.jpg",
-          "contact": "https://rosen.senate.gov/email-jacky"
-        },
-        {
           "name": "Jimmy Panetta",
           "state": "CA",
           "desc": "Hijo del ex Secretario de Defensa Leon Panetta. Experto en diplomacia del Medio Oriente",
@@ -1495,6 +1509,27 @@
           "desc": "Miembro del Comité de Asuntos Exteriores de la Cámara, uno de los principales demócratas, influyendo en la política exterior de EE. UU.,",
           "img": "Gregory meeks.jpg",
           "contact": "https://meeks.house.gov/contact"
+        },
+        {
+          "name": "Debbie Dingell",
+          "state": "MI",
+          "desc": "Copresidenta del Grupo de Amistad Bipartidista EE. UU.-Líbano.",
+          "img": "Debbie Dingell.jpg",
+          "contact": "https://debbiedingell.house.gov/contact/default.aspx"
+        },
+        {
+          "name": "Jared Moskowitz",
+          "state": "FL",
+          "desc": "Miembro de mayor rango del Subcomité de Asuntos Exteriores de la Cámara sobre el Medio Oriente y África del Norte.",
+          "img": "Jared Moskowitz.jpg",
+          "contact": "https://moskowitz.house.gov/contact"
+        },
+        {
+          "name": "William R. Keating",
+          "state": "MA",
+          "desc": "Miembro del Subcomité de Asuntos Exteriores de la Cámara sobre el Medio Oriente y África del Norte.",
+          "img": "William R. Keating.jpg",
+          "contact": "https://keating.house.gov/contact"
         }
       ]
     }

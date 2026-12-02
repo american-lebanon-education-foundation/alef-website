@@ -1245,20 +1245,6 @@
           "contact": "https://risch.senate.gov/public/index.cfm/email"
         },
         {
-          "name": "Joe Wilson",
-          "state": "SC",
-          "desc": "Chair of the Subcommittee on the Middle East & House Armed Services Committee",
-          "img": "Joe Wilson.jpg",
-          "contact": "https://joewilson.house.gov/contact/email-me"
-        },
-        {
-          "name": "Darin Lahood",
-          "state": "IL",
-          "desc": "Co-chair of the bipartisan U.S.-Lebanon Friendship Caucus.",
-          "img": "Darin Lahood.jpg",
-          "contact": "https://lahood.house.gov/contact"
-        },
-        {
           "name": "James Lankford",
           "state": "OK",
           "desc": "Co-chair of the bipartisan Senate Abraham Accords Caucus.",
@@ -1266,22 +1252,8 @@
           "contact": "https://lankford.senate.gov/contact/email"
         },
         {
-          "name": "Joni Ernst",
-          "state": "IA",
-          "desc": "Co-chair of the bipartisan Senate Abraham Accords Caucus,",
-          "img": "Joni Ernst.jpg",
-          "contact": "https://ernst.senate.gov/content/contact-joni"
-        },
-        {
-          "name": "Lindsey Graham",
-          "state": "SC",
-          "desc": "Senate Appropriations Committee.",
-          "img": "Lindsey Graham.jpg",
-          "contact": "https://lgraham.senate.gov/public/index.cfm/e-mail-senator-graham"
-        },
-        {
           "name": "Tom Cotton",
-          "state": "AZ",
+          "state": "AR",
           "desc": "National security and foreign policy.",
           "img": "Tom Cotton.jpg",
           "contact": "https://cotton.senate.gov/contact"
@@ -1301,13 +1273,6 @@
           "contact": "https://wicker.senate.gov/public/index.cfm/contact"
         },
         {
-          "name": "Steve Daines",
-          "state": "MT",
-          "desc": "Member of the Senate Foreign Relations Committee with firsthand experience dealing with Hezbollah",
-          "img": "Steve Daines.jpg",
-          "contact": "https://daines.senate.gov/contact"
-        },
-        {
           "name": "Rick Scott",
           "state": "FL",
           "desc": "Vocal opponent of Iran and its terrorist proxy Hezbollah.",
@@ -1320,6 +1285,34 @@
           "desc": "Vocal opponent of Iran and its terrorist proxy Hezbollah.",
           "img": "Ted Cruz.jpg",
           "contact": "https://cruz.senate.gov/contact/write-ted"
+        },
+        {
+          "name": "David McCormick",
+          "state": "PA",
+          "desc": "Member of the Senate Foreign Relations Committee.",
+          "img": "dave mc cormick.jpg",
+          "contact": "https://mccormick.senate.gov/contact"
+        },
+        {
+          "name": "John R. Curtis",
+          "state": "UT",
+          "desc": "Sponsor of the No Hezbollah In Our Hemisphere Act.",
+          "img": "John R. Curtis.jpg",
+          "contact": "https://www.curtis.senate.gov/contact/"
+        },
+        {
+          "name": "Bill Hagerty",
+          "state": "TN",
+          "desc": "Chairman of the Senate Foreign Relations Subcommittee on State Department and USAID Management.",
+          "img": "Bill Hagerty.jpg",
+          "contact": "https://www.hagerty.senate.gov/email-me/"
+        },
+        {
+          "name": "Mike Lee",
+          "state": "UT",
+          "desc": "Member of the Senate Foreign Relations Subcommittee on Near East, South Asia, Central Asia, and Counterterrorism.",
+          "img": "Mike Lee.jpg",
+          "contact": "https://www.lee.senate.gov/public/index.cfm/contact"
         }
       ],
       "senate_democrats": [
@@ -1350,57 +1343,57 @@
           "desc": "Former CIA analyst with Middle East experience and member of the Senate Armed Services Committee",
           "img": "Elissa Slotkin.jpg",
           "contact": "https://slotkin.senate.gov/contact"
+        },
+        {
+          "name": "Jacky Rosen",
+          "state": "NV",
+          "desc": "Co-led the bipartisan No Hezbollah in Our Hemisphere Act to counter Hezbollah's operations in Latin America",
+          "img": "jacky rosen.jpg",
+          "contact": "https://rosen.senate.gov/email-jacky"
+        },
+        {
+          "name": "Chris Van Hollen",
+          "state": "MD",
+          "desc": "Ranking Member of the Senate Foreign Relations Subcommittee on State Department and USAID Management.",
+          "img": "Chris Van Hollen.jpg",
+          "contact": "https://www.vanhollen.senate.gov/contact/email"
+        },
+        {
+          "name": "Tim Kaine",
+          "state": "VA",
+          "desc": "Member of the Senate Foreign Relations Subcommittee on Near East, South Asia, Central Asia, and Counterterrorism.",
+          "img": "Tim Kaine.jpg",
+          "contact": "https://www.kaine.senate.gov/contact"
+        },
+        {
+          "name": "Christopher Murphy",
+          "state": "CT",
+          "desc": "Member of the Senate Foreign Relations Subcommittee on Near East, South Asia, Central Asia, and Counterterrorism.",
+          "img": "Christopher Murphy.jpg",
+          "contact": "https://www.murphy.senate.gov/contact"
+        },
+        {
+          "name": "Cory A. Booker",
+          "state": "NJ",
+          "desc": "Member of the Senate Foreign Relations Subcommittee on Near East, South Asia, Central Asia, and Counterterrorism.",
+          "img": "Cory A. Booker.jpg",
+          "contact": "https://www.booker.senate.gov/?p=contact"
+        },
+        {
+          "name": "Christopher A. Coons",
+          "state": "DE",
+          "desc": "Member of the Senate Foreign Relations Committee.",
+          "img": "Christopher A. Coons.jpg",
+          "contact": "https://www.coons.senate.gov/contact"
         }
       ],
       "house_republicans": [
-        {
-          "name": "Michael McCaul",
-          "state": "TX",
-          "desc": "Chairman of the House Foreign Affairs Committee",
-          "img": "Michael McCaul.jpg",
-          "contact": "https://mccaul.house.gov/contact"
-        },
-        {
-          "name": "Mike Lawler",
-          "state": "NY",
-          "desc": "Chair of the House Foreign Affairs Subcommittee on the Middle East and North Africa,",
-          "img": "Mike Lawler.jpg",
-          "contact": "https://lawler.house.gov/contact"
-        },
-        {
-          "name": "Zach Nunn",
-          "state": "IA",
-          "desc": "Chair of the Republican National Security Task Force",
-          "img": "zach nunn.jpg",
-          "contact": "https://nunn.house.gov/contact/email-zach"
-        },
-        {
-          "name": "Dave McCormick",
-          "state": "PA",
-          "desc": "Chairman of the Subcommittee on Counterterrorism",
-          "img": "dave mc cormick.jpg",
-          "contact": "https://mccormick.senate.gov/contact"
-        },
-        {
-          "name": "Darrell Issa",
-          "state": "CA",
-          "desc": "Vice Chair of the House Foreign Affairs Committee",
-          "img": "darrell issa.jpg",
-          "contact": "https://issa.house.gov/contact"
-        },
         {
           "name": "Joe Wilson",
           "state": "SC",
           "desc": "Member of House Foreign Affairs Committee",
           "img": "Joe Wilson.jpg",
           "contact": "https://joewilson.house.gov/contact/email-me"
-        },
-        {
-          "name": "Don Bacon",
-          "state": "IL",
-          "desc": "Serves on the House Armed Services Committee and House Permanent Select Committee on Intelligence",
-          "img": "Don Bacon.jpg",
-          "contact": "https://bacon.house.gov/contact"
         },
         {
           "name": "Mark Messmer",
@@ -1410,9 +1403,9 @@
           "contact": "https://messmer.house.gov/contact"
         },
         {
-          "name": "Brian Mast",
+          "name": "Brian J. Mast",
           "state": "FL",
-          "desc": "Serves on the House Foreign Affairs Committee",
+          "desc": "Chairman of the House Foreign Affairs Committee.",
           "img": "Brian Mast.jpg",
           "contact": "https://mast.house.gov/email"
         },
@@ -1443,6 +1436,34 @@
           "desc": "PAGER Act Legislation",
           "img": "Greg Steube.jpg",
           "contact": "https://steube.house.gov/contact/"
+        },
+        {
+          "name": "Darin LaHood",
+          "state": "IL",
+          "desc": "Co-chair of the bipartisan U.S.-Lebanon Friendship Caucus.",
+          "img": "Darin Lahood.jpg",
+          "contact": "https://lahood.house.gov/contact"
+        },
+        {
+          "name": "Abraham J. Hamadeh",
+          "state": "AZ",
+          "desc": "Cosponsor of the No Hezbollah In Our Hemisphere Act.",
+          "img": "Abraham J. Hamadeh.jpg",
+          "contact": "https://hamadeh.house.gov/contact"
+        },
+        {
+          "name": "Keith Self",
+          "state": "TX",
+          "desc": "Sponsor of the Iran Sanctions Relief Review Act. Chair of the House Foreign Affairs Subcommittee on Europe.",
+          "img": "Keith Self.jpg",
+          "contact": "https://keithself.house.gov/contact"
+        },
+        {
+          "name": "Tim Burchett",
+          "state": "TN",
+          "desc": "Member of the House Foreign Affairs Subcommittee on the Middle East and North Africa.",
+          "img": "Tim Burchett.jpg",
+          "contact": "https://burchett.house.gov/contact"
         }
       ],
       "house_democrats": [
@@ -1475,13 +1496,6 @@
           "contact": "https://dondavis.house.gov/contact"
         },
         {
-          "name": "Jacky Rosen",
-          "state": "NV",
-          "desc": "Co-led the bipartisan No Hezbollah in Our Hemisphere Act to counter Hezbollah's operations in Latin America",
-          "img": "jacky rosen.jpg",
-          "contact": "https://rosen.senate.gov/email-jacky"
-        },
-        {
           "name": "Jimmy Panetta",
           "state": "CA",
           "desc": "Son of former Defense Secretary Leon Panetta. Expert in Middle East diplomacy",
@@ -1501,6 +1515,27 @@
           "desc": "Member of the House Foreign Affairs Committee , one of the top Democrats, influencing U.S. foreign policy,",
           "img": "Gregory meeks.jpg",
           "contact": "https://meeks.house.gov/contact"
+        },
+        {
+          "name": "Debbie Dingell",
+          "state": "MI",
+          "desc": "Co-chair of the bipartisan U.S.-Lebanon Friendship Caucus.",
+          "img": "Debbie Dingell.jpg",
+          "contact": "https://debbiedingell.house.gov/contact/default.aspx"
+        },
+        {
+          "name": "Jared Moskowitz",
+          "state": "FL",
+          "desc": "Ranking Member of the House Foreign Affairs Subcommittee on the Middle East and North Africa.",
+          "img": "Jared Moskowitz.jpg",
+          "contact": "https://moskowitz.house.gov/contact"
+        },
+        {
+          "name": "William R. Keating",
+          "state": "MA",
+          "desc": "Member of the House Foreign Affairs Subcommittee on the Middle East and North Africa.",
+          "img": "William R. Keating.jpg",
+          "contact": "https://keating.house.gov/contact"
         }
       ]
     }
@@ -3041,7 +3076,6 @@
       "plan": "What we present is not aspiration. It is a concrete, phased plan built on five pillars:",
       "pillar1Title": "First: Security and Sovereignty",
       "pillar1Text": "We will fully implement UN Resolution 1701, restore the state's monopoly over arms, and empower the Lebanese Army as our sole defender. There can be no state within the state. The weapons of the nation must belong to the nation alone.",
-      "pillar1Support": "Our American partners, including Senator Lindsey Graham and many others stand ready to support us if we commit to this principle.",
       "pillar2Title": "Second: Institutional Reform",
       "pillar2Text": "Within 100 days, we will establish an independent Judicial Council where judges are selected on merit, not fear.",
       "pillar2Justice": "A sovereign nation demands sovereign courts. Without justice, there is no Lebanon.",

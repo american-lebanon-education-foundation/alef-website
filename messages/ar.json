@@ -1246,20 +1246,6 @@
           "contact": "https://risch.senate.gov/public/index.cfm/email"
         },
         {
-          "name": "جو ويلسون",
-          "state": "SC",
-          "desc": "رئيس اللجنة الفرعية للشرق الأوسط ولجنة القوات المسلحة بمجلس النواب",
-          "img": "Joe Wilson.jpg",
-          "contact": "https://joewilson.house.gov/contact/email-me"
-        },
-        {
-          "name": "دارين لحود",
-          "state": "IL",
-          "desc": "الرئيس المشارك للتجمع النيابي للصداقة الأمريكية اللبنانية.",
-          "img": "Darin Lahood.jpg",
-          "contact": "https://lahood.house.gov/contact"
-        },
-        {
           "name": "جيمس لانكفورد",
           "state": "OK",
           "desc": "الرئيس المشارك لتجمع اتفاقيات إبراهيم في مجلس الشيوخ.",
@@ -1267,22 +1253,8 @@
           "contact": "https://lankford.senate.gov/contact/email"
         },
         {
-          "name": "جوني إرنست",
-          "state": "IA",
-          "desc": "الرئيس المشارك لتجمع اتفاقيات إبراهيم في مجلس الشيوخ،",
-          "img": "Joni Ernst.jpg",
-          "contact": "https://ernst.senate.gov/content/contact-joni"
-        },
-        {
-          "name": "ليندسي جراهام",
-          "state": "SC",
-          "desc": "لجنة المخصصات بمجلس الشيوخ.",
-          "img": "Lindsey Graham.jpg",
-          "contact": "https://lgraham.senate.gov/public/index.cfm/e-mail-senator-graham"
-        },
-        {
           "name": "توم كوتون",
-          "state": "AZ",
+          "state": "AR",
           "desc": "الأمن القومي والسياسة الخارجية.",
           "img": "Tom Cotton.jpg",
           "contact": "https://cotton.senate.gov/contact"
@@ -1302,13 +1274,6 @@
           "contact": "https://wicker.senate.gov/public/index.cfm/contact"
         },
         {
-          "name": "ستيف داينز",
-          "state": "MT",
-          "desc": "عضو لجنة العلاقات الخارجية بمجلس الشيوخ ولديه خبرة مباشرة في التعامل مع حزب الله",
-          "img": "Steve Daines.jpg",
-          "contact": "https://daines.senate.gov/contact"
-        },
-        {
           "name": "ريك سكوت",
           "state": "FL",
           "desc": "معارض صريح لإيران ووكيلها الإرهابي حزب الله.",
@@ -1321,6 +1286,34 @@
           "desc": "معارض صريح لإيران ووكيلها الإرهابي حزب الله.",
           "img": "Ted Cruz.jpg",
           "contact": "https://cruz.senate.gov/contact/write-ted"
+        },
+        {
+          "name": "ديفيد ماكورميك",
+          "state": "PA",
+          "desc": "عضو لجنة العلاقات الخارجية بمجلس الشيوخ.",
+          "img": "dave mc cormick.jpg",
+          "contact": "https://mccormick.senate.gov/contact"
+        },
+        {
+          "name": "جون كورتيس",
+          "state": "UT",
+          "desc": "راعي قانون 'لا لحزب الله في نصف الكرة الغربي'.",
+          "img": "John R. Curtis.jpg",
+          "contact": "https://www.curtis.senate.gov/contact/"
+        },
+        {
+          "name": "بيل هاغرتي",
+          "state": "TN",
+          "desc": "رئيس اللجنة الفرعية للعلاقات الخارجية بمجلس الشيوخ المعنية بإدارة وزارة الخارجية والوكالة الأمريكية للتنمية الدولية.",
+          "img": "Bill Hagerty.jpg",
+          "contact": "https://www.hagerty.senate.gov/email-me/"
+        },
+        {
+          "name": "مايك لي",
+          "state": "UT",
+          "desc": "عضو اللجنة الفرعية للعلاقات الخارجية بمجلس الشيوخ المعنية بالشرق الأدنى وجنوب آسيا وآسيا الوسطى ومكافحة الإرهاب.",
+          "img": "Mike Lee.jpg",
+          "contact": "https://www.lee.senate.gov/public/index.cfm/contact"
         }
       ],
       "senate_democrats": [
@@ -1351,57 +1344,57 @@
           "desc": "محللة سابقة في وكالة المخابرات المركزية (CIA) ولديها خبرة في الشرق الأوسط وعضو لجنة القوات المسلحة بمجلس الشيوخ",
           "img": "Elissa Slotkin.jpg",
           "contact": "https://slotkin.senate.gov/contact"
+        },
+        {
+          "name": "جاكي روزين",
+          "state": "NV",
+          "desc": "قادت قانون 'لا لحزب الله في نصف الكرة الغربي' لمواجهة عمليات حزب الله في أمريكا اللاتينية",
+          "img": "jacky rosen.jpg",
+          "contact": "https://rosen.senate.gov/email-jacky"
+        },
+        {
+          "name": "كريس فان هولن",
+          "state": "MD",
+          "desc": "العضو البارز في اللجنة الفرعية للعلاقات الخارجية بمجلس الشيوخ المعنية بإدارة وزارة الخارجية والوكالة الأمريكية للتنمية الدولية.",
+          "img": "Chris Van Hollen.jpg",
+          "contact": "https://www.vanhollen.senate.gov/contact/email"
+        },
+        {
+          "name": "تيم كين",
+          "state": "VA",
+          "desc": "عضو اللجنة الفرعية للعلاقات الخارجية بمجلس الشيوخ المعنية بالشرق الأدنى وجنوب آسيا وآسيا الوسطى ومكافحة الإرهاب.",
+          "img": "Tim Kaine.jpg",
+          "contact": "https://www.kaine.senate.gov/contact"
+        },
+        {
+          "name": "كريستوفر مورفي",
+          "state": "CT",
+          "desc": "عضو اللجنة الفرعية للعلاقات الخارجية بمجلس الشيوخ المعنية بالشرق الأدنى وجنوب آسيا وآسيا الوسطى ومكافحة الإرهاب.",
+          "img": "Christopher Murphy.jpg",
+          "contact": "https://www.murphy.senate.gov/contact"
+        },
+        {
+          "name": "كوري بوكر",
+          "state": "NJ",
+          "desc": "عضو اللجنة الفرعية للعلاقات الخارجية بمجلس الشيوخ المعنية بالشرق الأدنى وجنوب آسيا وآسيا الوسطى ومكافحة الإرهاب.",
+          "img": "Cory A. Booker.jpg",
+          "contact": "https://www.booker.senate.gov/?p=contact"
+        },
+        {
+          "name": "كريستوفر كونز",
+          "state": "DE",
+          "desc": "عضو لجنة العلاقات الخارجية بمجلس الشيوخ.",
+          "img": "Christopher A. Coons.jpg",
+          "contact": "https://www.coons.senate.gov/contact"
         }
       ],
       "house_republicans": [
-        {
-          "name": "مايكل ماكول",
-          "state": "TX",
-          "desc": "رئيس لجنة الشؤون الخارجية بمجلس النواب",
-          "img": "Michael McCaul.jpg",
-          "contact": "https://mccaul.house.gov/contact"
-        },
-        {
-          "name": "مايك لولر",
-          "state": "NY",
-          "desc": "رئيس اللجنة الفرعية للشؤون الخارجية بمجلس النواب حول الشرق الأوسط وشمال أفريقيا،",
-          "img": "Mike Lawler.jpg",
-          "contact": "https://lawler.house.gov/contact"
-        },
-        {
-          "name": "زاك نان",
-          "state": "IA",
-          "desc": "رئيس فرقة عمل الأمن القومي الجمهورية",
-          "img": "zach nunn.jpg",
-          "contact": "https://nunn.house.gov/contact/email-zach"
-        },
-        {
-          "name": "ديف ماكورميك",
-          "state": "PA",
-          "desc": "رئيس اللجنة الفرعية لمكافحة الإرهاب",
-          "img": "dave mc cormick.jpg",
-          "contact": "https://mccormick.senate.gov/contact"
-        },
-        {
-          "name": "داريل عيسى",
-          "state": "CA",
-          "desc": "نائب رئيس لجنة الشؤون الخارجية بمجلس النواب",
-          "img": "darrell issa.jpg",
-          "contact": "https://issa.house.gov/contact"
-        },
         {
           "name": "جو ويلسون",
           "state": "SC",
           "desc": "عضو لجنة الشؤون الخارجية بمجلس النواب",
           "img": "Joe Wilson.jpg",
           "contact": "https://joewilson.house.gov/contact/email-me"
-        },
-        {
-          "name": "دون بيكون",
-          "state": "IL",
-          "desc": "يخدم في لجنة القوات المسلحة ولجنة الاستخبارات الدائمة بمجلس النواب",
-          "img": "Don Bacon.jpg",
-          "contact": "https://bacon.house.gov/contact"
         },
         {
           "name": "مارك ميسمر",
@@ -1413,7 +1406,7 @@
         {
           "name": "برايان ماست",
           "state": "FL",
-          "desc": "يخدم في لجنة الشؤون الخارجية بمجلس النواب",
+          "desc": "رئيس لجنة الشؤون الخارجية بمجلس النواب",
           "img": "Brian Mast.jpg",
           "contact": "https://mast.house.gov/email"
         },
@@ -1444,6 +1437,34 @@
           "desc": "تشريع قانون PAGER",
           "img": "Greg Steube.jpg",
           "contact": "https://steube.house.gov/contact/"
+        },
+        {
+          "name": "دارين لحود",
+          "state": "IL",
+          "desc": "الرئيس المشارك للتجمع النيابي للصداقة الأمريكية اللبنانية.",
+          "img": "Darin Lahood.jpg",
+          "contact": "https://lahood.house.gov/contact"
+        },
+        {
+          "name": "أبراهام حمادة",
+          "state": "AZ",
+          "desc": "راعي قانون 'لا لحزب الله في نصف الكرة الغربي'.",
+          "img": "Abraham J. Hamadeh.jpg",
+          "contact": "https://hamadeh.house.gov/contact"
+        },
+        {
+          "name": "كيث سيلف",
+          "state": "TX",
+          "desc": "راعي قانون مراجعة الإعفاء من عقوبات إيران. رئيس اللجنة الفرعية للشؤون الخارجية بمجلس النواب حول أوروبا.",
+          "img": "Keith Self.jpg",
+          "contact": "https://keithself.house.gov/contact"
+        },
+        {
+          "name": "تيم بورشيت",
+          "state": "TN",
+          "desc": "عضو اللجنة الفرعية للشؤون الخارجية بمجلس النواب حول الشرق الأوسط وشمال أفريقيا.",
+          "img": "Tim Burchett.jpg",
+          "contact": "https://burchett.house.gov/contact"
         }
       ],
       "house_democrats": [
@@ -1476,13 +1497,6 @@
           "contact": "https://dondavis.house.gov/contact"
         },
         {
-          "name": "جاكي روزين",
-          "state": "NV",
-          "desc": "قادت قانون 'لا لحزب الله في نصف الكرة الغربي' لمواجهة عمليات حزب الله في أمريكا اللاتينية",
-          "img": "jacky rosen.jpg",
-          "contact": "https://rosen.senate.gov/email-jacky"
-        },
-        {
           "name": "جيمي بانيتا",
           "state": "CA",
           "desc": "ابن وزير الدفاع السابق ليون بانيتا. خبير في دبلوماسية الشرق الأوسط",
@@ -1502,6 +1516,27 @@
           "desc": "عضو لجنة الشؤون الخارجية بمجلس النواب، أحد كبار الديمقراطيين المؤثرين في السياسة الخارجية الأمريكية،",
           "img": "Gregory meeks.jpg",
           "contact": "https://meeks.house.gov/contact"
+        },
+        {
+          "name": "ديبي دينجل",
+          "state": "MI",
+          "desc": "الرئيسة المشاركة للتجمع النيابي للصداقة الأمريكية اللبنانية.",
+          "img": "Debbie Dingell.jpg",
+          "contact": "https://debbiedingell.house.gov/contact/default.aspx"
+        },
+        {
+          "name": "جاريد موسكوفيتز",
+          "state": "FL",
+          "desc": "العضو البارز في اللجنة الفرعية للشؤون الخارجية بمجلس النواب حول الشرق الأوسط وشمال أفريقيا.",
+          "img": "Jared Moskowitz.jpg",
+          "contact": "https://moskowitz.house.gov/contact"
+        },
+        {
+          "name": "ويليام كيتينغ",
+          "state": "MA",
+          "desc": "عضو اللجنة الفرعية للشؤون الخارجية بمجلس النواب حول الشرق الأوسط وشمال أفريقيا.",
+          "img": "William R. Keating.jpg",
+          "contact": "https://keating.house.gov/contact"
         }
       ]
     }
