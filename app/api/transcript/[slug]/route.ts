@@ -7,8 +7,8 @@ export async function GET(
 ) {
     const { slug } = await params;
 
-    // Fetch the webinar's transcript file URL and title from Sanity
-    const query = `*[_type == "webinar" && slug.current == $slug][0]{
+    // Fetch the webinar or video transcript file URL and title from Sanity
+    const query = `*[_type in ["webinar", "video"] && slug.current == $slug && defined(transcriptFile.asset)][0]{
         "fileUrl": transcriptFile.asset->url,
         "originalFilename": transcriptFile.asset->originalFilename,
         "mimeType": transcriptFile.asset->mimeType,

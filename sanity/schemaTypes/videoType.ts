@@ -37,6 +37,15 @@ export const videoType = defineType({
             initialValue: () => new Date().toISOString(),
             validation: (rule) => rule.required(),
         }),
+        defineField({
+            name: 'transcriptFile',
+            title: 'Transcript File',
+            type: 'file',
+            description: 'Upload a transcript file. Use PDF format so it opens directly in the browser (like other documents on the site). DOCX files will be downloaded instead.',
+            options: {
+                accept: '.pdf,.doc,.docx,.txt',
+            },
+        }),
     ],
     preview: {
         select: {

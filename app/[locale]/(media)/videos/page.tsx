@@ -14,10 +14,16 @@ export default async function VideosPage() {
         videoUrl,
         description,
         thumbnail,
-        publishedAt
+        publishedAt,
+        "slug": slug.current,
+        "hasTranscript": defined(transcriptFile.asset)
     }`;
 
-    const videos = await client.fetch(query, { locale });
+    const videosRaw = await client.fetch(query, { locale });
+    const videos = videosRaw.map((v: { slug?: string; hasTranscript?: boolean; [key: string]: unknown }) => ({
+        ...v,
+        transcriptUrl: v.hasTranscript && v.slug ? `/api/transcript/${v.slug}` : undefined,
+    }));
     const t = await getTranslations("VideosPage");
 
     return (
