@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect } from "react";
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import SkeletonImage from "../CommonCom/SkeletonImage";
-import { ArrowRight, User, ChevronLeft, ChevronRight, Sparkles, Flame } from "lucide-react";
+import { ArrowRight, User, ChevronLeft, ChevronRight, Sparkles, Flame, Pin } from "lucide-react";
 import FilterBar from "../CommonCom/FilterBar";
 import { urlFor } from "@/sanity/lib/image";
 import { useTranslations, useLocale } from "next-intl";
@@ -151,7 +151,7 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 min-h-[50vh]">
                 {paginatedBlogs && paginatedBlogs.length > 0 ? (
                     paginatedBlogs.map((blog: Sanityblog) => {
-                        const pinnedBadge = blog.isPinned ? (blog.pinnedBadge || "FEATURED") : null;
+                        const pinnedBadge = blog.isPinned ? (blog.pinnedBadge || "PINNED") : null;
 
                         return (
                             <Link
@@ -166,8 +166,10 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
                                         <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-linear-to-r from-red via-[#e3242b] to-red/80 text-white font-oswald text-xs uppercase tracking-widest font-semibold shadow-lg shadow-black/50 border border-white/20 backdrop-blur-xs">
                                             {pinnedBadge.toUpperCase() === "HOT" ? (
                                                 <Flame className="w-3.5 h-3.5 fill-white text-white" />
-                                            ) : (
+                                            ) : pinnedBadge.toUpperCase() === "FEATURED" ? (
                                                 <Sparkles className="w-3.5 h-3.5 text-white" />
+                                            ) : (
+                                                <Pin className="w-3.5 h-3.5 fill-white text-white" />
                                             )}
                                             <span>{pinnedBadge}</span>
                                         </div>
@@ -214,7 +216,7 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
                                                 />
                                             </div>
                                         ) : isAlefTeamAuthor(blog.author) ? (
-                                            <div className="relative w-8 h-8 rounded-full bg-white/5 flex items-center justify-center ring-2 ring-red/30 p-1 overflow-hidden">
+                                            <div className="relative w-8 h-8 rounded-full bg-white flex items-center justify-center ring-2 ring-red/30 p-1 overflow-hidden">
                                                 <Image
                                                     src="/home/logo.webp"
                                                     alt="ALEF Logo"

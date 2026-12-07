@@ -248,7 +248,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                 />
                             </div>
                         ) : isAlef ? (
-                            <div className="relative w-14 h-14 rounded-full bg-foreground/5 flex items-center justify-center ring-2 ring-red/30 p-2 overflow-hidden shadow-sm">
+                            <div className="relative w-14 h-14 rounded-full bg-white flex items-center justify-center ring-2 ring-red/30 p-2 overflow-hidden shadow-sm">
                                 <Image
                                     src="/home/logo.webp"
                                     alt="ALEF Logo"

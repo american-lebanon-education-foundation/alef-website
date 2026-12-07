@@ -41,6 +41,28 @@ export const blogType = defineType({
       type: 'date',
     }),
     defineField({
+      name: 'isPinned',
+      title: 'Pin to Top',
+      type: 'boolean',
+      description: 'Turn on to pin this blog post at the top of the Blogs & Articles page.',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'pinnedBadge',
+      title: 'Pinned Badge Label',
+      type: 'string',
+      description: 'Optional badge text shown on pinned blogs (defaults to PINNED).',
+      options: {
+        list: [
+          { title: 'PINNED', value: 'PINNED' },
+          { title: 'FEATURED', value: 'FEATURED' },
+          { title: 'HOT', value: 'HOT' },
+        ],
+      },
+      hidden: ({ parent }) => !parent?.isPinned,
+      initialValue: 'PINNED',
+    }),
+    defineField({
       name: 'excerpt',
       title: 'Excerpt (Short Summary)',
       type: 'localizedText',
