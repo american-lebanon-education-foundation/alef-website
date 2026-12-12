@@ -6,7 +6,9 @@ import { Calendar, User } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
 import ArticleProgressClient from './ArticleProgressClient';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import BreadcrumbJsonLd from '@/app/components/SEO/BreadcrumbJsonLd';
+import { buildBreadcrumbs, languageAlternates, localizedUrl, SITE_NAME } from '@/lib/seo';
 import { Metadata } from 'next';
 import { ReactNode } from 'react';
 import Image from 'next/image';
@@ -30,8 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     *[_type == "blog" && slug.current == $slug][0] {
       "title": coalesce(title[$locale], title.en, title),
       "excerpt": coalesce(excerpt[$locale], excerpt.en, excerpt),
-      "seoTitle": coalesce(seoTitle[$locale], seoTitle.en, seoTitle),
-      "seoDescription": coalesce(seoDescription[$locale], seoDescription.en, seoDescription),
+      "seoTitle": seoTitle[$locale],
+      "seoDescription": seoDescription[$locale],
       category,
       keywords,
       mainImage
@@ -43,7 +45,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         return {};
     }
 
-    const title = post.seoTitle ? `${post.seoTitle} | ALEF` : `${post.title} — ALEF`;
+    const pagePath = `/blogs-and-articles/${slug}`;
+    const canonical = localizedUrl(locale, pagePath);
+    const title = post.seoTitle ? `${post.seoTitle} | ALEF` : `${post.title} | ALEF`;
     const description = post.seoDescription || post.excerpt || `Read the latest analysis from American Lebanon Education Foundation regarding: ${post.title}`;
     const imageUrl = post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined;
     const keywords = Array.isArray(post.keywords) && post.keywords.length > 0 
@@ -54,11 +58,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title,
         description,
         keywords,
+        alternates: {
+            canonical,
+            languages: languageAlternates(pagePath),
+        },
         openGraph: {
             title,
             description,
             type: 'article',
-            images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: post.title }] : undefined,
+            url: canonical,
+            siteName: SITE_NAME,
+            images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: post.mainImage?.alt || post.title }] : undefined,
         },
         twitter: {
             card: 'summary_large_image',
@@ -93,7 +103,7 @@ const portableTextComponents: PortableTextComponents = {
                     </div>
                     {value.alt && (
                         <figcaption className="mt-4 px-6 pb-6 text-center font-oswald text-sm text-foreground/50 tracking-wide uppercase italic">
-                            — {value.alt}
+                            {value.alt}
                         </figcaption>
                     )}
                 </figure>
@@ -150,6 +160,7 @@ const portableTextComponents: PortableTextComponents = {
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string; locale: string }> }) {
     const { slug, locale } = await params;
+    setRequestLocale(locale);
     const t = await getTranslations('BlogPostPage');
 
     const query = `
@@ -208,9 +219,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         },
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": `https://www.usalef.org/${locale === 'en' ? '' : locale}/blogs-and-articles/${post.slug.current}`
+            "@id": localizedUrl(locale, `/blogs-and-articles/${post.slug.current}`)
         }
     };
+
+    const breadcrumbs = await buildBreadcrumbs(locale, `/blogs-and-articles/${slug}`, post.title);
 
     return (
         <div className="bg-background min-h-screen flex flex-col relative overflow-hidden selection:bg-red selection:text-foreground">
@@ -218,6 +231,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
             />
+            <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
             {/* Background elements */}
             <div className="absolute top-0 left-0 w-full h-[1000px] bg-linear-to-b from-blue/10 to-transparent pointer-events-none"></div>
 

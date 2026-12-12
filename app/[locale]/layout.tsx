@@ -25,107 +25,37 @@ const oswald = Oswald({
   display: "swap",
 });
 
-import { headers } from "next/headers";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
+// Prerender every locale so pages can be served from the CDN and revalidated (ISR).
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+// Site wide defaults only. Canonical, hreflang, robots and page titles are set per page
+// (see lib/seo.ts) so this layout never reads request headers and never forces dynamic rendering.
 export async function generateMetadata({
   params
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const headerList = await headers();
-  const rawPathname = headerList.get("x-pathname") || "/";
 
-  const alternateLocales = ['fr', 'ar', 'es'];
-  const segments = rawPathname.split('/').filter(Boolean);
-
-  const currentLocale = locale;
-  let basePathSegments = [...segments];
-
-  if (segments.length > 0 && alternateLocales.includes(segments[0])) {
-    basePathSegments = segments.slice(1);
-  }
-
-  const basePath = '/' + basePathSegments.join('/');
-
-  const formatUrl = (loc: string, path: string) => {
-    const cleanPath = path === '/' ? '' : path;
-    if (loc === 'en') {
-      return `https://www.usalef.org${cleanPath}`;
-    }
-    return `https://www.usalef.org/${loc}${cleanPath}`;
-  };
-
-  const canonical = formatUrl(currentLocale, basePath);
-  const alternates = {
-    canonical,
-    languages: {
-      en: formatUrl('en', basePath),
-      fr: formatUrl('fr', basePath),
-      ar: formatUrl('ar', basePath),
-      es: formatUrl('es', basePath),
-      'x-default': formatUrl('en', basePath),
-    }
-  };
-
-  const noIndexPatterns = [
-    '/login',
-    '/profile',
-    '/donate/success',
-    '/submit-article',
-    '/submit-podcast',
-    '/submit-webinar',
-    '/submit-video',
-    '/submit-short',
-  ];
-
-  const isNoIndex = noIndexPatterns.some(pattern => basePath.startsWith(pattern));
-  const robots = isNoIndex ? { index: false, follow: false } : undefined;
-
-  let title = "American Lebanon Education Foundation (ALEF)";
-  let description = "ALEF is a global, non-partisan initiative advocating for a free, sovereign Lebanon — exposing corruption, combating Hezbollah, and driving policy reform.";
-  let keywords: string[] = [
-    "Lebanon sovereignty and political reform",
-    "Lebanon government transparency and accountability",
-    "Anti-corruption initiatives in Lebanon",
-    "Lebanon economic reform and recovery",
-    "Lebanon political analysis and policy research",
-    "Hezbollah accountability and Lebanon security",
-    "Lebanese diaspora engagement and advocacy",
-    "Educational resources on Lebanon",
-    "American Lebanon Education Foundation",
-    "USALEF"
-  ];
-
+  let title = SITE_NAME;
+  let description = "Educating communities and advancing sovereignty, transparency, and civic engagement for Lebanon.";
   try {
-    const t = await getTranslations({ locale: currentLocale, namespace: 'Metadata' });
-    const pageKey = basePathSegments.length > 0 ? basePathSegments.join('-') : 'home';
-
-    if (t.has(`pages.${pageKey}.title`)) {
-      title = t(`pages.${pageKey}.title`);
-      description = t(`pages.${pageKey}.description`);
-    } else {
-      title = t('defaultTitle');
-      description = t('defaultDescription');
-    }
-
-    if (t.has(`pages.${pageKey}.keywords`)) {
-      const pageKeywords = t(`pages.${pageKey}.keywords`);
-      if (pageKeywords) {
-        keywords = pageKeywords.split(',').map((k: string) => k.trim()).filter(Boolean);
-      }
-    }
+    const t = await getTranslations({ locale, namespace: "Metadata" });
+    title = t("defaultTitle");
+    description = t("defaultDescription");
   } catch {
-    // Fail-safe default fallback
+    // Keep the safe defaults above if a translation is missing.
   }
 
   return {
+    metadataBase: new URL(SITE_URL),
     title,
     description,
-    keywords,
-    robots,
-    alternates,
     icons: {
       icon: "/home/profile-logo-2.webp",
       shortcut: "/home/profile-logo-2.webp",
@@ -133,13 +63,12 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      url: canonical,
       title,
       description,
-      siteName: "ALEF — American Lebanon Education Foundation",
+      siteName: SITE_NAME,
       images: [
         {
-          url: "https://www.usalef.org/home/logo.png",
+          url: SITE_URL + "/home/logo.png",
           width: 1200,
           height: 630,
           alt: "American Lebanon Education Foundation (ALEF) Logo",
@@ -150,10 +79,12 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["https://www.usalef.org/home/logo.png"],
+      images: [SITE_URL + "/home/logo.png"],
     },
   };
-}export default async function LocaleLayout({
+}
+
+export default async function LocaleLayout({
   children,
   params
 }: {
@@ -166,47 +97,11 @@ export async function generateMetadata({
     notFound();
   }
 
+  // Enables static rendering for next-intl server APIs in this request.
+  setRequestLocale(locale);
+
   const messages = await getMessages();
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
-
-  // Build dynamic breadcrumbs
-  const headerList = await headers();
-  const rawPathname = headerList.get("x-pathname") || "/";
-  const alternateLocales = ['fr', 'ar', 'es'];
-  const segments = rawPathname.split('/').filter(Boolean);
-  let basePathSegments = [...segments];
-
-  if (segments.length > 0 && alternateLocales.includes(segments[0])) {
-    basePathSegments = segments.slice(1);
-  }
-
-  const breadcrumbList = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `https://www.usalef.org/${locale === 'en' ? '' : locale}`
-      },
-      ...basePathSegments.map((segment, index) => {
-        const subPath = '/' + basePathSegments.slice(0, index + 1).join('/');
-        const url = locale === 'en' ? `https://www.usalef.org${subPath}` : `https://www.usalef.org/${locale}${subPath}`;
-        const name = segment
-          .split('-')
-          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-          .join(' ');
-
-        return {
-          "@type": "ListItem",
-          "position": index + 2,
-          "name": name,
-          "item": url
-        };
-      })
-    ]
-  };
 
   return (
     <html lang={locale} dir={dir}>
@@ -267,12 +162,6 @@ export async function generateMetadata({
               "name": "American Lebanon Education Foundation (ALEF)",
               "url": "https://www.usalef.org"
             })
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbList)
           }}
         />
       </head>
