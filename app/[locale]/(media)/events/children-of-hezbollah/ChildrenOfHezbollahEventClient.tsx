@@ -341,91 +341,14 @@ export default function ChildrenOfHezbollahEventPage() {
                 </div>
             </div>
 
-            {/* ── RESERVATION / BOOKING SECTION ── */}
-            <div id="reserve" className="w-full max-w-5xl mx-auto mb-20 px-2 sm:px-4">
-                <div className="bg-blue border border-white/15 p-8 sm:p-12 md:p-16 rounded-xl shadow-2xl relative overflow-hidden">
+            {/* ── SUPPORT OUR MISSION SECTION ── */}
+            <div className="w-full max-w-5xl mx-auto mb-20 px-2 sm:px-4">
+                <div className="bg-blue border border-white/15 p-8 sm:p-12 rounded-xl shadow-2xl relative overflow-hidden">
                     <div className="text-center max-w-3xl mx-auto space-y-6">
-                        <div>
-                            <span className="inline-flex items-center gap-2 bg-white/10 text-white border border-white/20 font-oswald text-xs uppercase tracking-[0.25em] font-medium px-3.5 py-1.5 rounded-sm">
-                                <Ticket className="w-3.5 h-3.5 text-white" />
-                                Seats &amp; Sponsorship
-                            </span>
-                        </div>
-
-                        <h3 className="font-bebas text-4xl sm:text-5xl md:text-6xl text-white uppercase leading-none">
-                            Reserve Your Seat
-                        </h3>
-
-                        <p className="font-oswald text-white/75 text-lg md:text-xl leading-relaxed">
-                            Join leaders, policymakers, educators, and friends of freedom at Trump Tower on December 2nd. Every ticket directly funds the distribution of <span className="text-white italic font-semibold">Children of Hezbollah</span> and its media campaign.
-                        </p>
-
-                        {/* Tier Cards */}
-                        <div className="grid sm:grid-cols-2 gap-6 pt-4 text-left">
-                            {/* Standard Entry */}
-                            <div className="bg-black/35 border border-white/15 p-6 sm:p-8 rounded-sm flex flex-col justify-between">
-                                <div>
-                                    <span className="font-oswald text-xs uppercase text-white/50 tracking-widest block mb-1">
-                                        Standard Entry
-                                    </span>
-                                    <h4 className="font-bebas text-3xl text-white mb-2">General Admission</h4>
-                                    <div className="font-bebas text-4xl sm:text-5xl text-white mb-4">
-                                        $250 <span className="text-sm font-oswald text-white/60 uppercase">/ person</span>
-                                    </div>
-                                    <p className="font-oswald text-white/70 text-sm leading-relaxed mb-6">
-                                        Admission to the exclusive evening at Trump Tower, cocktail reception, and author presentation. Admission is the contribution.
-                                    </p>
-                                </div>
-                                <a
-                                    href="https://www.zeffy.com/en-US/ticketing/an-exclusive-evening-at-trump-tower-children-of-hezbollah"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full text-center bg-red hover:bg-[#a00827] text-white py-3.5 px-6 font-bebas text-xl uppercase tracking-wider transition-colors block rounded-sm shadow-lg font-bold"
-                                >
-                                    Reserve Ticket ($250)
-                                </a>
-                            </div>
-
-                            {/* Sponsorship */}
-                            <div className="bg-black/35 border-2 border-white/30 p-6 sm:p-8 rounded-sm flex flex-col justify-between relative shadow-xl">
-                                <div className="absolute top-0 right-0 bg-red text-white text-[10px] font-oswald uppercase tracking-widest px-3 py-1 font-bold">
-                                    Key Supporter
-                                </div>
-                                <div>
-                                    <span className="font-oswald text-xs uppercase text-white/60 tracking-widest block mb-1">
-                                        Premier Level
-                                    </span>
-                                    <h4 className="font-bebas text-3xl text-white mb-2">Event Sponsorship</h4>
-                                    <div className="font-bebas text-4xl sm:text-5xl text-white mb-4">
-                                        $2,500 <span className="text-sm font-oswald text-white/60 uppercase">/ package</span>
-                                    </div>
-                                    <p className="font-oswald text-white/70 text-sm leading-relaxed mb-6">
-                                        Recognized as an official sponsor supporting the publication, translation, and nationwide media mobilization campaign.
-                                    </p>
-                                </div>
-                                <a
-                                    href="https://www.zeffy.com/en-US/ticketing/an-exclusive-evening-at-trump-tower-children-of-hezbollah"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full text-center bg-white text-blue hover:bg-white/90 py-3.5 px-6 font-bebas text-xl uppercase tracking-wider transition-colors block font-bold rounded-sm shadow-lg"
-                                >
-                                    Become a Sponsor ($2,500)
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* Guest Attendance Note */}
-                        <div className="pt-6 border-t border-white/10 text-white/70 font-oswald text-sm">
-                            <p className="italic">
-                                If you are attending with a guest, please clear the name with us in advance.
-                            </p>
-                        </div>
-
-                        {/* Alternative Contribution */}
-                        <div className="pt-4 bg-white/5 border border-white/10 p-6 rounded-sm text-center">
+                        <div className="bg-white/5 border border-white/10 p-6 sm:p-8 rounded-sm text-center">
                             <HeartHandshake className="w-8 h-8 text-white mx-auto mb-2 opacity-80" />
-                            <h5 className="font-bebas text-2xl text-white uppercase mb-2">
-                                Cannot attend in person?
+                            <h5 className="font-bebas text-2xl sm:text-3xl text-white uppercase mb-2">
+                                Support Our Mission
                             </h5>
                             <p className="font-oswald text-white/70 text-base max-w-xl mx-auto mb-4">
                                 You can always support our educational mission and youth empowerment programs from anywhere:
