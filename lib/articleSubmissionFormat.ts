@@ -260,8 +260,13 @@ export function buildArticleSubmissionText(input: {
   showAuthorName: boolean;
   hasFeaturedImage: boolean;
   translationNotice?: string;
+  excerptNotice?: string;
   draftNotice?: string;
   draftPreviewLinks?: { label: string; url: string }[];
+  reviewNote?: string;
+  previewUrl?: string;
+  approveUrl?: string;
+  rejectUrl?: string;
 }): string {
   const attribution = input.showAuthorName
     ? "Show name on website"
@@ -275,8 +280,23 @@ export function buildArticleSubmissionText(input: {
   if (input.translationNotice) {
     lines.push("", "Translation:", input.translationNotice);
   }
+  if (input.excerptNotice) {
+    lines.push("", input.excerptNotice);
+  }
   if (input.draftNotice) {
     lines.push("", input.draftNotice);
+  }
+  if (input.reviewNote) {
+    lines.push("", input.reviewNote);
+  }
+  if (input.previewUrl) {
+    lines.push("", `Preview Draft: ${singleLine(input.previewUrl)}`);
+  }
+  if (input.approveUrl) {
+    lines.push(`Approve and Publish: ${singleLine(input.approveUrl)}`);
+  }
+  if (input.rejectUrl) {
+    lines.push(`Reject Submission: ${singleLine(input.rejectUrl)}`);
   }
   if (input.draftPreviewLinks && input.draftPreviewLinks.length > 0) {
     lines.push("", "Open the unpublished draft:");

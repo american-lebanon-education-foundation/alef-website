@@ -9,6 +9,13 @@ interface DraftPreviewLink {
     url: string;
 }
 
+interface ReviewActionLinks {
+    previewUrl?: string;
+    approveUrl?: string;
+    rejectUrl?: string;
+    note?: string;
+}
+
 interface ArticleSubmissionTemplateProps {
     name: string;
     email: string;
@@ -18,8 +25,36 @@ interface ArticleSubmissionTemplateProps {
     showAuthorName?: boolean;
     featuredImageCid?: string;
     translationNotice?: string;
+    excerptNotice?: string;
     draftNotice?: string;
     draftPreviewLinks?: DraftPreviewLink[];
+    reviewActions?: ReviewActionLinks;
+}
+
+function ActionButton({ href, label, bgcolor }: { href: string; label: string; bgcolor: string }) {
+    if (!isHttpUrl(href)) return null;
+    return (
+        <tr>
+            <td style={{ padding: '0 0 12px 0' }}>
+                <table role="presentation" cellPadding={0} cellSpacing={0} border={0}>
+                    <tbody>
+                        <tr>
+                            <td
+                                {...({
+                                    bgcolor,
+                                    style: { backgroundColor: bgcolor, borderRadius: '4px' },
+                                } as React.TdHTMLAttributes<HTMLTableDataCellElement>)}
+                            >
+                                <a href={href} style={{ display: 'inline-block', padding: '12px 18px', fontFamily: font, fontSize: '16px', lineHeight: '20px', color: '#ffffff', textDecoration: 'none', fontWeight: 'bold' }}>
+                                    {label}
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+    );
 }
 
 function isHttpUrl(value: string): boolean {
@@ -125,13 +160,18 @@ export const ArticleSubmissionTemplate: React.FC<Readonly<ArticleSubmissionTempl
     showAuthorName = true,
     featuredImageCid,
     translationNotice,
+    excerptNotice,
     draftNotice,
     draftPreviewLinks = [],
+    reviewActions,
 }) => {
     const excerptBlocks = parseArticleBlocks(excerpt);
     const contentBlocks = parseArticleBlocks(content);
     const imageAlt = title.replace(/[\r\n]+/g, ' ').trim() || 'Featured image';
     const previewLinks = draftPreviewLinks.filter((link) => isHttpUrl(link.url));
+    const previewButtonUrl = reviewActions?.previewUrl && isHttpUrl(reviewActions.previewUrl)
+        ? reviewActions.previewUrl
+        : previewLinks[0]?.url;
 
     return (
         <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} border={0} style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -175,12 +215,43 @@ export const ArticleSubmissionTemplate: React.FC<Readonly<ArticleSubmissionTempl
                                         </td>
                                     </tr>
                                 ) : null}
+                                {excerptNotice ? (
+                                    <tr>
+                                        <td style={textCell('#333333')}>
+                                            <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                {excerptNotice}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                ) : null}
                                 {draftNotice ? (
                                     <tr>
                                         <td style={textCell('#333333')}>
                                             <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
                                                 {draftNotice}
                                             </p>
+                                        </td>
+                                    </tr>
+                                ) : null}
+                                {reviewActions?.note ? (
+                                    <tr>
+                                        <td style={textCell('#333333')}>
+                                            <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                {reviewActions.note}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                ) : null}
+                                {previewButtonUrl || reviewActions?.approveUrl || reviewActions?.rejectUrl ? (
+                                    <tr>
+                                        <td style={{ padding: '0 0 4px 0' }}>
+                                            <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} border={0}>
+                                                <tbody>
+                                                    {previewButtonUrl ? <ActionButton href={previewButtonUrl} label="Preview Draft" bgcolor="#333333" /> : null}
+                                                    {reviewActions?.approveUrl ? <ActionButton href={reviewActions.approveUrl} label="Approve & Publish" bgcolor="#1b5e20" /> : null}
+                                                    {reviewActions?.rejectUrl ? <ActionButton href={reviewActions.rejectUrl} label="Reject Submission" bgcolor="#d32f2f" /> : null}
+                                                </tbody>
+                                            </table>
                                         </td>
                                     </tr>
                                 ) : null}

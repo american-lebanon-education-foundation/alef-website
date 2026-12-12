@@ -1,0 +1,192 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { signApprovalToken } from "./articleApprovalToken";
+import { blocksToPortableText } from "./articlePortableText";
+import { reviewGet, reviewPost, type ArticleReviewStore, type SanityMutation } from "./articleReview";
+import type { TranslationProvider } from "./articleTranslation";
+
+const SECRET = "approval-secret";
+const NOW = Date.parse("2026-06-01T15:04:05.000Z");
+const STRONG = "Depositors still cannot reach most of their savings.";
+
+function draftDocument() {
+  return {
+    _id: "drafts.fixeddraft1",
+    _type: "blog",
+    _rev: "rev-1",
+    title: { _type: "localizedString", en: "Lebanon Recovery" },
+    excerpt: { _type: "localizedText", en: STRONG },
+    body: {
+      _type: "localizedBlockContent",
+      en: blocksToPortableText([{ type: "paragraph", lines: [STRONG] }]),
+    },
+    slug: { _type: "slug", current: "lebanon-recovery" },
+  };
+}
+
+function memoryStore(seed: {
+  draft?: Record<string, unknown> | null;
+  published?: Record<string, unknown> | null;
+}): { store: ArticleReviewStore; commits: SanityMutation[][] } {
+  const commits: SanityMutation[][] = [];
+  const store: ArticleReviewStore = {
+    async fetchById(id) {
+      if (id.startsWith("drafts.")) return seed.draft ?? null;
+      return seed.published ?? null;
+    },
+    async commit(mutations) {
+      commits.push(mutations);
+      if (mutations.some((mutation) => mutation.type === "delete" && mutation.id.startsWith("drafts."))) {
+        seed.draft = null;
+      }
+      const created = mutations.find((mutation) => mutation.type === "createOrReplace");
+      if (created && created.type === "createOrReplace") seed.published = created.document;
+    },
+  };
+  return { store, commits };
+}
+
+function env() {
+  return {
+    ARTICLE_APPROVAL_SECRET: SECRET,
+    NEXT_PUBLIC_SITE_URL: "https://www.usalef.org",
+  };
+}
+
+function token(action: "approve" | "reject", slug = "lebanon-recovery") {
+  return signApprovalToken({
+    draftId: "fixeddraft1",
+    slug,
+    action,
+    secret: SECRET,
+    now: NOW,
+  });
+}
+
+test("GET renders a confirmation page and does not mutate Sanity", async () => {
+  const { store, commits } = memoryStore({ draft: draftDocument() });
+  const reviewToken = token("approve");
+  const response = await reviewGet(
+    new Request(`https://www.usalef.org/api/submit-article/review?token=${encodeURIComponent(reviewToken)}`),
+    { env: env(), store, now: () => NOW },
+  );
+  const body = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(body, /Lebanon Recovery/);
+  assert.match(body, /lebanon-recovery/);
+  assert.match(body, /method="POST"/);
+  assert.match(body, /Approve &amp; Publish to usalef.org/);
+  assert.match(body, /email scanners cannot complete this step/i);
+  assert.equal(commits.length, 0);
+});
+
+test("GET rejects a tampered token before any write", async () => {
+  const { store, commits } = memoryStore({ draft: draftDocument() });
+  const response = await reviewGet(
+    new Request("https://www.usalef.org/api/submit-article/review?token=not-a-token"),
+    { env: env(), store, now: () => NOW },
+  );
+  assert.equal(response.status, 400);
+  assert.equal(commits.length, 0);
+  const bad = token("approve");
+  const [body, mac] = bad.split(".");
+  const tampered = await reviewGet(
+    new Request(`https://www.usalef.org/api/submit-article/review?token=${encodeURIComponent(`${body}x.${mac}`)}`),
+    { env: env(), store, now: () => NOW },
+  );
+  assert.equal(tampered.status, 401);
+  assert.equal(commits.length, 0);
+});
+
+test("POST approve publishes in one transaction and can fill missing translations", async () => {
+  const { store, commits } = memoryStore({ draft: draftDocument() });
+  const revalidated: string[] = [];
+  const provider: TranslationProvider = {
+    async translate(texts, locale) {
+      return texts.map((text) => `${locale}:${text}`);
+    },
+  };
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve"), action: "reject" }),
+    }),
+    { env: env(), store, now: () => NOW, provider, revalidate: (slug) => revalidated.push(slug) },
+  );
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /Article published/);
+  assert.match(html, /https:\/\/www\.usalef\.org\/blogs-and-articles\/lebanon-recovery/);
+  assert.equal(commits.length, 1);
+  const created = commits[0]?.find((mutation) => mutation.type === "createOrReplace");
+  const deleted = commits[0]?.find((mutation) => mutation.type === "delete");
+  assert.ok(created && created.type === "createOrReplace");
+  assert.ok(deleted && deleted.type === "delete");
+  assert.equal(created.document._id, "fixeddraft1");
+  assert.equal(created.document.publishedAt, "2026-06-01T15:04:05.000Z");
+  assert.equal(Object.hasOwn(created.document, "_rev"), false);
+  assert.equal(deleted.id, "drafts.fixeddraft1");
+  const title = created.document.title as Record<string, string>;
+  assert.equal(title.ar, "ar:Lebanon Recovery");
+  assert.equal(title.es, "es:Lebanon Recovery");
+  assert.equal(title.fr, "fr:Lebanon Recovery");
+  assert.deepEqual(revalidated, ["lebanon-recovery"]);
+
+  const again = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve") }),
+    }),
+    { env: env(), store, now: () => NOW, provider, revalidate: () => revalidated.push("again") },
+  );
+  const againHtml = await again.text();
+  assert.equal(again.status, 200);
+  assert.match(againHtml, /Already published/);
+  assert.equal(commits.length, 1);
+  assert.deepEqual(revalidated, ["lebanon-recovery"]);
+});
+
+test("POST reject deletes only the draft and is idempotent", async () => {
+  const { store, commits } = memoryStore({ draft: draftDocument() });
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("reject") }),
+    }),
+    { env: env(), store, now: () => NOW },
+  );
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /Submission rejected and draft removed\. Nothing was published\./);
+  assert.equal(commits.length, 1);
+  assert.deepEqual(commits[0], [{ type: "delete", id: "drafts.fixeddraft1" }]);
+
+  const again = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("reject") }),
+    }),
+    { env: env(), store, now: () => NOW },
+  );
+  assert.match(await again.text(), /Nothing was published\./);
+  assert.equal(commits.length, 1);
+});
+
+test("POST refuses an expired token without writing", async () => {
+  const { store, commits } = memoryStore({ draft: draftDocument() });
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve") }),
+    }),
+    { env: env(), store, now: () => NOW + 15 * 24 * 60 * 60 * 1000 },
+  );
+  assert.equal(response.status, 400);
+  assert.match(await response.text(), /expired/);
+  assert.equal(commits.length, 0);
+});

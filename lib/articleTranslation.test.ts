@@ -3,9 +3,15 @@ import test from "node:test";
 import type { ArticleBlock } from "./articleSubmissionFormat";
 import {
   createDeepLProvider,
+  createGeminiProvider,
   createOpenAiProvider,
+  excerptNeedsGeneration,
+  fallbackExcerpt,
+  generateExcerpt,
   parseDeepLTranslations,
+  parseGeminiTranslations,
   parseOpenAiTranslations,
+  prepareTranslatedArticle,
   resolveTranslationConfig,
   translateArticle,
   type TranslationProvider,
@@ -59,6 +65,25 @@ test("resolveTranslationConfig stays empty until a provider key is set", () => {
 
   const preferred = resolveTranslationConfig({ OPENAI_API_KEY: "openai-key", DEEPL_API_KEY: "paid-key" });
   assert.equal(preferred?.provider, "openai");
+
+  const gemini = resolveTranslationConfig({ GEMINI_API_KEY: "gemini-key" });
+  assert.equal(gemini?.provider, "gemini");
+  if (gemini?.provider === "gemini") assert.equal(gemini.model, "gemini-2.5-flash");
+  const customGemini = resolveTranslationConfig({
+    TRANSLATION_PROVIDER: "gemini",
+    GEMINI_API_KEY: "gemini-key",
+    GEMINI_TRANSLATION_MODEL: "gemini-2.5-pro",
+    OPENAI_API_KEY: "openai-key",
+  });
+  assert.equal(customGemini?.provider, "gemini");
+  if (customGemini?.provider === "gemini") assert.equal(customGemini.model, "gemini-2.5-pro");
+  assert.equal(resolveTranslationConfig({ TRANSLATION_PROVIDER: "gemini", OPENAI_API_KEY: "openai-key" }), null);
+  const stillOpenAi = resolveTranslationConfig({
+    OPENAI_API_KEY: "openai-key",
+    GEMINI_API_KEY: "gemini-key",
+    DEEPL_API_KEY: "paid-key",
+  });
+  assert.equal(stillOpenAi?.provider, "openai");
 });
 
 test("preserves block structure across arabic, spanish, and french", async () => {
@@ -265,4 +290,120 @@ test("deepl provider sends the target language and preserves order", async () =>
   assert.deepEqual(await direct.translate(["Hello"], "ar"), ["AR:Hello"]);
   assert.deepEqual(parseDeepLTranslations({ translations: [{ text: "Bonjour" }] }, 1), ["Bonjour"]);
   assert.equal(parseDeepLTranslations({ translations: [{ text: 1 }] }, 1), null);
+});
+
+test("gemini provider posts to generateContent and keeps the key out of the url", async () => {
+  const calls: { url: string; apiKey: string; body: string }[] = [];
+  const fetchImpl: typeof fetch = async (input, init) => {
+    const headers = init?.headers as Record<string, string>;
+    const body = String(init?.body);
+    calls.push({ url: String(input), apiKey: headers["x-goog-api-key"], body });
+    const texts = JSON.parse(JSON.parse(body).contents[0].parts[0].text).texts as string[];
+    return new Response(
+      JSON.stringify({
+        candidates: [{ content: { parts: [{ text: JSON.stringify({ translations: texts.map((text) => `es:${text}`) }) }] } }],
+      }),
+      { status: 200 },
+    );
+  };
+  const provider = createGeminiProvider(
+    { provider: "gemini", apiKey: "test-gemini-key", model: "gemini-2.5-flash" },
+    fetchImpl,
+  );
+  assert.deepEqual(await provider.translate(["Banking Reform"], "es"), ["es:Banking Reform"]);
+  assert.equal(calls[0]?.url, "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent");
+  assert.equal(calls[0]?.url.includes("test-gemini-key"), false);
+  assert.equal(calls[0]?.apiKey, "test-gemini-key");
+  assert.equal(calls[0]?.body.includes("test-gemini-key"), false);
+  assert.deepEqual(
+    parseGeminiTranslations({
+      candidates: [{ content: { parts: [{ text: "{\"translations\":[\"Hola\"]}" }] } }],
+    }, 1),
+    ["Hola"],
+  );
+});
+
+const STRONG_EXCERPT = "Depositors still cannot reach most of their savings.";
+const OPENING = [
+  "The country is navigating a long financial crisis. Households have absorbed the first shock. Public services have thinned.",
+];
+
+test("keeps a strong excerpt and replaces a blank one from the opening paragraph", async () => {
+  assert.equal(excerptNeedsGeneration(STRONG_EXCERPT), false);
+  assert.equal(excerptNeedsGeneration(""), true);
+  assert.equal(excerptNeedsGeneration("Too short."), true);
+  assert.equal(excerptNeedsGeneration(`${"word ".repeat(80)}end.`), true);
+  let called = false;
+  const kept = await generateExcerpt(
+    { title: "Lebanon Recovery", excerpt: STRONG_EXCERPT, blocks: BLOCKS },
+    { generator: { async summarize() { called = true; return "Should not be used at all today."; } } },
+  );
+  assert.equal(called, false);
+  assert.equal(kept.source, "submitted");
+  assert.equal(kept.excerpt, STRONG_EXCERPT);
+
+  const prepared = await prepareTranslatedArticle(
+    {
+      title: "Lebanon Recovery",
+      excerpt: "",
+      blocks: [{ type: "paragraph", lines: OPENING }],
+    },
+    { env: {}, logger: () => undefined },
+  );
+  assert.equal(prepared.excerptSource, "fallback");
+  assert.equal(
+    prepared.excerpt,
+    "The country is navigating a long financial crisis. Households have absorbed the first shock.",
+  );
+  assert.equal(prepared.translation.status, "unconfigured");
+  assert.equal(
+    fallbackExcerpt("Lebanon Recovery", [{ type: "paragraph", lines: OPENING }]),
+    prepared.excerpt,
+  );
+});
+
+test("uses the summary generator when the excerpt is weak and falls back when it fails", async () => {
+  const generated = await generateExcerpt(
+    { title: "Lebanon Recovery", excerpt: "Too short.", blocks: BLOCKS },
+    {
+      generator: {
+        async summarize() {
+          return "Families still cannot reach their savings today. The next budget is the first real test of reform. A third sentence should be dropped.";
+        },
+      },
+    },
+  );
+  assert.equal(generated.source, "generated");
+  assert.equal(
+    generated.excerpt,
+    "Families still cannot reach their savings today. The next budget is the first real test of reform.",
+  );
+
+  const failed = await generateExcerpt(
+    {
+      title: "Lebanon Recovery",
+      excerpt: "",
+      blocks: [{ type: "paragraph", lines: OPENING }],
+    },
+    {
+      generator: { async summarize() { throw new Error("summary down"); } },
+      logger: () => undefined,
+    },
+  );
+  assert.equal(failed.source, "fallback");
+  assert.match(failed.excerpt, /long financial crisis/);
+
+  const deepl = await generateExcerpt(
+    {
+      title: "Lebanon Recovery",
+      excerpt: "",
+      blocks: [{ type: "paragraph", lines: OPENING }],
+    },
+    {
+      env: { TRANSLATION_PROVIDER: "deepl", DEEPL_API_KEY: "test-key" },
+      fetchImpl: async () => { throw new Error("should not fetch"); },
+      logger: () => undefined,
+    },
+  );
+  assert.equal(deepl.source, "fallback");
 });

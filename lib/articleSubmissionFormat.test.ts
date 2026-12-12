@@ -218,6 +218,27 @@ test("plain text fallback includes translation status and draft preview links", 
   assert.equal(text.includes("<"), false);
 });
 
+test("plain text fallback includes approve and reject links", () => {
+  const text = buildArticleSubmissionText({
+    name: "Ada",
+    email: "ada@example.com",
+    title: "A title",
+    excerpt: "Short excerpt",
+    content: "Line one",
+    showAuthorName: true,
+    hasFeaturedImage: false,
+    reviewNote: "Approve and Publish opens a confirmation page first, so email scanners cannot publish or delete the draft.",
+    previewUrl: "https://www.usalef.org/api/draft-mode/enable?slug=a-title",
+    approveUrl: "https://www.usalef.org/api/submit-article/review?token=approve-token",
+    rejectUrl: "https://www.usalef.org/api/submit-article/review?token=reject-token",
+  });
+  assert.match(text, /confirmation page first/);
+  assert.match(text, /Preview Draft: https:\/\/www\.usalef\.org\/api\/draft-mode\/enable\?slug=a-title/);
+  assert.match(text, /Approve and Publish: https:\/\/www\.usalef\.org\/api\/submit-article\/review\?token=approve-token/);
+  assert.match(text, /Reject Submission: https:\/\/www\.usalef\.org\/api\/submit-article\/review\?token=reject-token/);
+  assert.equal(text.includes("<"), false);
+});
+
 test("image attachment uses base64 content and the Resend contentId field", () => {
   const bytes = Buffer.from("image-bytes");
   const attachment = buildSubmissionImageAttachment({

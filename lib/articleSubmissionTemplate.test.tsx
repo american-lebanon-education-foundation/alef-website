@@ -101,3 +101,35 @@ test("renders formatted word paste, translation status, and draft preview links"
   assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.equal(html.includes("<script>alert"), false);
 });
+
+test("renders preview, approve, and reject buttons", async () => {
+  const html = await render(
+    React.createElement(ArticleSubmissionTemplate, {
+      name: "Ada",
+      email: "ada@example.com",
+      title: "Lebanon Recovery Agenda",
+      excerpt: "Depositors still cannot reach most of their savings.",
+      content: "The country is navigating a long financial crisis.",
+      featuredImageCid: "featured-image",
+      excerptNotice: "A short summary was prepared from the article because the submitted excerpt was missing, too short, or too long.",
+      reviewActions: {
+        previewUrl: "https://www.usalef.org/api/draft-mode/enable?secret=preview-secret&slug=lebanon-recovery&locale=en",
+        approveUrl: "https://www.usalef.org/api/submit-article/review?token=approve-token",
+        rejectUrl: "https://www.usalef.org/api/submit-article/review?token=reject-token",
+        note: "Approve and Publish opens a confirmation page first, so email scanners cannot publish or delete the draft. Confirming publishes the formatted English, Arabic, Spanish, and French article directly. No manual formatting is required.",
+      },
+    }),
+  );
+
+  assert.match(html, /Preview Draft/);
+  assert.match(html, /Approve &amp; Publish/);
+  assert.match(html, /Reject Submission/);
+  assert.match(html, /confirmation page first/);
+  assert.match(html, /email scanners cannot publish or delete the draft/);
+  assert.match(html, /href="https:\/\/www\.usalef\.org\/api\/submit-article\/review\?token=approve-token"/);
+  assert.match(html, /href="https:\/\/www\.usalef\.org\/api\/submit-article\/review\?token=reject-token"/);
+  assert.match(html, /api\/draft-mode\/enable/);
+  assert.match(html, /cid:featured-image/);
+  assert.match(html, /A short summary was prepared from the article/);
+  assert.equal(html.includes("javascript:"), false);
+});

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { POLICY_ARTICLE } from "./articleSubmissionFixture";
 import { parseArticleBlocks, type ArticleBlock } from "./articleSubmissionFormat";
-import { blocksToPortableText } from "./articlePortableText";
+import { blocksToPortableText, portableTextToArticleBlocks } from "./articlePortableText";
 
 const SAMPLE: ArticleBlock[] = [
   { type: "heading", level: 1, text: "Title" },
@@ -80,6 +80,17 @@ test("converts the pasted policy article without collapsing sections", () => {
   assert.equal(blocks.some((block) => block.style === "h3"), true);
   assert.equal(blocks.some((block) => block.listItem === "bullet"), true);
   assert.equal(blocks.some((block) => block.listItem === "number"), true);
+});
+
+test("round trips portable text back into article blocks", () => {
+  const source: ArticleBlock[] = [
+    { type: "heading", level: 2, text: "BANKING REFORM" },
+    { type: "paragraph", lines: ["Depositors still cannot reach their savings."] },
+    { type: "list", ordered: false, items: ["Name the losses", "Report progress"] },
+    { type: "heading", level: 3, text: "What Comes Next" },
+    { type: "list", ordered: true, items: ["Restore supply."] },
+  ];
+  assert.deepEqual(portableTextToArticleBlocks(blocksToPortableText(source)), source);
 });
 
 test("returns no blocks for empty input", () => {

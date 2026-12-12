@@ -77,3 +77,43 @@ export function blocksToPortableText(blocks: ArticleBlock[]): PortableTextBlock[
 
   return output;
 }
+
+function spanText(children: unknown): string {
+  if (!Array.isArray(children)) return "";
+  return children
+    .map((child) => {
+      if (!child || typeof child !== "object") return "";
+      return typeof (child as { text?: unknown }).text === "string" ? (child as { text: string }).text : "";
+    })
+    .join("")
+    .trim();
+}
+
+export function portableTextToArticleBlocks(value: unknown): ArticleBlock[] {
+  if (!Array.isArray(value)) return [];
+  const blocks: ArticleBlock[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as Record<string, unknown>;
+    if (record._type !== "block") continue;
+    const text = spanText(record.children);
+    if (!text) continue;
+    if (record.listItem === "bullet" || record.listItem === "number") {
+      const ordered = record.listItem === "number";
+      const previous = blocks[blocks.length - 1];
+      if (previous?.type === "list" && previous.ordered === ordered) {
+        previous.items.push(text);
+      } else {
+        blocks.push({ type: "list", ordered, items: [text] });
+      }
+      continue;
+    }
+    if (record.style === "h1" || record.style === "h2" || record.style === "h3") {
+      const level = record.style === "h3" ? 3 : record.style === "h1" ? 1 : 2;
+      blocks.push({ type: "heading", level, text });
+      continue;
+    }
+    blocks.push({ type: "paragraph", lines: [text] });
+  }
+  return blocks;
+}
