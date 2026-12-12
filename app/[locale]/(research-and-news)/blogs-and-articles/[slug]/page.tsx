@@ -1,4 +1,4 @@
-import { client } from "@/sanity/lib/client";
+import { client, draftClient } from "@/sanity/lib/client";
 import { urlFor } from '@/sanity/lib/image';
 import { Link } from '@/i18n/routing';
 import SkeletonImage from "@/app/components/CommonCom/SkeletonImage";
@@ -12,6 +12,23 @@ import { buildBreadcrumbs, languageAlternates, localizedUrl, SITE_NAME } from '@
 import { Metadata } from 'next';
 import { ReactNode } from 'react';
 import Image from 'next/image';
+import { draftMode } from 'next/headers';
+import { exitPreviewPath } from '@/lib/draftPreview';
+
+async function fetchBlogPost(query: string, slug: string, locale: string) {
+    const { isEnabled } = await draftMode();
+    if (isEnabled) {
+        const post = await draftClient.fetch(query, { slug, locale }, {
+            cache: 'no-store',
+            useCdn: false,
+            perspective: 'drafts',
+        });
+        return { post, isDraft: true };
+    }
+
+    const post = await client.fetch(query, { slug, locale });
+    return { post, isDraft: false };
+}
 
 function isAlefTeamAuthor(author?: { name?: string | null; position?: string | null; discloseName?: boolean } | null): boolean {
     if (!author) return true;
@@ -39,10 +56,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       mainImage
     }
   `;
-    const post = await client.fetch(query, { slug, locale });
+    const { post, isDraft } = await fetchBlogPost(query, slug, locale);
 
     if (!post) {
-        return {};
+        return isDraft ? { robots: { index: false, follow: false } } : {};
     }
 
     const pagePath = `/blogs-and-articles/${slug}`;
@@ -75,7 +92,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             title,
             description,
             images: imageUrl ? [imageUrl] : undefined,
-        }
+        },
+        ...(isDraft ? { robots: { index: false, follow: false } } : {}),
     };
 }
 
@@ -182,7 +200,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     }
   `;
 
-    const post = await client.fetch(query, { slug, locale });
+    const { post, isDraft } = await fetchBlogPost(query, slug, locale);
 
     if (!post) {
         notFound();
@@ -227,15 +245,30 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
     return (
         <div className="bg-background min-h-screen flex flex-col relative overflow-hidden selection:bg-red selection:text-foreground">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
-            />
-            <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
+            {isDraft ? null : (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
+                />
+            )}
+            {isDraft ? null : <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />}
             {/* Background elements */}
             <div className="absolute top-0 left-0 w-full h-[1000px] bg-linear-to-b from-blue/10 to-transparent pointer-events-none"></div>
 
             <main className="grow pt-32 px-4 md:px-8 lg:px-12 max-w-[900px] mx-auto w-full z-10 relative">
+                {isDraft ? (
+                    <div className="mb-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border border-foreground/20 bg-foreground/5 px-4 py-3">
+                        <p className="font-oswald text-xs uppercase tracking-widest text-foreground/80">
+                            Draft preview. This article is not published.
+                        </p>
+                        <a
+                            href={exitPreviewPath(locale, slug)}
+                            className="font-oswald text-xs uppercase tracking-widest text-red underline underline-offset-4"
+                        >
+                            Exit Preview
+                        </a>
+                    </div>
+                ) : null}
 
                 {/* Article Top Section */}
                 <div className="mb-12">
@@ -321,7 +354,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 {/* Article Body */}
                 <article className="mb-24 font-oswald">
                     <ArticleProgressClient>
-                        <PortableText value={post.body} components={portableTextComponents} />
+                        {isDraft && !post.body ? (
+                            <p className="font-oswald text-lg text-foreground/70">This draft has no article body yet.</p>
+                        ) : (
+                            <PortableText value={post.body} components={portableTextComponents} />
+                        )}
                     </ArticleProgressClient>
                 </article>
 
