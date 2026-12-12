@@ -1597,7 +1597,7 @@
       "contentLabel": "محتوى المقال",
       "contentPlaceholder": "اكتب مقالك هنا... (الحد الأدنى 500 حرف)",
       "imageLabel": "الصورة المميزة",
-      "imageHelp": "قم بتحميل صورة عالية الجودة (JPG, PNG, WebP - حد أقصى 5 ميجابايت)",
+      "imageHelp": "قم بتحميل صورة عالية الجودة (JPG أو PNG أو WebP أو GIF). الحد الأقصى 4 ميجابايت.",
       "imageButton": "اختر صورة",
       "imageSelected": "تم اختيار الصورة",
       "changeImage": "تغيير الصورة",

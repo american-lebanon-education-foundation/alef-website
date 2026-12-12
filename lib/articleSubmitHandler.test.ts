@@ -61,7 +61,7 @@ test("rejects a disguised image and an oversized image before sending mail", asy
   assert.match(await bad.json().then((body) => body.error), /JPEG, PNG, WEBP, or GIF/);
   assert.equal(sent.length, 0);
 
-  const bytes = Buffer.alloc(10 * 1024 * 1024 + 1);
+  const bytes = Buffer.alloc(4 * 1024 * 1024 + 1);
   bytes[0] = 0xff;
   bytes[1] = 0xd8;
   bytes[2] = 0xff;
@@ -71,6 +71,7 @@ test("rejects a disguised image and an oversized image before sending mail", asy
     send: async () => ({ ok: true }),
   });
   assert.equal(tooBig.status, 413);
+  assert.equal((await tooBig.json()).error, "Image must be 4 MB or smaller.");
 });
 
 test("rejects a missing title, an invalid email, and a malformed body", async () => {

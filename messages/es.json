@@ -1591,7 +1591,7 @@
       "contentLabel": "Contenido del Artículo",
       "contentPlaceholder": "Escribe tu artículo aquí... (Mínimo 500 caracteres)",
       "imageLabel": "Imagen Destacada",
-      "imageHelp": "Sube una imagen de alta calidad (JPG, PNG, WebP - Máx 5MB)",
+      "imageHelp": "Sube una imagen de alta calidad (JPG, PNG, WebP o GIF). Máximo 4 MB.",
       "imageButton": "Elegir Imagen",
       "imageSelected": "Imagen Seleccionada",
       "changeImage": "Cambiar Imagen",

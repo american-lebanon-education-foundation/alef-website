@@ -11,6 +11,7 @@ import {
   normalizeNewlines,
   parseArticleBlocks,
   singleLine,
+  MAX_FEATURED_IMAGE_BYTES,
   validateSubmissionImage,
   type SubmissionImageInput,
 } from "./articleSubmissionFormat";
@@ -128,8 +129,8 @@ export async function handleArticleSubmission(request: Request, deps: SubmitHand
 
   let imageFile: SubmissionImageInput | null = null;
   if (image instanceof File && image.size > 0) {
-    if (image.size > 10 * 1024 * 1024) {
-      return json(413, "The featured image must be 10 MB or smaller.");
+    if (image.size > MAX_FEATURED_IMAGE_BYTES) {
+      return json(413, "Image must be 4 MB or smaller.");
     }
     const bytes = Buffer.from(await image.arrayBuffer());
     imageFile = { name: image.name, type: image.type, bytes };

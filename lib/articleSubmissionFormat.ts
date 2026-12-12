@@ -362,7 +362,7 @@ function safeImageFilename(name: string, contentType: string): string {
   return `featured-image.${extensionFor(contentType)}`;
 }
 
-export const MAX_FEATURED_IMAGE_BYTES = 10 * 1024 * 1024;
+export const MAX_FEATURED_IMAGE_BYTES = 4 * 1024 * 1024;
 
 export type AllowedImageType = "image/jpeg" | "image/png" | "image/webp" | "image/gif";
 
@@ -400,13 +400,24 @@ export function validateSubmissionImage(file: SubmissionImageInput): ImageValida
     return { ok: false, status: 400, error: "The featured image is empty." };
   }
   if (file.bytes.length > MAX_FEATURED_IMAGE_BYTES) {
-    return { ok: false, status: 413, error: "The featured image must be 10 MB or smaller." };
+    return { ok: false, status: 413, error: "Image must be 4 MB or smaller." };
   }
   const detected = detectImageType(file.bytes);
   if (!detected) {
     return { ok: false, status: 400, error: "Use a JPEG, PNG, WEBP, or GIF image." };
   }
   return { ok: true, contentType: detected };
+}
+
+export function submissionFailureMessage(status: number, raw: string): string {
+  if (status === 413) return "Image must be 4 MB or smaller.";
+  try {
+    const parsed = JSON.parse(raw) as { error?: unknown };
+    if (parsed && typeof parsed.error === "string" && parsed.error.trim()) return parsed.error.trim();
+  } catch {
+    // Platform responses such as a plain text payload limit are not JSON.
+  }
+  return "The article could not be submitted. Please try again.";
 }
 
 export function buildSubmissionImageAttachment(

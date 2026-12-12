@@ -15,6 +15,7 @@ import {
     BookOpen
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { submissionFailureMessage } from "@/lib/articleSubmissionFormat";
 
 export default function SubmitArticlePage() {
     const t = useTranslations('SubmitArticlePage');
@@ -62,8 +63,8 @@ export default function SubmitArticlePage() {
                 setErrors(prev => ({ ...prev, image: "Use a JPEG, PNG, WEBP, or GIF image." }));
                 return;
             }
-            if (file.size > 10 * 1024 * 1024) {
-                setErrors(prev => ({ ...prev, image: "Image must be 10 MB or smaller." }));
+            if (file.size > 4 * 1024 * 1024) {
+                setErrors(prev => ({ ...prev, image: "Image must be 4 MB or smaller." }));
                 return;
             }
             setSelectedImage(file);
@@ -148,10 +149,9 @@ export default function SubmitArticlePage() {
                 body: formDataToSend,
             });
 
-            const result = await response.json();
-
+            const raw = await response.text();
             if (!response.ok) {
-                throw new Error(result.error || 'Failed to submit article');
+                throw new Error(submissionFailureMessage(response.status, raw));
             }
 
             setIsSubmitted(true);

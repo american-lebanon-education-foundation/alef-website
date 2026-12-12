@@ -1596,7 +1596,7 @@
       "contentLabel": "Article Content",
       "contentPlaceholder": "Write your article here... (Minimum 500 characters)",
       "imageLabel": "Featured Image",
-      "imageHelp": "Upload a high-quality image (JPG, PNG, WebP - Max 5MB)",
+      "imageHelp": "Upload a high quality image (JPG, PNG, WebP, or GIF). Max 4 MB.",
       "imageButton": "Choose Image",
       "imageSelected": "Image Selected",
       "changeImage": "Change Image",

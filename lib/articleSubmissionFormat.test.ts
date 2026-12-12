@@ -7,6 +7,8 @@ import {
   buildSubmissionImageAttachment,
   normalizeNewlines,
   parseArticleBlocks,
+  MAX_FEATURED_IMAGE_BYTES,
+  submissionFailureMessage,
   validateSubmissionImage,
 } from "./articleSubmissionFormat";
 
@@ -289,7 +291,17 @@ test("empty files are skipped and disguised or svg images are rejected", () => {
     bytes: Buffer.from("<svg onload=\"alert(1)\"></svg>"),
   });
   assert.equal(svg.ok, false);
-  const huge = Buffer.alloc(10 * 1024 * 1024 + 1);
+  const exact = Buffer.alloc(MAX_FEATURED_IMAGE_BYTES);
+  exact[0] = 0x89;
+  exact[1] = 0x50;
+  exact[2] = 0x4e;
+  exact[3] = 0x47;
+  exact[4] = 0x0d;
+  exact[5] = 0x0a;
+  exact[6] = 0x1a;
+  exact[7] = 0x0a;
+  assert.equal(validateSubmissionImage({ name: "exact.png", type: "image/png", bytes: exact }).ok, true);
+  const huge = Buffer.alloc(MAX_FEATURED_IMAGE_BYTES + 1);
   huge[0] = 0x89;
   huge[1] = 0x50;
   huge[2] = 0x4e;
@@ -300,7 +312,13 @@ test("empty files are skipped and disguised or svg images are rejected", () => {
   huge[7] = 0x0a;
   const oversized = validateSubmissionImage({ name: "big.png", type: "image/png", bytes: huge });
   assert.equal(oversized.ok, false);
-  if (!oversized.ok) assert.equal(oversized.status, 413);
+  if (!oversized.ok) {
+    assert.equal(oversized.status, 413);
+    assert.equal(oversized.error, "Image must be 4 MB or smaller.");
+  }
+  assert.equal(submissionFailureMessage(413, "FUNCTION_PAYLOAD_TOO_LARGE"), "Image must be 4 MB or smaller.");
+  assert.equal(submissionFailureMessage(400, "{\"error\":\"A title is required.\"}"), "A title is required.");
+  assert.equal(submissionFailureMessage(502, "not json"), "The article could not be submitted. Please try again.");
   const jpeg = validateSubmissionImage({
     name: "a.jpg",
     type: "text/plain",
