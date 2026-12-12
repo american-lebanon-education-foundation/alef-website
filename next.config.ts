@@ -38,6 +38,9 @@ const nextConfig: NextConfig = {
       },
       // Malformed links that repeated the domain inside the path.
       { source: '/usalef.org/:path*', destination: '/:path*', permanent: true },
+      // Old Privacy Policy filename. The file on disk is privacyPolicy.pdf.
+      { source: '/footerDocuments/Privacy_Policy.pdf', destination: '/footerDocuments/privacyPolicy.pdf', permanent: true },
+      { source: '/:locale(en|ar|es|fr)/footerDocuments/Privacy_Policy.pdf', destination: '/footerDocuments/privacyPolicy.pdf', permanent: true },
       // Static documents never have a locale prefix. Old locale prefixed links returned 404.
       { source: '/:locale(ar|es|fr)/:dir(about|footerDocuments)/:file*', destination: '/:dir/:file*', permanent: true },
     ];
