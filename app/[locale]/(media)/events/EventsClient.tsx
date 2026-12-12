@@ -78,22 +78,6 @@ const EventCard = ({
                 </div>
             </div>
 
-            {/* Pricing / Contribution Badges if available */}
-            {(event.admission || event.sponsorship) && (
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                    {event.admission && (
-                        <span className="font-oswald text-xs tracking-wider uppercase px-3.5 py-1.5 bg-white/10 border border-white/15 text-white rounded-sm font-medium">
-                            Admission: <strong className="text-white font-bold">{event.admission}</strong>
-                        </span>
-                    )}
-                    {event.sponsorship && (
-                        <span className="font-oswald text-xs tracking-wider uppercase px-3.5 py-1.5 bg-white/10 border border-white/15 text-white rounded-sm font-medium">
-                            Sponsorship: <strong className="text-white font-bold">{event.sponsorship}</strong>
-                        </span>
-                    )}
-                </div>
-            )}
-
             {/* CTA Action */}
             <div className="pt-2 flex flex-wrap items-center gap-4">
                 <Link

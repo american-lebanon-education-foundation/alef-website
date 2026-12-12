@@ -1,15 +1,36 @@
 "use client";
 
 import SkeletonImage from "@/app/components/CommonCom/SkeletonImage";
-import { Calendar, MapPin, Clock, Mic, X } from "lucide-react";
+import { Calendar, MapPin, Clock, Mic, X, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+const EVENT_1_GALLERY_IMAGES = Array.from(
+    { length: 27 },
+    (_, i) => `/events/Event_1/Event_1_Img_${i + 1}.jpg`
+);
+
 export default function GatheringForNewLebanonPage() {
     const t = useTranslations("EventsPage");
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const currentGalleryIndex = selectedImage ? EVENT_1_GALLERY_IMAGES.indexOf(selectedImage) : -1;
+    const isGalleryImage = currentGalleryIndex !== -1;
+
+    const handlePrevImage = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        if (!isGalleryImage) return;
+        const prevIndex = (currentGalleryIndex - 1 + EVENT_1_GALLERY_IMAGES.length) % EVENT_1_GALLERY_IMAGES.length;
+        setSelectedImage(EVENT_1_GALLERY_IMAGES[prevIndex]);
+    };
+
+    const handleNextImage = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        if (!isGalleryImage) return;
+        const nextIndex = (currentGalleryIndex + 1) % EVENT_1_GALLERY_IMAGES.length;
+        setSelectedImage(EVENT_1_GALLERY_IMAGES[nextIndex]);
+    };
 
     const eventSchema = {
         "@context": "https://schema.org",
@@ -32,7 +53,7 @@ export default function GatheringForNewLebanonPage() {
             }
         },
         "image": [
-            "https://www.usalef.org/events/Event_Image.jpg"
+            "https://www.usalef.org/events/Event_1/Event_Image.jpg"
         ],
         "description": t("hero.descriptionPart1") + " " + t("hero.descriptionPart2"),
         "organizer": {
@@ -83,7 +104,7 @@ export default function GatheringForNewLebanonPage() {
                     <div className="relative w-full h-auto">
                         <div className="absolute inset-0 bg-blue/10 pointer-events-none z-10"></div>
                         <Image
-                            src="/events/Event_Image.jpg"
+                            src="/events/Event_1/Event_Image.jpg"
                             alt="ALEF Event"
                             width={1200}
                             height={600}
@@ -177,7 +198,7 @@ export default function GatheringForNewLebanonPage() {
                 <div className="grid md:grid-cols-2 gap-6">
                     <div className="md:col-span-2 bg-blue border border-white/10 p-8 rounded-sm shadow-xl relative flex flex-col items-center text-center">
                         <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-red shadow-lg shadow-red/20 mb-6">
-                            <Image src="/events/Camille_Chamoun.jpeg" alt="Camille Chamoun" width={96} height={96} className="w-full h-full object-cover object-top" />
+                            <Image src="/events/Event_1/Camille_Chamoun.jpeg" alt="Camille Chamoun" width={96} height={96} className="w-full h-full object-cover object-top" />
                         </div>
                         <h4 className="font-bebas text-3xl text-white mb-2">{t("speakers.list.camille.name")}</h4>
                         <div className="text-red font-oswald uppercase tracking-widest text-sm mb-4">{t("speakers.list.camille.title")}</div>
@@ -213,7 +234,7 @@ export default function GatheringForNewLebanonPage() {
                         className="w-full h-full object-cover"
                         controls
                         preload="metadata"
-                        poster="/events/Event_Image.jpg"
+                        poster="/events/Event_1/Event_Image.jpg"
                         src="https://www.dropbox.com/scl/fi/wveuqjjib4wkeywopt9sk/ALEF-Inaugural-Dinner.mp4?rlkey=6sfjvhx3s58ht2hcv044emyrd&e=1&st=z028hcou&bmus=1&raw=1"
                     >
                         Your browser does not support the video tag.
@@ -285,12 +306,31 @@ export default function GatheringForNewLebanonPage() {
                             to { opacity: 1; transform: scale(1); }
                         }
                     `}</style>
-                    <button 
-                        onClick={(e) => { e.stopPropagation(); setSelectedImage(null); }} 
-                        className="absolute top-4 right-4 md:top-8 md:right-8 z-10 bg-red hover:bg-[#c4151c] text-white p-3 rounded-full transition-colors shadow-2xl"
+                    <button
+                        onClick={(e) => { e.stopPropagation(); setSelectedImage(null); }}
+                        className="absolute top-4 right-4 md:top-8 md:right-8 z-50 bg-black/60 hover:bg-red text-white p-3 rounded-full transition-all shadow-lg border border-white/20 cursor-pointer"
+                        aria-label="Close modal"
                     >
                         <X className="w-6 h-6" />
                     </button>
+                    {isGalleryImage && (
+                        <>
+                            <button
+                                className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 p-3 bg-black/60 hover:bg-red text-white rounded-full transition-all shadow-lg border border-white/20 cursor-pointer"
+                                onClick={handlePrevImage}
+                                aria-label="Previous image"
+                            >
+                                <ChevronLeft className="w-6 h-6" />
+                            </button>
+                            <button
+                                className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 p-3 bg-black/60 hover:bg-red text-white rounded-full transition-all shadow-lg border border-white/20 cursor-pointer"
+                                onClick={handleNextImage}
+                                aria-label="Next image"
+                            >
+                                <ChevronRight className="w-6 h-6" />
+                            </button>
+                        </>
+                    )}
                     <div 
                         className="relative w-full max-w-7xl h-full flex items-center justify-center" 
                         onClick={(e) => e.stopPropagation()}
