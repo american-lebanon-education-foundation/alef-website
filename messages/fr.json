@@ -1141,6 +1141,11 @@
       "connectError": "Impossible de se connecter au serveur de paiement.",
       "loginRequired": "Vous devez être connecté pour faire un don. Voulez-vous vous connecter maintenant ?"
     },
+    "trust": {
+      "status": "Organisme sans but lucratif enregistré 501(c)(3)",
+      "einLabel": "Numéro d'identification fiscale (EIN)",
+      "deductible": "Dons déductibles de l'impôt dans toute la mesure permise par la loi américaine"
+    },
     "footer": {
       "taxInfo": "* ALEF est une organisation à but non lucratif enregistrée 501(c)(3). Tous les dons sont déductibles d'impôt."
     },
@@ -1167,10 +1172,6 @@
         "tryAgain": "Essayer un Autre Email"
       }
     }
-  },
-  "TestimonialsPage": {
-    "title": "EN COURS",
-    "description": "Cette page est actuellement en cours de développement."
   },
   "CongressionalAdvocacyPage": {
     "title": "GROUPE DE PLAIDOYER AU CONGRÈS",

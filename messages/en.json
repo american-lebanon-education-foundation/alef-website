@@ -1141,6 +1141,11 @@
       "connectError": "Could not connect to payment server.",
       "loginRequired": "You must be logged in to donate. Would you like to log in now?"
     },
+    "trust": {
+      "status": "Registered 501(c)(3) nonprofit",
+      "einLabel": "EIN",
+      "deductible": "Donations are tax-deductible to the fullest extent permitted by U.S. law"
+    },
     "footer": {
       "taxInfo": "* ALEF is a registered 501(c)(3) non-profit organization (Tax ID: 41-3957218). All donations are tax-deductible to the full extent of the law."
     },
@@ -1167,10 +1172,6 @@
         "tryAgain": "Try Another Email"
       }
     }
-  },
-  "TestimonialsPage": {
-    "title": "IN PROGRESS",
-    "description": "This page is currently under development."
   },
   "CongressionalAdvocacyPage": {
     "title": "CONGRESSIONAL ADVOCACY GROUP",

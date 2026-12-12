@@ -1135,6 +1135,11 @@
       "connectError": "No se pudo conectar al servidor de pagos.",
       "loginRequired": "Debes iniciar sesión para donar. ¿Quieres iniciar sesión ahora?"
     },
+    "trust": {
+      "status": "Organización sin fines de lucro registrada 501(c)(3)",
+      "einLabel": "EIN",
+      "deductible": "Todas las donaciones son deducibles de impuestos"
+    },
     "footer": {
       "taxInfo": "* ALEF es una organización sin fines de lucro registrada 501(c)(3). Todas las donaciones son deducibles de impuestos."
     },
@@ -1161,10 +1166,6 @@
         "tryAgain": "Probar Otro Correo"
       }
     }
-  },
-  "TestimonialsPage": {
-    "title": "EN PROGRESO",
-    "description": "Esta página está actualmente en desarrollo."
   },
   "CongressionalAdvocacyPage": {
     "title": "GRUPO DE DEFENSA EN EL CONGRESO",

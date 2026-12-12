@@ -1,94 +1,122 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { LEGAL_PAGES_LIVE } from "@/lib/legalContent";
 import { client } from "@/sanity/lib/client";
 import { CARD_DATA } from "@/app/[locale]/(research-and-news)/house-of-cards/card-data";
+import { routing } from "@/i18n/routing";
+import { languageAlternates, localizedUrl } from "@/lib/seo";
 
-const getAlternateUrls = (route: string) => {
-  const cleanRoute = route === '/' ? '' : route;
-  return {
-    en: `https://www.usalef.org${cleanRoute}`,
-    fr: `https://www.usalef.org/fr${cleanRoute}`,
-    ar: `https://www.usalef.org/ar${cleanRoute}`,
-    es: `https://www.usalef.org/es${cleanRoute}`,
-  };
+// Rebuild the sitemap at most once an hour so newly published Sanity posts
+// are listed without waiting for a redeploy.
+export const revalidate = 3600;
+
+type ChangeFrequency = "daily" | "weekly" | "monthly";
+
+type SitemapRoute = {
+  path: string;
+  priority: number;
+  changeFrequency: ChangeFrequency;
+  lastModified?: string;
 };
 
-const makeSitemapItem = (
-  route: string, 
-  priority: number = 0.8, 
-  changeFreq: 'daily' | 'weekly' | 'monthly' = 'weekly',
-  lastMod?: string | Date
-) => {
-  const cleanRoute = route === '/' ? '' : route;
-  return {
-    url: `https://www.usalef.org${cleanRoute}`,
-    lastModified: lastMod ? new Date(lastMod) : new Date(),
-    changeFrequency: changeFreq,
-    priority,
-    alternates: {
-      languages: getAlternateUrls(route),
-    },
-  };
-};
-
-const staticRoutes = [
-  { path: '/', priority: 1.0 },
-  { path: '/alef-profile', priority: 0.8 },
-  { path: '/core-values', priority: 0.8 },
-  { path: '/strategic-plan', priority: 0.8 },
-  { path: '/experts-corner', priority: 0.8 },
-  { path: '/why-join-us', priority: 0.8 },
-  { path: '/sponsors', priority: 0.7 },
-  { path: '/testimonials', priority: 0.7 },
-  { path: '/congressional-advocacy', priority: 0.8 },
-  { path: '/get-involved', priority: 0.8 },
-  { path: '/blogs-and-articles', priority: 0.8 },
-  { path: '/alef-in-the-news', priority: 0.8 },
-  { path: '/house-of-corruption', priority: 0.8 },
-  { path: '/house-of-cards', priority: 0.8 },
-  { path: '/archives', priority: 0.7 },
-  { path: '/book-recommendations', priority: 0.6 },
-  { path: '/fallen-martyrs', priority: 0.7 },
-  { path: '/videos', priority: 0.7 },
-  { path: '/shorts', priority: 0.6 },
-  { path: '/podcasts', priority: 0.7 },
-  { path: '/webinars', priority: 0.7 },
-  { path: '/events', priority: 0.7 },
-  { path: '/events/children-of-hezbollah', priority: 0.7 },
-  { path: '/events/gathering-for-a-new-lebanon', priority: 0.6 },
-  { path: '/campaigns', priority: 0.8 },
-  { path: '/assassinated-leaders', priority: 0.7 },
-  { path: '/contact', priority: 0.7 },
-  { path: '/faq', priority: 0.7 },
-  { path: '/donate', priority: 0.8 },
-  { path: '/hezbollah-accountability-act', priority: 0.8 },
+// Every indexable static route. Utility pages (login, profile, submit forms, donate success)
+// are noindex and stay out of the sitemap. /assassinated-leaders now redirects to /fallen-martyrs.
+const staticRoutes: { path: string; priority: number; changeFrequency?: ChangeFrequency }[] = [
+  { path: "/", priority: 1.0, changeFrequency: "daily" },
+  { path: "/alef-profile", priority: 0.8 },
+  { path: "/core-values", priority: 0.8 },
+  { path: "/strategic-plan", priority: 0.8 },
+  { path: "/experts-corner", priority: 0.8 },
+  { path: "/why-join-us", priority: 0.8 },
+  { path: "/sponsors", priority: 0.7 },
+  { path: "/testimonials", priority: 0.7 },
+  { path: "/congressional-advocacy", priority: 0.8 },
+  { path: "/get-involved", priority: 0.8 },
+  { path: "/blogs-and-articles", priority: 0.8, changeFrequency: "daily" },
+  { path: "/alef-in-the-news", priority: 0.8 },
+  { path: "/house-of-corruption", priority: 0.8 },
+  { path: "/house-of-cards", priority: 0.8 },
+  { path: "/archives", priority: 0.7 },
+  { path: "/book-recommendations", priority: 0.6 },
+  { path: "/fallen-martyrs", priority: 0.7 },
+  { path: "/videos", priority: 0.7 },
+  { path: "/shorts", priority: 0.6 },
+  { path: "/podcasts", priority: 0.7 },
+  { path: "/webinars", priority: 0.7 },
+  { path: "/events", priority: 0.7 },
+  { path: "/events/children-of-hezbollah", priority: 0.7 },
+  { path: "/events/gathering-for-a-new-lebanon", priority: 0.6 },
+  { path: "/campaigns", priority: 0.8 },
+  { path: "/campaigns/alef-youth-sovereignty-academy", priority: 0.7 },
+  { path: "/contact", priority: 0.7 },
+  { path: "/faq", priority: 0.7 },
+  { path: "/donate", priority: 0.8 },
+  { path: "/hezbollah-accountability-act", priority: 0.8 },
+  // Legal pages join the sitemap only after approval (see lib/legalContent.ts).
+  ...(LEGAL_PAGES_LIVE
+    ? [
+        { path: "/privacy", priority: 0.4 },
+        { path: "/sms-terms", priority: 0.4 },
+      ]
+    : []),
 ];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // 1. Map static routes
-  const staticItems = staticRoutes.map(route =>
-    makeSitemapItem(route.path, route.priority, route.path === '/' ? 'daily' : 'weekly')
-  );
+/** One entry per locale URL, each carrying the full hreflang set. */
+function expandLocales(route: SitemapRoute): MetadataRoute.Sitemap {
+  const languages = languageAlternates(route.path);
+  return routing.locales.map((locale) => ({
+    url: localizedUrl(locale, route.path),
+    // Only send lastmod when we have a real date. A fake "now" teaches Google to ignore it.
+    ...(route.lastModified ? { lastModified: new Date(route.lastModified) } : {}),
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+    alternates: { languages },
+  }));
+}
 
-  // 2. Query Sanity for all blog posts
-  let blogItems: MetadataRoute.Sitemap = [];
+type BlogRow = { slug: string; _updatedAt?: string; publishedAt?: string };
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  let blogs: BlogRow[] = [];
   try {
-    const blogsQuery = `*[_type == "blog"] { "slug": slug.current, _updatedAt }`;
-    const blogs = await client.fetch<{ slug: string; _updatedAt: string }[]>(blogsQuery);
-    blogItems = (blogs || []).map(blog => 
-      makeSitemapItem(`/blogs-and-articles/${blog.slug}`, 0.6, 'weekly', blog._updatedAt)
-    );
+    const blogsQuery = `*[_type == "blog" && defined(slug.current) && !(_id in path("drafts.**"))]
+      | order(coalesce(publishedAt, _createdAt) desc) { "slug": slug.current, _updatedAt, publishedAt }`;
+    blogs = (await client.fetch<BlogRow[]>(blogsQuery)) || [];
   } catch (error) {
     console.error("Sitemap generation error fetching blogs:", error);
   }
 
-  // 3. Map House of Cards static data
-  const cardItems = (CARD_DATA || []).map(card => 
-    makeSitemapItem(`/house-of-cards/${card.id}`, 0.6, 'monthly')
+  const latestBlogUpdate = blogs.reduce<string | undefined>((latest, blog) => {
+    const date = blog._updatedAt || blog.publishedAt;
+    if (!date) return latest;
+    return !latest || new Date(date) > new Date(latest) ? date : latest;
+  }, undefined);
+
+  // The home page and the blog index list the newest posts, so they change when a post changes.
+  const staticItems = staticRoutes.flatMap((route) =>
+    expandLocales({
+      path: route.path,
+      priority: route.priority,
+      changeFrequency: route.changeFrequency ?? "weekly",
+      lastModified: route.path === "/" || route.path === "/blogs-and-articles" ? latestBlogUpdate : undefined,
+    })
   );
 
-  return [
-    ...staticItems,
-    ...blogItems,
-    ...cardItems,
-  ];
+  const blogItems = blogs.flatMap((blog) =>
+    expandLocales({
+      path: `/blogs-and-articles/${blog.slug}`,
+      priority: 0.6,
+      changeFrequency: "weekly",
+      lastModified: blog._updatedAt || blog.publishedAt,
+    })
+  );
+
+  const cardItems = (CARD_DATA || []).flatMap((card) =>
+    expandLocales({
+      path: `/house-of-cards/${card.id}`,
+      priority: 0.6,
+      changeFrequency: "monthly",
+    })
+  );
+
+  return [...staticItems, ...blogItems, ...cardItems];
 }

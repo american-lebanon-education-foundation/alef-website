@@ -35,6 +35,14 @@ export const blogType = defineType({
       options: {
         hotspot: true,
       },
+      fields: [
+        defineField({
+          name: 'alt',
+          type: 'string',
+          title: 'Alternative text',
+          description: 'Short description of the image for screen readers and search engines.',
+        }),
+      ],
     }),
     defineField({
       name: 'publishedAt',
@@ -72,6 +80,31 @@ export const blogType = defineType({
       name: 'body',
       type: 'localizedBlockContent',
     }),
+    defineField({
+      name: 'seoTitle',
+      title: 'SEO Title',
+      type: 'localizedString',
+      description: 'Shown in search results and social cards. Keep English at 53 characters or fewer; the site appends " | ALEF".',
+      group: 'seo',
+    }),
+    defineField({
+      name: 'seoDescription',
+      title: 'SEO Description',
+      type: 'localizedText',
+      description: 'Meta description, 140 to 155 characters.',
+      group: 'seo',
+    }),
+    defineField({
+      name: 'keywords',
+      title: 'SEO Keywords',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: { layout: 'tags' },
+      group: 'seo',
+    }),
+  ],
+  groups: [
+    { name: 'seo', title: 'SEO' },
   ],
   preview: {
     select: {
