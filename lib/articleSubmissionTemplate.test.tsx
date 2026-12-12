@@ -102,6 +102,22 @@ test("renders formatted word paste, translation status, and draft preview links"
   assert.equal(html.includes("<script>alert"), false);
 });
 
+test("omits the featured image when no attachment is present", async () => {
+  const html = await render(
+    React.createElement(ArticleSubmissionTemplate, {
+      name: "Ada",
+      email: "ada@example.com",
+      title: "Lebanon Recovery Agenda",
+      excerpt: "Depositors still cannot reach most of their savings.",
+      content: "Paragraph one.\n\nParagraph two stays separate.",
+    }),
+  );
+  assert.equal(html.includes("cid:featured-image"), false);
+  assert.match(html, /Paragraph one/);
+  assert.match(html, /Paragraph two stays separate/);
+  assert.match(html, /<p[\s>]/);
+});
+
 test("renders preview, approve, and reject buttons", async () => {
   const html = await render(
     React.createElement(ArticleSubmissionTemplate, {

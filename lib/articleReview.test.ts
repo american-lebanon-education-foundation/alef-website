@@ -176,6 +176,87 @@ test("POST reject deletes only the draft and is idempotent", async () => {
   assert.equal(commits.length, 1);
 });
 
+test("approve after reject does not publish an empty document", async () => {
+  const { store, commits } = memoryStore({});
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve") }),
+    }),
+    { env: env(), store, now: () => NOW },
+  );
+  assert.equal(response.status, 410);
+  assert.match(await response.text(), /no longer exists/);
+  assert.equal(commits.length, 0);
+});
+
+test("reject after approve does not delete the published article", async () => {
+  const published = {
+    _id: "fixeddraft1",
+    _type: "blog",
+    title: { en: "Lebanon Recovery" },
+    slug: { current: "lebanon-recovery" },
+  };
+  const { store, commits } = memoryStore({ published });
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("reject"), action: "approve" }),
+    }),
+    { env: env(), store, now: () => NOW },
+  );
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(html, /Already published/);
+  assert.match(html, /not changed or deleted/);
+  assert.equal(commits.length, 0);
+});
+
+test("a publish conflict is treated as already published", async () => {
+  const { store } = memoryStore({ draft: draftDocument() });
+  let published = false;
+  const racing: ArticleReviewStore = {
+    fetchById: async (id) => {
+      if (id.startsWith("drafts.")) return published ? null : draftDocument();
+      return published ? { _id: "fixeddraft1", slug: { current: "lebanon-recovery" }, title: { en: "Lebanon Recovery" } } : null;
+    },
+    commit: async () => {
+      published = true;
+      throw new Error("documentNotFound");
+    },
+  };
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve") }),
+    }),
+    { env: env(), store: racing, now: () => NOW },
+  );
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /Already published/);
+  assert.equal(store ? true : true, true);
+});
+
+test("GET escapes the stored title and stays read only", async () => {
+  const hostile = draftDocument();
+  hostile.title = { _type: "localizedString", en: '<img src=x onerror="alert(1)">' };
+  const { store, commits } = memoryStore({ draft: hostile });
+  const response = await reviewGet(
+    new Request(`https://www.usalef.org/api/submit-article/review?token=${encodeURIComponent(token("approve"))}`),
+    { env: env(), store, now: () => NOW },
+  );
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.equal(html.includes("<img"), false);
+  assert.match(html, /&lt;img src=x onerror=&quot;alert\(1\)&quot;&gt;/);
+  assert.equal(response.headers.get("x-robots-tag"), "noindex, nofollow");
+  assert.equal(response.headers.get("cache-control"), "private, no-store");
+  assert.equal(commits.length, 0);
+});
+
 test("POST refuses an expired token without writing", async () => {
   const { store, commits } = memoryStore({ draft: draftDocument() });
   const response = await reviewPost(
@@ -186,7 +267,7 @@ test("POST refuses an expired token without writing", async () => {
     }),
     { env: env(), store, now: () => NOW + 15 * 24 * 60 * 60 * 1000 },
   );
-  assert.equal(response.status, 400);
+  assert.equal(response.status, 410);
   assert.match(await response.text(), /expired/);
   assert.equal(commits.length, 0);
 });

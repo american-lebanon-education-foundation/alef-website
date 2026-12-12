@@ -57,9 +57,13 @@ export default function SubmitArticlePage() {
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
-            // Validate file size (5MB max)
-            if (file.size > 5 * 1024 * 1024) {
-                setErrors(prev => ({ ...prev, image: "Image must be less than 5MB" }));
+            const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+            if (!allowed.includes(file.type)) {
+                setErrors(prev => ({ ...prev, image: "Use a JPEG, PNG, WEBP, or GIF image." }));
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+                setErrors(prev => ({ ...prev, image: "Image must be 10 MB or smaller." }));
                 return;
             }
             setSelectedImage(file);
@@ -78,20 +82,14 @@ export default function SubmitArticlePage() {
             newErrors.title = t('validation.titleTooShort');
         }
 
-        if (!formData.excerpt.trim()) {
-            newErrors.excerpt = t('validation.excerptRequired');
-        } else if (formData.excerpt.length < 150) {
-            newErrors.excerpt = t('validation.excerptTooShort');
+        if (formData.excerpt.length > 2000) {
+            newErrors.excerpt = "The excerpt is too long.";
         }
 
         if (!formData.content.trim()) {
             newErrors.content = t('validation.contentRequired');
         } else if (formData.content.length < 500) {
             newErrors.content = t('validation.contentTooShort');
-        }
-
-        if (!selectedImage) {
-            newErrors.image = t('validation.imageRequired');
         }
 
         setErrors(newErrors);
@@ -101,6 +99,7 @@ export default function SubmitArticlePage() {
     // Handle initial form submission
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (isSubmitting) return;
 
         if (!validateForm()) {
             return;
@@ -115,6 +114,7 @@ export default function SubmitArticlePage() {
 
     const handleGuestSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+        if (isSubmitting) return;
         if (!guestName.trim() || !guestEmail.trim()) {
             setGuestError('Name and email are required');
             return;
@@ -242,6 +242,7 @@ export default function SubmitArticlePage() {
                                 type="text"
                                 name="title"
                                 value={formData.title}
+                                maxLength={200}
                                 onChange={handleChange}
                                 placeholder={t('form.titlePlaceholder')}
                                 className={`w-full bg-blue/10 border ${errors.title ? 'border-red' : 'border-foreground/20'} rounded-xl px-4 py-3 font-oswald text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-blue transition-colors`}
@@ -257,11 +258,12 @@ export default function SubmitArticlePage() {
                         {/* Excerpt */}
                         <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6 hover:border-blue/30 transition-colors">
                             <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-3">
-                                {t('form.excerptLabel')} <span className="text-red">*</span>
+                                {t('form.excerptLabel')}
                             </label>
                             <textarea
                                 name="excerpt"
                                 value={formData.excerpt}
+                                maxLength={2000}
                                 onChange={handleChange}
                                 placeholder={t('form.excerptPlaceholder')}
                                 rows={3}
@@ -275,7 +277,7 @@ export default function SubmitArticlePage() {
                                     </p>
                                 ) : (
                                     <p className="text-xs text-foreground/40 font-oswald">
-                                        {formData.excerpt.length} / 300 characters
+                                        Optional. A short summary is prepared when this is left blank. {formData.excerpt.length} / 2000
                                     </p>
                                 )}
                             </div>
@@ -289,6 +291,7 @@ export default function SubmitArticlePage() {
                             <textarea
                                 name="content"
                                 value={formData.content}
+                                maxLength={100000}
                                 onChange={handleChange}
                                 placeholder={t('form.contentPlaceholder')}
                                 rows={12}
@@ -311,12 +314,12 @@ export default function SubmitArticlePage() {
                         {/* Image Upload */}
                         <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6 hover:border-blue/30 transition-colors">
                             <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-3">
-                                {t('form.imageLabel')} <span className="text-red">*</span>
+                                {t('form.imageLabel')}
                             </label>
                             <input
                                 ref={fileInputRef}
                                 type="file"
-                                accept="image/*"
+                                accept="image/jpeg,image/png,image/webp,image/gif"
                                 onChange={handleImageChange}
                                 className="hidden"
                             />
@@ -326,6 +329,8 @@ export default function SubmitArticlePage() {
                             >
                                 {imagePreview ? (
                                     <div className="space-y-4">
+                                        {/* Local preview of a file the browser has not uploaded yet. */}
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img
                                             src={imagePreview}
                                             alt="Preview"
@@ -519,9 +524,10 @@ export default function SubmitArticlePage() {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 px-4 py-3 bg-red hover:bg-red/90 text-white font-oswald font-bold uppercase rounded-xl transition-all shadow-lg shadow-red/30"
+                                    disabled={isSubmitting}
+                                    className="flex-1 px-4 py-3 bg-red hover:bg-red/90 disabled:bg-red/50 text-white font-oswald font-bold uppercase rounded-xl transition-all shadow-lg shadow-red/30"
                                 >
-                                    Submit
+                                    {isSubmitting ? "Submitting" : "Submit"}
                                 </button>
                             </div>
                         </form>

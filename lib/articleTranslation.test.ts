@@ -292,6 +292,29 @@ test("deepl provider sends the target language and preserves order", async () =>
   assert.equal(parseDeepLTranslations({ translations: [{ text: 1 }] }, 1), null);
 });
 
+test("a gemini 429 or malformed body does not throw and does not echo the key", async () => {
+  const fetchImpl: typeof fetch = async (_input, init) => {
+    const headers = init?.headers as Record<string, string>;
+    if (headers["x-goog-api-key"] !== "test-gemini-key") {
+      return new Response("nope", { status: 401 });
+    }
+    return new Response("not-json", { status: 429 });
+  };
+  const logs: string[] = [];
+  const result = await translateArticle(
+    { title: "Lebanon Recovery", excerpt: STRONG_EXCERPT, blocks: BLOCKS },
+    {
+      env: { TRANSLATION_PROVIDER: "gemini", GEMINI_API_KEY: "test-gemini-key" },
+      fetchImpl,
+      logger: (message) => logs.push(message),
+    },
+  );
+  assert.equal(result.status, "failed");
+  assert.deepEqual(result.locales, {});
+  assert.equal(logs.join("\n").includes("test-gemini-key"), false);
+  assert.match(logs.join("\n"), /429/);
+});
+
 test("gemini provider posts to generateContent and keeps the key out of the url", async () => {
   const calls: { url: string; apiKey: string; body: string }[] = [];
   const fetchImpl: typeof fetch = async (input, init) => {

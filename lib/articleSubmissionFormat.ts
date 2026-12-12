@@ -35,8 +35,9 @@ const SMALL_WORDS = new Set([
 
 export function normalizeNewlines(value: string): string {
   return value
-    .replace(/^\uFEFF/, "")
+    .replace(/[\u200B\u200C\u200D\u2060\uFEFF\u0000]/g, "")
     .replace(/\u00A0/g, " ")
+    .replace(/\t/g, " ")
     .replace(/\r\n/g, "\n")
     .replace(/\r/g, "\n");
 }
@@ -352,23 +353,6 @@ function extensionFor(contentType: string): string {
   }
 }
 
-function contentTypeFromName(name: string): string | null {
-  const lower = name.toLowerCase();
-  if (lower.endsWith(".png")) return "image/png";
-  if (lower.endsWith(".gif")) return "image/gif";
-  if (lower.endsWith(".webp")) return "image/webp";
-  if (lower.endsWith(".svg")) return "image/svg+xml";
-  if (lower.endsWith(".bmp")) return "image/bmp";
-  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
-  return null;
-}
-
-function resolveContentType(file: SubmissionImageInput): string {
-  const declared = file.type.split(";")[0]?.trim().toLowerCase() ?? "";
-  if (declared.startsWith("image/")) return declared;
-  return contentTypeFromName(file.name) ?? (declared || "application/octet-stream");
-}
-
 function safeImageFilename(name: string, contentType: string): string {
   const base = name.split(/[/\\]/).pop() ?? "";
   const cleaned = base.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^[.-]+|[.-]+$/g, "");
@@ -378,16 +362,62 @@ function safeImageFilename(name: string, contentType: string): string {
   return `featured-image.${extensionFor(contentType)}`;
 }
 
+export const MAX_FEATURED_IMAGE_BYTES = 10 * 1024 * 1024;
+
+export type AllowedImageType = "image/jpeg" | "image/png" | "image/webp" | "image/gif";
+
+export type ImageValidation =
+  | { ok: true; contentType: AllowedImageType }
+  | { ok: false; status: 400 | 413; error: string };
+
+export function detectImageType(bytes: Buffer): AllowedImageType | null {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return "image/png";
+  }
+  if (bytes.length >= 6) {
+    const gif = bytes.toString("ascii", 0, 6);
+    if (gif === "GIF87a" || gif === "GIF89a") return "image/gif";
+  }
+  if (bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP") {
+    return "image/webp";
+  }
+  return null;
+}
+
+export function validateSubmissionImage(file: SubmissionImageInput): ImageValidation {
+  if (file.bytes.length === 0) {
+    return { ok: false, status: 400, error: "The featured image is empty." };
+  }
+  if (file.bytes.length > MAX_FEATURED_IMAGE_BYTES) {
+    return { ok: false, status: 413, error: "The featured image must be 10 MB or smaller." };
+  }
+  const detected = detectImageType(file.bytes);
+  if (!detected) {
+    return { ok: false, status: 400, error: "Use a JPEG, PNG, WEBP, or GIF image." };
+  }
+  return { ok: true, contentType: detected };
+}
+
 export function buildSubmissionImageAttachment(
   file: SubmissionImageInput,
 ): SubmissionImageAttachment | null {
-  if (file.bytes.length === 0) return null;
-  const contentType = resolveContentType(file);
-  const inline = contentType.startsWith("image/");
+  const verdict = validateSubmissionImage(file);
+  if (!verdict.ok) return null;
   return {
-    filename: safeImageFilename(file.name, contentType),
+    filename: safeImageFilename(file.name, verdict.contentType),
     content: file.bytes.toString("base64"),
-    contentType,
-    ...(inline ? { contentId: FEATURED_IMAGE_CONTENT_ID } : {}),
+    contentType: verdict.contentType,
+    contentId: FEATURED_IMAGE_CONTENT_ID,
   };
 }

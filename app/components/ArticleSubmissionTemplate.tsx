@@ -31,28 +31,22 @@ interface ArticleSubmissionTemplateProps {
     reviewActions?: ReviewActionLinks;
 }
 
+function escapeEmailHtml(value: string): string {
+    return value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
 function ActionButton({ href, label, bgcolor }: { href: string; label: string; bgcolor: string }) {
     if (!isHttpUrl(href)) return null;
+    const safeHref = escapeEmailHtml(href);
+    const safeLabel = escapeEmailHtml(label);
+    const outlookButton = `<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${safeHref}" style="height:44px;v-text-anchor:middle;width:260px;" arcsize="8%" strokecolor="${bgcolor}" fillcolor="${bgcolor}"><w:anchorlock/><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">${safeLabel}</center></v:roundrect><![endif]--><!--[if !mso]><!--><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${bgcolor}" style="background-color:${bgcolor};border-radius:4px;padding:12px 18px;"><a href="${safeHref}" style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;text-decoration:none;">${safeLabel}</a></td></tr></table><!--<![endif]-->`;
     return (
         <tr>
-            <td style={{ padding: '0 0 12px 0' }}>
-                <table role="presentation" cellPadding={0} cellSpacing={0} border={0}>
-                    <tbody>
-                        <tr>
-                            <td
-                                {...({
-                                    bgcolor,
-                                    style: { backgroundColor: bgcolor, borderRadius: '4px' },
-                                } as React.TdHTMLAttributes<HTMLTableDataCellElement>)}
-                            >
-                                <a href={href} style={{ display: 'inline-block', padding: '12px 18px', fontFamily: font, fontSize: '16px', lineHeight: '20px', color: '#ffffff', textDecoration: 'none', fontWeight: 'bold' }}>
-                                    {label}
-                                </a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </td>
+            <td style={{ padding: '0 0 12px 0' }} dangerouslySetInnerHTML={{ __html: outlookButton }} />
         </tr>
     );
 }

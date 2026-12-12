@@ -47,7 +47,8 @@ function escapeHtml(value: string): string {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function html(status: number, body: string): Response {
@@ -55,11 +56,41 @@ function html(status: number, body: string): Response {
     status,
     headers: {
       "content-type": "text/html; charset=utf-8",
-      "cache-control": "no-store",
+      "cache-control": "private, no-store",
       "referrer-policy": "no-referrer",
       "x-content-type-options": "nosniff",
+      "x-robots-tag": "noindex, nofollow",
     },
   });
+}
+
+function statusForToken(reason: "malformed" | "invalid" | "expired"): number {
+  if (reason === "invalid") return 401;
+  if (reason === "expired") return 410;
+  return 400;
+}
+
+function tokenMessage(reason: "malformed" | "invalid" | "expired"): string {
+  if (reason === "expired") return "This review link has expired.";
+  return "This review link is not valid.";
+}
+
+function assertDraftOnlyDeletes(mutations: SanityMutation[]) {
+  for (const mutation of mutations) {
+    if (mutation.type === "delete" && !mutation.id.startsWith("drafts.")) {
+      throw new Error("Refusing to delete a published document.");
+    }
+  }
+}
+
+function isPublishConflict(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error);
+  return /documentNotFound|already exists|conflict|409/i.test(message);
+}
+
+function logReview(deps: ReviewDeps, message: string) {
+  if (deps.logger) deps.logger(message);
+  else console.error(message);
 }
 
 function page(title: string, body: string): string {
@@ -247,10 +278,14 @@ function storeFor(deps: ReviewDeps): ArticleReviewStore | null {
 
 async function documentTitle(store: ArticleReviewStore | null, draftId: string, slug: string): Promise<string> {
   if (!store) return slug;
-  const draft = await store.fetchById(`drafts.${draftId}`);
-  const published = draft ? null : await store.fetchById(draftId);
-  const title = localizedText((draft ?? published)?.title, "en");
-  return title || slug;
+  try {
+    const draft = await store.fetchById(`drafts.${draftId}`);
+    const published = draft ? null : await store.fetchById(draftId);
+    const title = localizedText((draft ?? published)?.title, "en");
+    return title || slug;
+  } catch {
+    return slug;
+  }
 }
 
 export function buildReviewLinks(input: {
@@ -294,13 +329,16 @@ export function buildReviewLinks(input: {
 
 export async function reviewGet(request: Request, deps: ReviewDeps): Promise<Response> {
   const secret = approvalSecret(deps.env);
-  const token = new URL(request.url).searchParams.get("token") ?? "";
+  let token = "";
+  try {
+    token = new URL(request.url).searchParams.get("token") ?? "";
+  } catch {
+    return html(400, errorPage("This review link is not valid."));
+  }
   if (!secret) return html(503, errorPage("Review links are not configured."));
   const verified = verifyApprovalToken(token, secret, deps.now?.() ?? Date.now());
   if (!verified.ok) {
-    const status = verified.reason === "invalid" ? 401 : 400;
-    const message = verified.reason === "expired" ? "This review link has expired." : "This review link is not valid.";
-    return html(status, errorPage(message));
+    return html(statusForToken(verified.reason), errorPage(tokenMessage(verified.reason)));
   }
   const store = storeFor(deps);
   const title = await documentTitle(store, verified.payload.draftId, verified.payload.slug);
@@ -312,52 +350,96 @@ export async function reviewGet(request: Request, deps: ReviewDeps): Promise<Res
   }));
 }
 
+function alreadyPublishedPage(env: Record<string, string | undefined>, slug: string): Response {
+  return html(200, resultPage({
+    heading: "Already published",
+    message: "This article is already published. The published article was not changed or deleted.",
+    link: articleUrl(env, slug),
+  }));
+}
+
+function draftGonePage(): Response {
+  return html(410, errorPage("This draft no longer exists. It may already have been rejected. Nothing was published."));
+}
+
 export async function reviewPost(request: Request, deps: ReviewDeps): Promise<Response> {
   const secret = approvalSecret(deps.env);
-  const form = await request.formData();
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return html(400, errorPage("The confirmation form could not be read."));
+  }
   const token = typeof form.get("token") === "string" ? String(form.get("token")) : "";
   if (!secret) return html(503, errorPage("Review links are not configured."));
   const verified = verifyApprovalToken(token, secret, deps.now?.() ?? Date.now());
   if (!verified.ok) {
-    const status = verified.reason === "invalid" ? 401 : 400;
-    const message = verified.reason === "expired" ? "This review link has expired." : "This review link is not valid.";
-    return html(status, errorPage(message));
+    return html(statusForToken(verified.reason), errorPage(tokenMessage(verified.reason)));
   }
   const store = storeFor(deps);
   if (!store) return html(503, errorPage("Publishing is not configured."));
   const draftId = verified.payload.draftId;
+  const draftKey = `drafts.${draftId}`;
 
   if (verified.payload.action === "reject") {
-    const draft = await store.fetchById(`drafts.${draftId}`);
+    let draft: Record<string, unknown> | null = null;
+    let published: Record<string, unknown> | null = null;
+    try {
+      draft = await store.fetchById(draftKey);
+      published = await store.fetchById(draftId);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "unknown error";
+      logReview(deps, `Draft lookup failed: ${message}`);
+      return html(500, errorPage("The draft could not be checked."));
+    }
+    if (published) {
+      if (draft) {
+        try {
+          const mutations: SanityMutation[] = [{ type: "delete", id: draftKey }];
+          assertDraftOnlyDeletes(mutations);
+          await store.commit(mutations);
+        } catch (error) {
+          if (!isPublishConflict(error)) {
+            logReview(deps, `Draft delete failed: ${error instanceof Error ? error.message : "unknown error"}`);
+            return html(500, errorPage("The draft could not be removed."));
+          }
+        }
+      }
+      const slug = readSlug(published) || verified.payload.slug;
+      return alreadyPublishedPage(deps.env, slug);
+    }
     if (draft) {
       try {
-        await store.commit([{ type: "delete", id: `drafts.${draftId}` }]);
+        const mutations: SanityMutation[] = [{ type: "delete", id: draftKey }];
+        assertDraftOnlyDeletes(mutations);
+        await store.commit(mutations);
       } catch (error) {
-        const message = error instanceof Error ? error.message : "unknown error";
-        if (deps.logger) deps.logger(`Draft delete failed: ${message}`);
-        else console.error(`Draft delete failed: ${message}`);
-        return html(500, errorPage("The draft could not be removed."));
+        if (!isPublishConflict(error)) {
+          logReview(deps, `Draft delete failed: ${error instanceof Error ? error.message : "unknown error"}`);
+          return html(500, errorPage("The draft could not be removed."));
+        }
       }
     }
-    const published = await store.fetchById(draftId);
-    const message = published
-      ? "The unpublished draft was removed. The published article was left unchanged."
-      : "Submission rejected and draft removed. Nothing was published.";
-    return html(200, resultPage({ heading: "Submission rejected", message }));
+    return html(200, resultPage({
+      heading: "Submission rejected",
+      message: "Submission rejected and draft removed. Nothing was published.",
+    }));
   }
 
-  const draft = await store.fetchById(`drafts.${draftId}`);
+  let draft: Record<string, unknown> | null = null;
+  try {
+    draft = await store.fetchById(draftKey);
+  } catch (error) {
+    logReview(deps, `Draft lookup failed: ${error instanceof Error ? error.message : "unknown error"}`);
+    return html(500, errorPage("The draft could not be checked."));
+  }
   if (!draft) {
-    const published = await store.fetchById(draftId);
+    const published = await store.fetchById(draftId).catch(() => null);
     if (published) {
       const slug = readSlug(published) || verified.payload.slug;
-      return html(200, resultPage({
-        heading: "Already published",
-        message: "This article is already published. Nothing else was changed.",
-        link: articleUrl(deps.env, slug),
-      }));
+      return alreadyPublishedPage(deps.env, slug);
     }
-    return html(404, errorPage("This draft could not be found."));
+    return draftGonePage();
   }
   const slug = readSlug(draft);
   if (!slug || slug !== verified.payload.slug) {
@@ -366,15 +448,21 @@ export async function reviewPost(request: Request, deps: ReviewDeps): Promise<Re
   const ready = await withTranslations(draft, deps);
   const publishedAt = new Date(deps.now?.() ?? Date.now()).toISOString();
   const document = publishedDocument(ready, publishedAt);
+  const mutations: SanityMutation[] = [
+    { type: "createOrReplace", document },
+    { type: "delete", id: draftKey },
+  ];
   try {
-    await store.commit([
-      { type: "createOrReplace", document },
-      { type: "delete", id: `drafts.${draftId}` },
-    ]);
+    assertDraftOnlyDeletes(mutations);
+    await store.commit(mutations);
   } catch (error) {
-    const message = error instanceof Error ? error.message : "unknown error";
-    if (deps.logger) deps.logger(`Draft publish failed: ${message}`);
-    else console.error(`Draft publish failed: ${message}`);
+    if (isPublishConflict(error)) {
+      const published = await store.fetchById(draftId).catch(() => null);
+      if (published) return alreadyPublishedPage(deps.env, readSlug(published) || slug);
+      const stillThere = await store.fetchById(draftKey).catch(() => null);
+      if (!stillThere) return draftGonePage();
+    }
+    logReview(deps, `Draft publish failed: ${error instanceof Error ? error.message : "unknown error"}`);
     return html(500, errorPage("The draft could not be published. Nothing was changed."));
   }
   deps.revalidate?.(slug);

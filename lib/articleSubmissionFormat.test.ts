@@ -7,6 +7,7 @@ import {
   buildSubmissionImageAttachment,
   normalizeNewlines,
   parseArticleBlocks,
+  validateSubmissionImage,
 } from "./articleSubmissionFormat";
 
 test("normalizes CR LF and lone CR to LF", () => {
@@ -60,6 +61,20 @@ test("keeps raw html as text instead of tags", () => {
   assert.deepEqual(blocks, [
     { type: "paragraph", lines: ["<script>alert(1)</script>", "A & B"] },
   ]);
+});
+
+test("keeps pasted markup as text and ignores zero width characters", () => {
+  const blocks = parseArticleBlocks(
+    "INTRODUCTION\u200B\n<script>alert(1)</script>\n<img src=x onerror=\"alert(1)\">\n\nKEY\tFINDINGS\nA & B",
+  );
+  assert.equal(blocks[0]?.type, "heading");
+  if (blocks[0]?.type === "heading") assert.equal(blocks[0].text, "INTRODUCTION");
+  const rendered = JSON.stringify(blocks);
+  assert.match(rendered, /<script>alert\(1\)<\/script>/);
+  assert.match(rendered, /<img src=x onerror=/);
+  assert.equal(blocks.some((block) => block.type === "heading" && block.text === "KEY FINDINGS"), true);
+  const portable = JSON.stringify(blocks);
+  assert.equal(portable.includes('"_type":"script"'), false);
 });
 
 test("normalizes a word non breaking space before heading detection", () => {
@@ -240,10 +255,13 @@ test("plain text fallback includes approve and reject links", () => {
 });
 
 test("image attachment uses base64 content and the Resend contentId field", () => {
-  const bytes = Buffer.from("image-bytes");
+  const bytes = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    Buffer.from("image-bytes"),
+  ]);
   const attachment = buildSubmissionImageAttachment({
     name: "../photos/Cover Photo.PNG",
-    type: "image/png",
+    type: "image/svg+xml",
     bytes,
   });
   assert.equal(attachment?.content, bytes.toString("base64"));
@@ -253,16 +271,50 @@ test("image attachment uses base64 content and the Resend contentId field", () =
   assert.equal(JSON.stringify({ content: bytes }).includes("base64"), false);
 });
 
-test("empty files are skipped and non images stay regular attachments", () => {
+test("empty files are skipped and disguised or svg images are rejected", () => {
   assert.equal(
     buildSubmissionImageAttachment({ name: "empty.png", type: "image/png", bytes: Buffer.alloc(0) }),
     null,
   );
-  const file = buildSubmissionImageAttachment({
-    name: "notes.txt",
-    type: "text/plain",
+  const disguised = validateSubmissionImage({
+    name: "notes.png",
+    type: "image/png",
     bytes: Buffer.from("hello"),
   });
-  assert.equal(file?.contentId, undefined);
-  assert.equal(file?.contentType, "text/plain");
+  assert.equal(disguised.ok, false);
+  if (!disguised.ok) assert.equal(disguised.status, 400);
+  const svg = validateSubmissionImage({
+    name: "icon.svg",
+    type: "image/svg+xml",
+    bytes: Buffer.from("<svg onload=\"alert(1)\"></svg>"),
+  });
+  assert.equal(svg.ok, false);
+  const huge = Buffer.alloc(10 * 1024 * 1024 + 1);
+  huge[0] = 0x89;
+  huge[1] = 0x50;
+  huge[2] = 0x4e;
+  huge[3] = 0x47;
+  huge[4] = 0x0d;
+  huge[5] = 0x0a;
+  huge[6] = 0x1a;
+  huge[7] = 0x0a;
+  const oversized = validateSubmissionImage({ name: "big.png", type: "image/png", bytes: huge });
+  assert.equal(oversized.ok, false);
+  if (!oversized.ok) assert.equal(oversized.status, 413);
+  const jpeg = validateSubmissionImage({
+    name: "a.jpg",
+    type: "text/plain",
+    bytes: Buffer.from([0xff, 0xd8, 0xff, 0x00]),
+  });
+  assert.equal(jpeg.ok, true);
+  const gif = validateSubmissionImage({
+    name: "a.gif",
+    type: "image/gif",
+    bytes: Buffer.from("GIF89aXXXX", "ascii"),
+  });
+  assert.equal(gif.ok, true);
+  const webp = Buffer.alloc(12);
+  webp.write("RIFF", 0, "ascii");
+  webp.write("WEBP", 8, "ascii");
+  assert.equal(validateSubmissionImage({ name: "a.webp", type: "image/webp", bytes: webp }).ok, true);
 });

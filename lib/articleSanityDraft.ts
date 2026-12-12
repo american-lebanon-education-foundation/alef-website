@@ -3,13 +3,15 @@ import { createClient, type SanityClient, type SanityDocumentStub } from "@sanit
 import {
   buildSubmissionImageAttachment,
   singleLine,
+  validateSubmissionImage,
   type ArticleBlock,
   type SubmissionImageInput,
 } from "./articleSubmissionFormat";
 import { blocksToPortableText } from "./articlePortableText";
 import { TARGET_LOCALES, type TargetLocale, type TranslatedFields } from "./articleTranslation";
 
-const SLUG_COUNT_QUERY = 'count(*[_type == "blog" && slug.current == $slug])';
+const SLUG_COUNT_QUERY =
+  'count(*[_type == "blog" && slug.current == $slug && !(_id in path("versions.**"))])';
 
 export type ArticleDraftResult = {
   created: boolean;
@@ -168,7 +170,7 @@ export function describeDraftResult(
   if (!result.created || !result.slug) {
     return "No unpublished Sanity draft was saved. The submission is included in this email.";
   }
-  const base = `Unpublished Sanity draft (${singleLine(result.slug)}). Publishing stays manual.`;
+  const base = `Unpublished Sanity draft (${singleLine(result.slug)}). It stays unpublished until Approve and Publish is confirmed.`;
   if (!previewReady) return `${base} Draft preview links are not configured.`;
   return base;
 }
@@ -193,8 +195,11 @@ async function writeDraft(
 ): Promise<ArticleDraftResult> {
   let imageAssetId: string | null = null;
   if (input.image && input.image.bytes.length > 0) {
-    const described = buildSubmissionImageAttachment(input.image);
-    if (described?.contentType.startsWith("image/")) {
+    const verdict = validateSubmissionImage(input.image);
+    const described = verdict.ok ? buildSubmissionImageAttachment(input.image) : null;
+    if (!verdict.ok || !described) {
+      report(logger, `Featured image was not uploaded: ${verdict.ok ? "invalid image" : verdict.error}`);
+    } else {
       try {
         const asset = await client.uploadImage(input.image.bytes, {
           filename: described.filename,

@@ -61,6 +61,7 @@ function mockClient(options?: {
 test("slugFromTitle keeps a collision safe english slug", () => {
   assert.equal(slugFromTitle("Lebanon's Recovery Agenda"), "lebanons-recovery-agenda");
   assert.equal(slugFromTitle("!!!"), "article");
+  assert.equal(slugFromTitle("مقال عن الإصلاح"), "article");
   assert.equal(isSafeSlug(slugFromTitle("Taken Title")), true);
 });
 
@@ -90,7 +91,10 @@ test("readSanityWriteConfig requires the write token, project, and dataset", () 
 
 test("creates an unpublished multilingual draft with the uploaded image", async () => {
   const { client, created, uploads, queries } = mockClient();
-  const bytes = Buffer.from("image-bytes");
+  const bytes = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    Buffer.from("image-bytes"),
+  ]);
   const result = await saveArticleDraft(
     {
       id: "fixed-draft-id",
@@ -216,7 +220,7 @@ test("still creates the draft when the image upload fails", async () => {
       excerpt: "Summary",
       blocks: BLOCKS,
       showAuthorName: true,
-      image: { name: "cover.jpg", type: "image/jpeg", bytes: Buffer.from("bytes") },
+      image: { name: "cover.jpg", type: "image/jpeg", bytes: Buffer.from([0xff, 0xd8, 0xff, 0x00]) },
     },
     { env: {}, client, logger: (message) => logs.push(message) },
   );
@@ -262,11 +266,11 @@ test("rejects an invalid draft id without publishing", async () => {
 test("describeDraftResult tells the reviewer when preview links are missing", () => {
   assert.equal(
     describeDraftResult({ created: true, slug: "my-draft" }, true),
-    "Unpublished Sanity draft (my-draft). Publishing stays manual.",
+    "Unpublished Sanity draft (my-draft). It stays unpublished until Approve and Publish is confirmed.",
   );
   assert.equal(
     describeDraftResult({ created: true, slug: "my-draft" }, false),
-    "Unpublished Sanity draft (my-draft). Publishing stays manual. Draft preview links are not configured.",
+    "Unpublished Sanity draft (my-draft). It stays unpublished until Approve and Publish is confirmed. Draft preview links are not configured.",
   );
 });
 

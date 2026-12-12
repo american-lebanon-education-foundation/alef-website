@@ -86,6 +86,27 @@ test("prefers the dedicated approval secret and documents the preview fallback",
   assert.equal(ignored.ok, false);
 });
 
+test("does not throw on a short, empty, or oversized token", () => {
+  assert.doesNotThrow(() => verifyApprovalToken("", SECRET));
+  assert.equal(verifyApprovalToken("", SECRET).ok, false);
+  assert.equal(verifyApprovalToken("abc", SECRET).ok, false);
+  const now = 1_700_000_000_000;
+  const token = signApprovalToken({
+    draftId: "fixeddraft1",
+    slug: "lebanon-recovery",
+    action: "approve",
+    secret: SECRET,
+    now,
+  });
+  const [body] = token.split(".");
+  const shortMac = verifyApprovalToken(`${body}.YQ`, SECRET, now);
+  assert.equal(shortMac.ok, false);
+  if (!shortMac.ok) assert.equal(shortMac.reason, "invalid");
+  const oversized = verifyApprovalToken(`${"a".repeat(5000)}.bbbb`, SECRET, now);
+  assert.equal(oversized.ok, false);
+  if (!oversized.ok) assert.equal(oversized.reason, "malformed");
+});
+
 test("refuses to sign an unsafe slug", () => {
   assert.throws(() => signApprovalToken({
     draftId: "fixeddraft1",
