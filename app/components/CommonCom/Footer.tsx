@@ -3,6 +3,11 @@
 import { Link } from "@/i18n/routing";
 import SkeletonImage from "./SkeletonImage";
 import { Mail, Phone, MapPin, Facebook, Linkedin, Instagram, Youtube } from "lucide-react";
+import { LEGAL_PAGES_LIVE } from "@/lib/legalContent";
+
+// Replaces the broken generic TikTok About page link. DRAFT FOR ZIAD'S APPROVAL: confirm this
+// is the account ALEF owns before merging. If it is not, remove the TikTok button instead.
+const OFFICIAL_TIKTOK_URL = "https://www.tiktok.com/@alef.foundation";
 
 const TikTokIcon = ({ className }: { className?: string }) => (
     <svg className={className} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -68,7 +73,7 @@ export default function Footer() {
                             <SocialButton icon={<Linkedin className="w-4 h-4" />} href="https://www.linkedin.com/groups/16682004/" />
                             <SocialButton icon={<Instagram className="w-4 h-4" />} href="https://www.instagram.com/alef_foundation/" />
                             <SocialButton icon={<ThreadsIcon className="w-4 h-4" />} href="https://www.threads.com/@alef_foundation" />
-                            <SocialButton icon={<TikTokIcon className="w-4 h-4" />} href="https://www.tiktok.com/in/about" />
+                            <SocialButton icon={<TikTokIcon className="w-4 h-4" />} href={OFFICIAL_TIKTOK_URL} />
                             <SocialButton icon={<Youtube className="w-4 h-4" />} href="https://www.youtube.com/@TheALEF" />
                         </div>
                     </div>
@@ -148,14 +153,31 @@ export default function Footer() {
 
                     {/* Right: Privacy, Terms & Return Policy */}
                     <div className="flex flex-wrap justify-center lg:justify-end gap-x-6 gap-y-4">
-                        <a
-                            href="/footerDocuments/privacyPolicy.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
-                        >
-                            {t('privacy')}
-                        </a>
+                        {LEGAL_PAGES_LIVE ? (
+                            <>
+                                <Link
+                                    href="/privacy"
+                                    className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
+                                >
+                                    {t('privacy')}
+                                </Link>
+                                <Link
+                                    href="/sms-terms"
+                                    className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
+                                >
+                                    {t.has('smsTerms') ? t('smsTerms') : 'SMS Terms'}
+                                </Link>
+                            </>
+                        ) : (
+                            <a
+                                href="/footerDocuments/privacyPolicy.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
+                            >
+                                {t('privacy')}
+                            </a>
+                        )}
                         <a
                             href="/footerDocuments/termsAndConditions.pdf"
                             target="_blank"

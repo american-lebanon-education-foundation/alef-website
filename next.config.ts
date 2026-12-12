@@ -20,6 +20,31 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Old duplicate route. Consolidate on /fallen-martyrs with a permanent redirect.
+      { source: '/assassinated-leaders', destination: '/fallen-martyrs', permanent: true },
+      { source: '/:locale(ar|es|fr)/assassinated-leaders', destination: '/:locale/fallen-martyrs', permanent: true },
+      // Earlier slug of this article, still linked externally.
+      {
+        source: '/blogs-and-articles/the-economics-of-human-security-why-lebanons-recovery-must-begin-with-its-people',
+        destination: '/blogs-and-articles/the-economics-of-human-security-why-lebanon-s-recovery-must-begin-with-its-people',
+        permanent: true,
+      },
+      {
+        source: '/:locale(ar|es|fr)/blogs-and-articles/the-economics-of-human-security-why-lebanons-recovery-must-begin-with-its-people',
+        destination: '/:locale/blogs-and-articles/the-economics-of-human-security-why-lebanon-s-recovery-must-begin-with-its-people',
+        permanent: true,
+      },
+      // Malformed links that repeated the domain inside the path.
+      { source: '/usalef.org/:path*', destination: '/:path*', permanent: true },
+      // Old Privacy Policy filename. The file on disk is privacyPolicy.pdf.
+      { source: '/footerDocuments/Privacy_Policy.pdf', destination: '/footerDocuments/privacyPolicy.pdf', permanent: true },
+      { source: '/:locale(en|ar|es|fr)/footerDocuments/Privacy_Policy.pdf', destination: '/footerDocuments/privacyPolicy.pdf', permanent: true },
+      // Static documents never have a locale prefix. Old locale prefixed links returned 404.
+      { source: '/:locale(ar|es|fr)/:dir(about|footerDocuments)/:file*', destination: '/:dir/:file*', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

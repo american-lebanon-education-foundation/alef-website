@@ -1,21 +1,26 @@
-import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
-import { useTranslations } from 'next-intl';
+import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
+import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
+import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
+import TestimonialsContent from "./TestimonialsContent";
 
-export default function Testimonials() {
-    const t = useTranslations('TestimonialsPage');
-    return (
-        <div className="bg-theme-black min-h-screen flex flex-col relative overflow-hidden items-center justify-center">
+const PAGE_PATH = "/testimonials";
 
-            <main className="relative z-10 text-center px-4">
-                <AnimatedTitle
-                    text={t('title')}
-                    className="text-6xl md:text-9xl font-bebas text-theme-white mb-6 justify-center flex"
-                />
-                <div className="h-1 w-32 bg-red-600 mx-auto mb-8"></div>
-                <p className="font-oswald text-xl md:text-3xl text-theme-white/70 tracking-widest uppercase">
-                    {t('description')}
-                </p>
-            </main>
-        </div>
-    );
+type PageProps = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  return buildPageMetadata(locale, PAGE_PATH);
+}
+
+export default async function Testimonials({ params }: PageProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const breadcrumbs = await buildBreadcrumbs(locale, PAGE_PATH);
+  return (
+    <>
+      <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
+      <TestimonialsContent />
+    </>
+  );
 }
