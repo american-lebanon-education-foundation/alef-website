@@ -4,6 +4,11 @@ import {
     parseArticleBlocks,
 } from '@/lib/articleSubmissionFormat';
 
+interface DraftPreviewLink {
+    label: string;
+    url: string;
+}
+
 interface ArticleSubmissionTemplateProps {
     name: string;
     email: string;
@@ -12,6 +17,18 @@ interface ArticleSubmissionTemplateProps {
     content: string;
     showAuthorName?: boolean;
     featuredImageCid?: string;
+    translationNotice?: string;
+    draftNotice?: string;
+    draftPreviewLinks?: DraftPreviewLink[];
+}
+
+function isHttpUrl(value: string): boolean {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:';
+    } catch {
+        return false;
+    }
 }
 
 const font = 'Arial, Helvetica, sans-serif';
@@ -107,10 +124,14 @@ export const ArticleSubmissionTemplate: React.FC<Readonly<ArticleSubmissionTempl
     content,
     showAuthorName = true,
     featuredImageCid,
+    translationNotice,
+    draftNotice,
+    draftPreviewLinks = [],
 }) => {
     const excerptBlocks = parseArticleBlocks(excerpt);
     const contentBlocks = parseArticleBlocks(content);
     const imageAlt = title.replace(/[\r\n]+/g, ' ').trim() || 'Featured image';
+    const previewLinks = draftPreviewLinks.filter((link) => isHttpUrl(link.url));
 
     return (
         <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} border={0} style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -140,6 +161,45 @@ export const ArticleSubmissionTemplate: React.FC<Readonly<ArticleSubmissionTempl
                                         </p>
                                     </td>
                                 </tr>
+                                {translationNotice ? (
+                                    <tr>
+                                        <td
+                                            {...({
+                                                bgcolor: '#fff8e1',
+                                                style: { padding: '12px 16px', backgroundColor: '#fff8e1', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' },
+                                            } as React.TdHTMLAttributes<HTMLTableDataCellElement>)}
+                                        >
+                                            <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                {translationNotice}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                ) : null}
+                                {draftNotice ? (
+                                    <tr>
+                                        <td style={textCell('#333333')}>
+                                            <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                {draftNotice}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                ) : null}
+                                {previewLinks.length > 0 ? (
+                                    <tr>
+                                        <td style={textCell('#333333')}>
+                                            <p style={{ margin: '0 0 8px 0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                Open the unpublished draft:
+                                            </p>
+                                            {previewLinks.map((link) => (
+                                                <p key={link.label} style={{ margin: '0 0 8px 0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px' }}>
+                                                    <a href={link.url} style={{ color: '#d32f2f', fontFamily: font, fontSize: '16px', lineHeight: '24px', textDecoration: 'underline' }}>
+                                                        {link.label}
+                                                    </a>
+                                                </p>
+                                            ))}
+                                        </td>
+                                    </tr>
+                                ) : null}
                                 <tr>
                                     <td style={{ padding: '0 0 16px 0', borderTop: '1px solid #dddddd', fontSize: '0', lineHeight: '0' }}>
                                         &nbsp;

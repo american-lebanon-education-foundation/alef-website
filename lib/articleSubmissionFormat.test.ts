@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { POLICY_ARTICLE } from "./articleSubmissionFixture";
 import {
   FEATURED_IMAGE_CONTENT_ID,
   buildArticleSubmissionText,
@@ -61,6 +62,118 @@ test("keeps raw html as text instead of tags", () => {
   ]);
 });
 
+test("normalizes a word non breaking space before heading detection", () => {
+  assert.equal(normalizeNewlines("INTRODUCTION\u00A0\r\nBody."), "INTRODUCTION \nBody.");
+  const blocks = parseArticleBlocks("INTRODUCTION\u00A0\nthis section explains the proposal.");
+  assert.equal(blocks[0]?.type, "heading");
+  if (blocks[0]?.type === "heading") assert.equal(blocks[0].text, "INTRODUCTION");
+});
+
+test("lifts plain headings out of a single spaced word paste", () => {
+  const blocks = parseArticleBlocks(
+    [
+      "INTRODUCTION",
+      "this section explains the proposal in plain language.",
+      "KEY FINDINGS",
+      "The first finding is about the banking freeze.",
+    ].join("\n"),
+  );
+  assert.deepEqual(blocks, [
+    { type: "heading", level: 2, text: "INTRODUCTION" },
+    { type: "paragraph", lines: ["this section explains the proposal in plain language."] },
+    { type: "heading", level: 2, text: "KEY FINDINGS" },
+    { type: "paragraph", lines: ["The first finding is about the banking freeze."] },
+  ]);
+});
+
+test("keeps a wrapped title case phrase inside the paragraph", () => {
+  const blocks = parseArticleBlocks(
+    ["Talks with the", "United States", "continue this year."].join("\n"),
+  );
+  assert.deepEqual(blocks, [
+    { type: "paragraph", lines: ["Talks with the", "United States", "continue this year."] },
+  ]);
+});
+
+test("splits stacked title case headings from the following sentence", () => {
+  const blocks = parseArticleBlocks(
+    ["What Comes Next", "Banking Reform", "Depositors are waiting."].join("\n"),
+  );
+  assert.deepEqual(blocks, [
+    { type: "heading", level: 3, text: "What Comes Next" },
+    { type: "heading", level: 3, text: "Banking Reform" },
+    { type: "paragraph", lines: ["Depositors are waiting."] },
+  ]);
+});
+
+test("keeps a soft wrapped sentence as one paragraph", () => {
+  const blocks = parseArticleBlocks(
+    ["Households have absorbed", "the first shock of the crisis."].join("\n"),
+  );
+  assert.deepEqual(blocks, [
+    { type: "paragraph", lines: ["Households have absorbed", "the first shock of the crisis."] },
+  ]);
+});
+
+test("parses a pasted policy article without markdown headings", () => {
+  const blocks = parseArticleBlocks(POLICY_ARTICLE);
+  assert.deepEqual(blocks, [
+    { type: "heading", level: 2, text: "LEBANON RECOVERY AGENDA" },
+    {
+      type: "paragraph",
+      lines: ["The country is navigating a long financial crisis. Households have absorbed the first shock."],
+    },
+    {
+      type: "paragraph",
+      lines: ["Public services have thinned, and the next budget will show whether reform is real."],
+    },
+    { type: "heading", level: 2, text: "BANKING REFORM" },
+    { type: "paragraph", lines: ["Depositors still cannot reach most of their savings."] },
+    { type: "paragraph", lines: ["A credible plan has to name who bears the losses."] },
+    { type: "heading", level: 3, text: "What Comes Next" },
+    {
+      type: "paragraph",
+      lines: ["Civic groups want a public timetable. The next budget is the first test."],
+    },
+    { type: "paragraph", lines: ["Three steps follow:"] },
+    {
+      type: "list",
+      ordered: false,
+      items: [
+        "Publish the loss sharing plan",
+        "Restore a minimum supply of electricity",
+        "Report progress every quarter",
+      ],
+    },
+    { type: "heading", level: 2, text: "ENERGY AND WATER" },
+    {
+      type: "list",
+      ordered: true,
+      items: [
+        "Restore a minimum number of supply hours.",
+        "Publish the cost of generation.",
+        "Fund repairs for the water network.",
+      ],
+    },
+  ]);
+  for (const line of POLICY_ARTICLE.split("\n").map((item) => item.trim()).filter(Boolean)) {
+    const visible = line.replace(/^[-*•]\s+/, "").replace(/^\d{1,3}[.)]\s+/, "");
+    assert.equal(JSON.stringify(blocks).includes(visible), true, visible);
+  }
+});
+
+test("still parses markdown headings that share a single spaced chunk", () => {
+  const blocks = parseArticleBlocks("# Title\nStill the intro\n## Section\n- item\n### Detail\nAfter");
+  assert.deepEqual(blocks, [
+    { type: "heading", level: 1, text: "Title" },
+    { type: "paragraph", lines: ["Still the intro"] },
+    { type: "heading", level: 2, text: "Section" },
+    { type: "list", ordered: false, items: ["item"] },
+    { type: "heading", level: 3, text: "Detail" },
+    { type: "paragraph", lines: ["After"] },
+  ]);
+});
+
 test("returns no blocks for blank content", () => {
   assert.deepEqual(parseArticleBlocks("  \r\n\t"), []);
 });
@@ -80,6 +193,28 @@ test("plain text fallback keeps paragraphs and notes an inline image", () => {
   assert.match(text, /Excerpt:\nShort\nexcerpt/);
   assert.match(text, /Content:\nLine one\n\nLine two/);
   assert.match(text, /Featured image: included inline\./);
+  assert.equal(text.includes("<"), false);
+  assert.equal(text.includes("Translation:"), false);
+});
+
+test("plain text fallback includes translation status and draft preview links", () => {
+  const text = buildArticleSubmissionText({
+    name: "Ada",
+    email: "ada@example.com",
+    title: "A title",
+    excerpt: "Short excerpt",
+    content: "Line one",
+    showAuthorName: true,
+    hasFeaturedImage: false,
+    translationNotice: "Translation is not configured. This submission is English only.",
+    draftNotice: "Unpublished Sanity draft (a-title). Publishing stays manual.",
+    draftPreviewLinks: [
+      { label: "English", url: "https://www.usalef.org/api/draft-mode/enable?slug=a-title&locale=en" },
+    ],
+  });
+  assert.match(text, /Translation:\nTranslation is not configured\. This submission is English only\./);
+  assert.match(text, /Unpublished Sanity draft \(a-title\)\. Publishing stays manual\./);
+  assert.match(text, /Open the unpublished draft:\nEnglish: https:\/\/www\.usalef\.org\/api\/draft-mode\/enable\?slug=a-title&locale=en/);
   assert.equal(text.includes("<"), false);
 });
 

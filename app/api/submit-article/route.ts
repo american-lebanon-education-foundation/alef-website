@@ -6,14 +6,42 @@ import {
     FEATURED_IMAGE_CONTENT_ID,
     buildArticleSubmissionText,
     buildSubmissionImageAttachment,
+    normalizeNewlines,
+    parseArticleBlocks,
     singleLine,
+    type SubmissionImageInput,
 } from '@/lib/articleSubmissionFormat';
+import { describeDraftResult, saveArticleDraft } from '@/lib/articleSanityDraft';
+import { failedTranslationResult, translateArticle, TARGET_LOCALES, type TargetLocale } from '@/lib/articleTranslation';
+import {
+    DRAFT_LOCALE_LABELS,
+    type DraftLocale,
+    buildDraftPreviewUrl,
+    draftPreviewConfigured,
+    resolveSiteBaseUrl,
+} from '@/lib/draftPreview';
 import * as React from 'react';
+
+export const maxDuration = 60;
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 function formString(value: FormDataEntryValue | null): string {
     return typeof value === 'string' ? value : '';
+}
+
+function previewLinks(slug: string, translated: readonly TargetLocale[]): { label: string; url: string }[] {
+    const siteBaseUrl = resolveSiteBaseUrl(process.env);
+    const secret = process.env.DRAFT_PREVIEW_SECRET ?? '';
+    if (!siteBaseUrl || !draftPreviewConfigured(secret, process.env.SANITY_API_READ_TOKEN)) {
+        return [];
+    }
+    const locales: DraftLocale[] = ['en', ...translated];
+    return locales.flatMap((locale) => {
+        const url = buildDraftPreviewUrl({ siteBaseUrl, secret, slug, locale });
+        if (!url) return [];
+        return [{ label: DRAFT_LOCALE_LABELS[locale], url }];
+    });
 }
 
 export async function POST(req: Request) {
@@ -38,20 +66,53 @@ export async function POST(req: Request) {
 
         const attachments: Attachment[] = [];
         let featuredImageCid: string | undefined;
+        let imageFile: SubmissionImageInput | null = null;
 
         if (image instanceof File && image.size > 0) {
             const bytes = Buffer.from(await image.arrayBuffer());
-            const attachment = buildSubmissionImageAttachment({
-                name: image.name,
-                type: image.type,
-                bytes,
-            });
+            imageFile = { name: image.name, type: image.type, bytes };
+            const attachment = buildSubmissionImageAttachment(imageFile);
             if (attachment) {
                 attachments.push(attachment);
                 if (attachment.contentId) {
                     featuredImageCid = attachment.contentId;
                 }
             }
+        }
+
+        const titleLine = singleLine(title);
+        const excerptText = normalizeNewlines(excerpt).trim();
+        const blocks = parseArticleBlocks(content);
+
+        let translation = failedTranslationResult();
+        try {
+            translation = await translateArticle({
+                title: titleLine,
+                excerpt: excerptText,
+                blocks,
+            });
+        } catch (error) {
+            console.error('Article translation failed:', error instanceof Error ? error.message : error);
+        }
+
+        const translatedLocales = TARGET_LOCALES.filter((locale) => translation.locales[locale]);
+        let draftNotice = describeDraftResult({ created: false }, false);
+        let links: { label: string; url: string }[] = [];
+        try {
+            const draft = await saveArticleDraft({
+                title: titleLine,
+                excerpt: excerptText,
+                blocks,
+                translations: translation.locales,
+                showAuthorName,
+                image: imageFile,
+            });
+            if (draft.created && draft.slug) {
+                links = previewLinks(draft.slug, translatedLocales);
+            }
+            draftNotice = describeDraftResult(draft, links.length > 0);
+        } catch (error) {
+            console.error('Article draft creation failed:', error instanceof Error ? error.message : error);
         }
 
         const emailHtml = await render(
@@ -63,6 +124,9 @@ export async function POST(req: Request) {
                 content,
                 showAuthorName,
                 featuredImageCid,
+                translationNotice: translation.notice,
+                draftNotice,
+                draftPreviewLinks: links,
             })
         );
 
@@ -74,6 +138,9 @@ export async function POST(req: Request) {
             content,
             showAuthorName,
             hasFeaturedImage: featuredImageCid === FEATURED_IMAGE_CONTENT_ID,
+            translationNotice: translation.notice,
+            draftNotice,
+            draftPreviewLinks: links,
         });
 
         const recipients = clientEmail.split(',').map(e => e.trim()).filter(Boolean);
@@ -82,7 +149,7 @@ export async function POST(req: Request) {
         const data = await resend.emails.send({
             from: fromEmail,
             to: recipients,
-            subject: `New Article Submission: ${singleLine(title)}`,
+            subject: `New Article Submission: ${titleLine}`,
             ...(replyTo ? { replyTo } : {}),
             html: emailHtml,
             text,

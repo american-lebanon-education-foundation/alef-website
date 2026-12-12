@@ -8,9 +8,37 @@ export type ArticleBlock =
 const HEADING_PATTERN = /^(#{1,6})[ \t]+(\S(?:.*\S)?|\S)$/;
 const BULLET_PATTERN = /^[-*•][ \t]+(\S.*)$/;
 const ORDERED_PATTERN = /^(\d{1,3})[.)][ \t]+(\S.*)$/;
+const SENTENCE_END = /[.!?]["')\]]*$/;
+
+const SMALL_WORDS = new Set([
+  "a",
+  "an",
+  "the",
+  "of",
+  "and",
+  "or",
+  "in",
+  "on",
+  "to",
+  "for",
+  "vs",
+  "with",
+  "from",
+  "by",
+  "at",
+  "as",
+  "but",
+  "nor",
+  "per",
+  "via",
+]);
 
 export function normalizeNewlines(value: string): string {
-  return value.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  return value
+    .replace(/^\uFEFF/, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
 }
 
 export function singleLine(value: string): string {
@@ -27,11 +55,81 @@ function headingLevel(marks: string): 1 | 2 | 3 {
   return 3;
 }
 
+function wordStem(word: string): string {
+  return word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+}
+
+function isCapitalizedWord(word: string): boolean {
+  const stem = wordStem(word);
+  if (!stem) return false;
+  const first = stem[0];
+  return first.toUpperCase() === first && first.toLowerCase() !== first;
+}
+
+function isAllCapsHeading(line: string): boolean {
+  const upper = line.match(/\p{Lu}/gu)?.length ?? 0;
+  const lower = line.match(/\p{Ll}/gu)?.length ?? 0;
+  return lower === 0 && upper >= 4;
+}
+
+function isTitleCaseHeading(line: string): boolean {
+  const words = line.split(/\s+/).filter(Boolean);
+  if (words.length < 2 || words.length > 8) return false;
+  let significantCaps = 0;
+  for (let i = 0; i < words.length; i += 1) {
+    const stem = wordStem(words[i]);
+    if (!stem) return false;
+    if (/^\d+$/.test(stem)) continue;
+    const capitalized = isCapitalizedWord(stem);
+    const small = SMALL_WORDS.has(stem.toLowerCase());
+    if ((i === 0 || i === words.length - 1) && !capitalized) return false;
+    if (!small && !capitalized) return false;
+    if (capitalized && !small) significantCaps += 1;
+  }
+  return significantCaps >= 1;
+}
+
+// Word paste often puts a heading on its own line with a single break, not a blank line.
+function looksLikePlainHeading(line: string): boolean {
+  if (line.length < 2 || line.length > 80) return false;
+  if (/[.!?]/.test(line)) return false;
+  if (/[,:;]$/.test(line)) return false;
+  if (line.split(/\s+/).filter(Boolean).length > 12) return false;
+  return isAllCapsHeading(line) || isTitleCaseHeading(line);
+}
+
+function endsSentence(line: string): boolean {
+  return SENTENCE_END.test(line);
+}
+
+function isListOrMarkdown(line: string): boolean {
+  return HEADING_PATTERN.test(line) || BULLET_PATTERN.test(line) || ORDERED_PATTERN.test(line);
+}
+
+function isBoundaryLine(line: string | undefined): boolean {
+  if (line === undefined) return true;
+  if (endsSentence(line)) return true;
+  if (isListOrMarkdown(line)) return true;
+  return looksLikePlainHeading(line);
+}
+
+function isPlainHeading(line: string, previous: string | undefined, next: string | undefined): boolean {
+  if (!looksLikePlainHeading(line)) return false;
+  if (isAllCapsHeading(line)) return true;
+  if (!isBoundaryLine(previous)) return false;
+  // A title case line followed by a lowercase continuation is a wrapped phrase.
+  if (next !== undefined && /^\p{Ll}/u.test(next)) return false;
+  return true;
+}
+
 function parseLines(lines: string[], blocks: ArticleBlock[]) {
   let index = 0;
 
   while (index < lines.length) {
     const line = lines[index];
+    const previous = index > 0 ? lines[index - 1] : undefined;
+    const next = index + 1 < lines.length ? lines[index + 1] : undefined;
+
     const heading = HEADING_PATTERN.exec(line);
     if (heading) {
       blocks.push({
@@ -66,21 +164,43 @@ function parseLines(lines: string[], blocks: ArticleBlock[]) {
       continue;
     }
 
+    if (isPlainHeading(line, previous, next)) {
+      blocks.push({
+        type: "heading",
+        level: isAllCapsHeading(line) ? 2 : 3,
+        text: line,
+      });
+      index += 1;
+      continue;
+    }
+
     const paragraph: string[] = [];
+    const start = index;
     while (index < lines.length) {
       const current = lines[index];
+      const currentPrevious = index > 0 ? lines[index - 1] : undefined;
+      const currentNext = index + 1 < lines.length ? lines[index + 1] : undefined;
       if (
-        HEADING_PATTERN.test(current) ||
-        BULLET_PATTERN.test(current) ||
-        ORDERED_PATTERN.test(current)
+        index !== start &&
+        (isListOrMarkdown(current) || isPlainHeading(current, currentPrevious, currentNext))
       ) {
         break;
       }
       paragraph.push(current);
       index += 1;
+      if (currentNext === undefined) break;
+      const afterNext = index + 1 < lines.length ? lines[index + 1] : undefined;
+      if (isListOrMarkdown(currentNext) || isPlainHeading(currentNext, current, afterNext)) {
+        break;
+      }
+      if (endsSentence(current) && /^\p{Lu}/u.test(currentNext)) {
+        break;
+      }
     }
     if (paragraph.length > 0) {
       blocks.push({ type: "paragraph", lines: paragraph });
+    } else {
+      index += 1;
     }
   }
 }
@@ -119,6 +239,18 @@ export function parseArticleBlocks(raw: string): ArticleBlock[] {
   return mergeAdjacentLists(blocks);
 }
 
+function blocksToPlainText(blocks: ArticleBlock[]): string {
+  return blocks
+    .map((block) => {
+      if (block.type === "heading") return block.text;
+      if (block.type === "paragraph") return block.lines.join("\n");
+      return block.items
+        .map((item, index) => (block.ordered ? `${index + 1}. ${item}` : `- ${item}`))
+        .join("\n");
+    })
+    .join("\n\n");
+}
+
 export function buildArticleSubmissionText(input: {
   name: string;
   email: string;
@@ -127,6 +259,9 @@ export function buildArticleSubmissionText(input: {
   content: string;
   showAuthorName: boolean;
   hasFeaturedImage: boolean;
+  translationNotice?: string;
+  draftNotice?: string;
+  draftPreviewLinks?: { label: string; url: string }[];
 }): string {
   const attribution = input.showAuthorName
     ? "Show name on website"
@@ -136,15 +271,29 @@ export function buildArticleSubmissionText(input: {
     "",
     `From: ${singleLine(input.name)} (${singleLine(input.email)})`,
     `Author Attribution: ${attribution}`,
+  ];
+  if (input.translationNotice) {
+    lines.push("", "Translation:", input.translationNotice);
+  }
+  if (input.draftNotice) {
+    lines.push("", input.draftNotice);
+  }
+  if (input.draftPreviewLinks && input.draftPreviewLinks.length > 0) {
+    lines.push("", "Open the unpublished draft:");
+    for (const link of input.draftPreviewLinks) {
+      lines.push(`${singleLine(link.label)}: ${singleLine(link.url)}`);
+    }
+  }
+  lines.push(
     "",
     singleLine(input.title),
     "",
     "Excerpt:",
-    normalizeNewlines(input.excerpt).trim(),
+    blocksToPlainText(parseArticleBlocks(input.excerpt)),
     "",
     "Content:",
-    normalizeNewlines(input.content).trim(),
-  ];
+    blocksToPlainText(parseArticleBlocks(input.content)),
+  );
   if (input.hasFeaturedImage) {
     lines.push("", "Featured image: included inline.");
   }
