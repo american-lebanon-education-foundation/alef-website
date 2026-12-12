@@ -14,7 +14,7 @@ export default function EventPromo() {
                     {/* Background Image with Overlay */}
                     <div className="absolute inset-0 z-0 bg-blue">
                         <img
-                            src="/events/Event_Image.jpg"
+                            src="/events/Event_1/Event_Image.jpg"
                             alt="ALEF Event Promo"
                             className="w-full h-full object-cover object-right opacity-60 saturate-0 hover:saturate-100 transition-all duration-1000"
                         />
