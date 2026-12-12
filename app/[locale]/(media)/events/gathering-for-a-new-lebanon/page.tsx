@@ -1,15 +1,36 @@
 "use client";
 
 import SkeletonImage from "@/app/components/CommonCom/SkeletonImage";
-import { Calendar, MapPin, Clock, Mic, X } from "lucide-react";
+import { Calendar, MapPin, Clock, Mic, X, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+const EVENT_1_GALLERY_IMAGES = Array.from(
+    { length: 27 },
+    (_, i) => `/events/Event_1/Event_1_Img_${i + 1}.jpg`
+);
+
 export default function GatheringForNewLebanonPage() {
     const t = useTranslations("EventsPage");
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const currentGalleryIndex = selectedImage ? EVENT_1_GALLERY_IMAGES.indexOf(selectedImage) : -1;
+    const isGalleryImage = currentGalleryIndex !== -1;
+
+    const handlePrevImage = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        if (!isGalleryImage) return;
+        const prevIndex = (currentGalleryIndex - 1 + EVENT_1_GALLERY_IMAGES.length) % EVENT_1_GALLERY_IMAGES.length;
+        setSelectedImage(EVENT_1_GALLERY_IMAGES[prevIndex]);
+    };
+
+    const handleNextImage = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        if (!isGalleryImage) return;
+        const nextIndex = (currentGalleryIndex + 1) % EVENT_1_GALLERY_IMAGES.length;
+        setSelectedImage(EVENT_1_GALLERY_IMAGES[nextIndex]);
+    };
 
     const eventSchema = {
         "@context": "https://schema.org",
@@ -32,7 +53,7 @@ export default function GatheringForNewLebanonPage() {
             }
         },
         "image": [
-            "https://www.usalef.org/events/Event_Image.jpg"
+            "https://www.usalef.org/events/Event_1/Event_Image.jpg"
         ],
         "description": t("hero.descriptionPart1") + " " + t("hero.descriptionPart2"),
         "organizer": {
@@ -75,67 +96,60 @@ export default function GatheringForNewLebanonPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
             />
-            {/* EVENT HERO */}
-            <div className="w-full max-w-7xl mx-auto mb-24">
-                <div className="group relative bg-blue border border-white/10 rounded-sm overflow-hidden shadow-2xl flex flex-col">
-
-                    {/* Image Section */}
-                    <div className="relative w-full h-auto">
-                        <div className="absolute inset-0 bg-blue/10 pointer-events-none z-10"></div>
-                        <Image
-                            src="/events/Event_Image.jpg"
-                            alt="ALEF Event"
-                            width={1200}
-                            height={600}
-                            style={{ width: "100%", height: "auto" }}
-                            className="object-cover"
-                            priority
-                        />
+            {/* EVENT HERO (Full-bleed Background matching Event 2) */}
+            <div className="w-full max-w-7xl mx-auto mb-20">
+                <div className="w-full bg-blue text-white relative overflow-hidden border border-white/15 rounded-xl shadow-2xl transition-all group">
+                    {/* Full Card Background Image with Smooth Gradient Overlay */}
+                    <div className="absolute inset-0 z-0 bg-blue overflow-hidden pointer-events-none">
+                        <div className="w-full h-full relative transform transition-transform duration-1000 ease-out group-hover:scale-105">
+                            <Image
+                                src="/events/Event_1/Event_Image.jpg"
+                                alt="ALEF Event"
+                                fill
+                                className="object-cover object-center opacity-45 transition-opacity duration-700"
+                                priority
+                            />
+                        </div>
+                        <div className="absolute inset-0 bg-linear-to-r from-blue via-blue/85 to-blue/25 pointer-events-none" />
                     </div>
 
-                    {/* Info Section */}
-                    <div className="w-full p-8 md:p-12 lg:p-16 flex flex-col relative bg-blue">
-                        <div className="space-y-8 relative z-10">
+                    {/* Content Side over Background */}
+                    <div className="relative z-10 px-6 py-10 sm:px-10 sm:py-12 md:p-16 flex flex-col items-start space-y-6 md:space-y-7 max-w-4xl w-full">
+                        {/* Title & Description */}
+                        <div>
+                            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bebas text-white tracking-wide leading-none">
+                                {t("hero.titlePart1")} <span className="text-red">{t("hero.titlePart2")}</span>
+                            </h1>
+                            <p className="font-oswald text-white/85 text-sm sm:text-base md:text-lg leading-relaxed mt-3 max-w-2xl">
+                                {t("hero.descriptionPart1")} <span className="text-white font-medium">{t("hero.descriptionPart2")}</span>.
+                            </p>
+                        </div>
 
-                            {/* Title & Description */}
-                            <div>
-                                <h3 className="text-3xl md:text-5xl font-bebas text-white leading-none mb-4">
-                                    {t("hero.titlePart1")} <span className="text-red">{t("hero.titlePart2")}</span>
-                                </h3>
-                                <p className="font-oswald text-white/70 text-base md:text-lg leading-relaxed mb-6">
-                                    {t("hero.descriptionPart1")} <span className="text-white">{t("hero.descriptionPart2")}</span>.
-                                </p>
-                            </div>
-
-                            {/* Logistics Grid */}
-                            <div className="grid md:grid-cols-2 gap-8 border-t border-white/10 pt-8">
-                                <div className="space-y-4">
-                                    <div className="flex gap-4">
-                                        <div className="p-2 bg-red/90 rounded text-white h-fit"><Calendar className="w-5 h-5" /></div>
-                                        <div>
-                                            <span className="block font-bebas text-xl text-white">{t("hero.date")}</span>
-                                            <span className="block font-oswald text-xs text-white/50 uppercase tracking-widest">{t("hero.calendarNote")}</span>
-                                        </div>
-                                    </div>
-                                    <div className="flex gap-4">
-                                        <div className="p-2 bg-red/90 rounded text-white h-fit"><Clock className="w-5 h-5" /></div>
-                                        <div>
-                                            <span className="block font-bebas text-xl text-white">{t("hero.reception")}</span>
-                                            <span className="block font-bebas text-xl text-white">{t("hero.dinner")}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="space-y-4">
-                                    <div className="flex gap-4">
-                                        <div className="p-2 bg-red/90 rounded text-white h-fit"><MapPin className="w-5 h-5" /></div>
-                                        <div>
-                                            <span className="block font-bebas text-xl text-white">{t("hero.venueName")}</span>
-                                            <span className="block font-oswald text-sm text-white/70">{t("hero.venueAddress")}</span>
-                                        </div>
-                                    </div>
+                        {/* Logistics Grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl pt-2">
+                            <div className="flex items-start gap-3.5 bg-white/5 border border-white/10 p-4 rounded-sm">
+                                <Calendar className="w-5 h-5 text-white shrink-0 mt-0.5 opacity-80" />
+                                <div>
+                                    <span className="block font-bebas text-xl text-white leading-tight">{t("hero.date")}</span>
+                                    <span className="block font-oswald text-xs text-white/60 uppercase tracking-widest mt-0.5">{t("hero.calendarNote")}</span>
                                 </div>
                             </div>
 
+                            <div className="flex items-start gap-3.5 bg-white/5 border border-white/10 p-4 rounded-sm">
+                                <Clock className="w-5 h-5 text-white shrink-0 mt-0.5 opacity-80" />
+                                <div>
+                                    <span className="block font-bebas text-xl text-white leading-tight">{t("hero.reception")}</span>
+                                    <span className="block font-bebas text-xl text-white leading-tight">{t("hero.dinner")}</span>
+                                </div>
+                            </div>
+
+                            <div className="flex items-start gap-3.5 bg-white/5 border border-white/10 p-4 rounded-sm sm:col-span-2">
+                                <MapPin className="w-5 h-5 text-white shrink-0 mt-0.5 opacity-80" />
+                                <div>
+                                    <span className="block font-bebas text-xl text-white leading-tight">{t("hero.venueName")}</span>
+                                    <span className="block font-oswald text-xs text-white/70 tracking-wider uppercase mt-0.5">{t("hero.venueAddress")}</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -177,7 +191,7 @@ export default function GatheringForNewLebanonPage() {
                 <div className="grid md:grid-cols-2 gap-6">
                     <div className="md:col-span-2 bg-blue border border-white/10 p-8 rounded-sm shadow-xl relative flex flex-col items-center text-center">
                         <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-red shadow-lg shadow-red/20 mb-6">
-                            <Image src="/events/Camille_Chamoun.jpeg" alt="Camille Chamoun" width={96} height={96} className="w-full h-full object-cover object-top" />
+                            <Image src="/events/Event_1/Camille_Chamoun.jpeg" alt="Camille Chamoun" width={96} height={96} className="w-full h-full object-cover object-top" />
                         </div>
                         <h4 className="font-bebas text-3xl text-white mb-2">{t("speakers.list.camille.name")}</h4>
                         <div className="text-red font-oswald uppercase tracking-widest text-sm mb-4">{t("speakers.list.camille.title")}</div>
@@ -213,7 +227,7 @@ export default function GatheringForNewLebanonPage() {
                         className="w-full h-full object-cover"
                         controls
                         preload="metadata"
-                        poster="/events/Event_Image.jpg"
+                        poster="/events/Event_1/Event_Image.jpg"
                         src="https://www.dropbox.com/scl/fi/wveuqjjib4wkeywopt9sk/ALEF-Inaugural-Dinner.mp4?rlkey=6sfjvhx3s58ht2hcv044emyrd&e=1&st=z028hcou&bmus=1&raw=1"
                     >
                         Your browser does not support the video tag.
@@ -285,12 +299,31 @@ export default function GatheringForNewLebanonPage() {
                             to { opacity: 1; transform: scale(1); }
                         }
                     `}</style>
-                    <button 
-                        onClick={(e) => { e.stopPropagation(); setSelectedImage(null); }} 
-                        className="absolute top-4 right-4 md:top-8 md:right-8 z-10 bg-red hover:bg-[#c4151c] text-white p-3 rounded-full transition-colors shadow-2xl"
+                    <button
+                        onClick={(e) => { e.stopPropagation(); setSelectedImage(null); }}
+                        className="absolute top-4 right-4 md:top-8 md:right-8 z-50 bg-black/60 hover:bg-red text-white p-3 rounded-full transition-all shadow-lg border border-white/20 cursor-pointer"
+                        aria-label="Close modal"
                     >
                         <X className="w-6 h-6" />
                     </button>
+                    {isGalleryImage && (
+                        <>
+                            <button
+                                className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 p-3 bg-black/60 hover:bg-red text-white rounded-full transition-all shadow-lg border border-white/20 cursor-pointer"
+                                onClick={handlePrevImage}
+                                aria-label="Previous image"
+                            >
+                                <ChevronLeft className="w-6 h-6" />
+                            </button>
+                            <button
+                                className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 p-3 bg-black/60 hover:bg-red text-white rounded-full transition-all shadow-lg border border-white/20 cursor-pointer"
+                                onClick={handleNextImage}
+                                aria-label="Next image"
+                            >
+                                <ChevronRight className="w-6 h-6" />
+                            </button>
+                        </>
+                    )}
                     <div 
                         className="relative w-full max-w-7xl h-full flex items-center justify-center" 
                         onClick={(e) => e.stopPropagation()}

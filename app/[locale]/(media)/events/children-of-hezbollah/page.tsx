@@ -11,13 +11,56 @@ import {
     ArrowRight,
     X,
     HeartHandshake,
+    ChevronLeft,
+    ChevronRight,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 
+const EVENT_GALLERY_IMAGES = [
+    "ziad_alef.jpg",
+    "ziad_alef 2.jpg",
+    "ziad_alef 3.jpg",
+    "ziad_alef 4.jpg",
+    "ziad_alef 21.jpg",
+    "ziad_alef 23.jpg",
+    "ziad_alef 26.jpg",
+    "ziad_alef 28.jpg",
+    "ziad_alef 29.jpg",
+    "ziad_alef 30.jpg",
+    "ziad_alef 35.jpg",
+    "ziad_alef 42.jpg",
+    "ziad_alef 43.jpg",
+    "ziad_alef 47.jpg",
+    "ziad_alef 56.jpg",
+    "ziad_alef 64.jpg",
+    "ziad_alef 69.jpg",
+    "ziad_alef 70.jpg",
+    "ziad_alef 71.jpg",
+    "ziad_alef 79.jpg",
+    "ziad_alef 84.jpg",
+    "ziad_alef 86.jpg",
+].map((fileName) => `/events/Event_2/${fileName}`);
+
 export default function ChildrenOfHezbollahEventPage() {
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const currentGalleryIndex = selectedImage ? EVENT_GALLERY_IMAGES.indexOf(selectedImage) : -1;
+    const isGalleryImage = currentGalleryIndex !== -1;
+
+    const handlePrevImage = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        if (!isGalleryImage) return;
+        const prevIndex = (currentGalleryIndex - 1 + EVENT_GALLERY_IMAGES.length) % EVENT_GALLERY_IMAGES.length;
+        setSelectedImage(EVENT_GALLERY_IMAGES[prevIndex]);
+    };
+
+    const handleNextImage = (e: React.MouseEvent) => {
+        e.stopPropagation();
+        if (!isGalleryImage) return;
+        const nextIndex = (currentGalleryIndex + 1) % EVENT_GALLERY_IMAGES.length;
+        setSelectedImage(EVENT_GALLERY_IMAGES[nextIndex]);
+    };
 
     // Schema.org Event structured data for SEO
     const eventSchema = {
@@ -41,8 +84,8 @@ export default function ChildrenOfHezbollahEventPage() {
             },
         },
         image: [
-            "https://www.usalef.org/events/trump-tower.jpg",
-            "https://www.usalef.org/events/children-of-hezbollah.jpg",
+            "https://www.usalef.org/events/Event_2/trump-tower.jpg",
+            "https://www.usalef.org/events/Event_2/children-of-hezbollah.jpg",
         ],
         description:
             "An exclusive evening at Trump Tower in New York City to introduce Children of Hezbollah by Lebanese Shiite leader Ali Khalife, examining how children are drawn into extremist ideology.",
@@ -99,7 +142,7 @@ export default function ChildrenOfHezbollahEventPage() {
                     <div className="absolute inset-0 z-0 bg-blue overflow-hidden pointer-events-none">
                         <div className="w-full h-full relative transform transition-transform duration-1000 ease-out group-hover:scale-105">
                             <SkeletonImage
-                                src="/events/trump-tower.jpg"
+                                src="/events/Event_2/trump-tower.jpg"
                                 alt="Trump Tower"
                                 width={1400}
                                 height={700}
@@ -116,8 +159,7 @@ export default function ChildrenOfHezbollahEventPage() {
                         {/* Tag Badge */}
                         <div>
                             <span className="inline-flex items-center gap-2 font-oswald text-xs uppercase tracking-[0.25em] font-medium px-3.5 py-1.5 rounded-sm bg-white/10 text-white border border-white/20">
-                                <span className="w-1.5 h-1.5 rounded-full bg-red animate-pulse"></span>
-                                Upcoming Gala • Book Launch &amp; Fundraiser
+                                Book Launch &amp; Fundraiser
                             </span>
                         </div>
 
@@ -195,28 +237,6 @@ export default function ChildrenOfHezbollahEventPage() {
                             </div>
                         </div>
 
-                        {/* CTAs */}
-                        <div className="pt-2 flex flex-wrap items-center gap-4">
-                            <a
-                                href="https://www.zeffy.com/en-US/ticketing/an-exclusive-evening-at-trump-tower-children-of-hezbollah"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group relative bg-red hover:bg-[#a00827] text-white px-8 py-4 text-lg font-bold tracking-[0.2em] font-bebas uppercase transition-all shadow-xl rounded-sm inline-flex items-center gap-3 cursor-pointer"
-                            >
-                                <span>Reserve Your Seat ($250)</span>
-                                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                            </a>
-
-                            <a
-                                href="https://www.zeffy.com/en-US/ticketing/an-exclusive-evening-at-trump-tower-children-of-hezbollah"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="group relative bg-transparent hover:bg-white hover:text-blue border border-white/60 text-white px-8 py-4 text-lg font-bold tracking-[0.2em] font-bebas uppercase transition-all rounded-sm inline-flex items-center gap-3 cursor-pointer"
-                            >
-                                <Award className="w-5 h-5 text-white group-hover:text-blue" />
-                                <span>Become a Sponsor ($2,500)</span>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -242,11 +262,11 @@ export default function ChildrenOfHezbollahEventPage() {
                     <div className="my-6 flex flex-col items-center">
                         <div
                             className="relative w-44 sm:w-52 md:w-60 aspect-[1/1.4] rounded-md overflow-hidden border border-white/20 shadow-[0_25px_50px_rgba(0,0,0,0.85)] cursor-pointer group/book transition-transform hover:scale-105"
-                            onClick={() => setSelectedImage("/events/children-of-hezbollah.jpg")}
+                            onClick={() => setSelectedImage("/events/Event_2/children-of-hezbollah.jpg")}
                             title="Click to view full cover"
                         >
                             <Image
-                                src="/events/children-of-hezbollah.jpg"
+                                src="/events/Event_2/children-of-hezbollah.jpg"
                                 alt="Children of Hezbollah Book Cover by Ali Khalife"
                                 fill
                                 className="object-cover"
@@ -321,91 +341,14 @@ export default function ChildrenOfHezbollahEventPage() {
                 </div>
             </div>
 
-            {/* ── RESERVATION / BOOKING SECTION ── */}
-            <div id="reserve" className="w-full max-w-5xl mx-auto mb-20 px-2 sm:px-4">
-                <div className="bg-blue border border-white/15 p-8 sm:p-12 md:p-16 rounded-xl shadow-2xl relative overflow-hidden">
+            {/* ── SUPPORT OUR MISSION SECTION ── */}
+            <div className="w-full max-w-5xl mx-auto mb-20 px-2 sm:px-4">
+                <div className="bg-blue border border-white/15 p-8 sm:p-12 rounded-xl shadow-2xl relative overflow-hidden">
                     <div className="text-center max-w-3xl mx-auto space-y-6">
-                        <div>
-                            <span className="inline-flex items-center gap-2 bg-white/10 text-white border border-white/20 font-oswald text-xs uppercase tracking-[0.25em] font-medium px-3.5 py-1.5 rounded-sm">
-                                <Ticket className="w-3.5 h-3.5 text-white" />
-                                Seats &amp; Sponsorship
-                            </span>
-                        </div>
-
-                        <h3 className="font-bebas text-4xl sm:text-5xl md:text-6xl text-white uppercase leading-none">
-                            Reserve Your Seat
-                        </h3>
-
-                        <p className="font-oswald text-white/75 text-lg md:text-xl leading-relaxed">
-                            Join leaders, policymakers, educators, and friends of freedom at Trump Tower on December 2nd. Every ticket directly funds the distribution of <span className="text-white italic font-semibold">Children of Hezbollah</span> and its media campaign.
-                        </p>
-
-                        {/* Tier Cards */}
-                        <div className="grid sm:grid-cols-2 gap-6 pt-4 text-left">
-                            {/* Standard Entry */}
-                            <div className="bg-black/35 border border-white/15 p-6 sm:p-8 rounded-sm flex flex-col justify-between">
-                                <div>
-                                    <span className="font-oswald text-xs uppercase text-white/50 tracking-widest block mb-1">
-                                        Standard Entry
-                                    </span>
-                                    <h4 className="font-bebas text-3xl text-white mb-2">General Admission</h4>
-                                    <div className="font-bebas text-4xl sm:text-5xl text-white mb-4">
-                                        $250 <span className="text-sm font-oswald text-white/60 uppercase">/ person</span>
-                                    </div>
-                                    <p className="font-oswald text-white/70 text-sm leading-relaxed mb-6">
-                                        Admission to the exclusive evening at Trump Tower, cocktail reception, and author presentation. Admission is the contribution.
-                                    </p>
-                                </div>
-                                <a
-                                    href="https://www.zeffy.com/en-US/ticketing/an-exclusive-evening-at-trump-tower-children-of-hezbollah"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full text-center bg-red hover:bg-[#a00827] text-white py-3.5 px-6 font-bebas text-xl uppercase tracking-wider transition-colors block rounded-sm shadow-lg font-bold"
-                                >
-                                    Reserve Ticket ($250)
-                                </a>
-                            </div>
-
-                            {/* Sponsorship */}
-                            <div className="bg-black/35 border-2 border-white/30 p-6 sm:p-8 rounded-sm flex flex-col justify-between relative shadow-xl">
-                                <div className="absolute top-0 right-0 bg-red text-white text-[10px] font-oswald uppercase tracking-widest px-3 py-1 font-bold">
-                                    Key Supporter
-                                </div>
-                                <div>
-                                    <span className="font-oswald text-xs uppercase text-white/60 tracking-widest block mb-1">
-                                        Premier Level
-                                    </span>
-                                    <h4 className="font-bebas text-3xl text-white mb-2">Event Sponsorship</h4>
-                                    <div className="font-bebas text-4xl sm:text-5xl text-white mb-4">
-                                        $2,500 <span className="text-sm font-oswald text-white/60 uppercase">/ package</span>
-                                    </div>
-                                    <p className="font-oswald text-white/70 text-sm leading-relaxed mb-6">
-                                        Recognized as an official sponsor supporting the publication, translation, and nationwide media mobilization campaign.
-                                    </p>
-                                </div>
-                                <a
-                                    href="https://www.zeffy.com/en-US/ticketing/an-exclusive-evening-at-trump-tower-children-of-hezbollah"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="w-full text-center bg-white text-blue hover:bg-white/90 py-3.5 px-6 font-bebas text-xl uppercase tracking-wider transition-colors block font-bold rounded-sm shadow-lg"
-                                >
-                                    Become a Sponsor ($2,500)
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* Guest Attendance Note */}
-                        <div className="pt-6 border-t border-white/10 text-white/70 font-oswald text-sm">
-                            <p className="italic">
-                                If you are attending with a guest, please clear the name with us in advance.
-                            </p>
-                        </div>
-
-                        {/* Alternative Contribution */}
-                        <div className="pt-4 bg-white/5 border border-white/10 p-6 rounded-sm text-center">
+                        <div className="bg-white/5 border border-white/10 p-6 sm:p-8 rounded-sm text-center">
                             <HeartHandshake className="w-8 h-8 text-white mx-auto mb-2 opacity-80" />
-                            <h5 className="font-bebas text-2xl text-white uppercase mb-2">
-                                Cannot attend in person?
+                            <h5 className="font-bebas text-2xl sm:text-3xl text-white uppercase mb-2">
+                                Support Our Mission
                             </h5>
                             <p className="font-oswald text-white/70 text-base max-w-xl mx-auto mb-4">
                                 You can always support our educational mission and youth empowerment programs from anywhere:
@@ -421,6 +364,37 @@ export default function ChildrenOfHezbollahEventPage() {
                             </a>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            {/* ── EVENT PHOTO GALLERY ── */}
+            <div className="w-full max-w-7xl mx-auto mb-24 px-4">
+                <h4 className="font-bebas text-3xl md:text-4xl text-foreground mb-8 uppercase text-center">
+                    Event Photo Gallery
+                </h4>
+                <div className="grid grid-cols-2 gap-4 auto-rows-[250px] md:auto-rows-[350px] grid-flow-dense">
+                    {EVENT_GALLERY_IMAGES.map((imgSrc, i) => {
+                        let spanClasses = "col-span-1 row-span-1";
+                        if (i % 8 === 1 || i % 8 === 3) {
+                            spanClasses = "col-span-1 row-span-2";
+                        }
+                        return (
+                            <div
+                                key={imgSrc}
+                                className={`relative overflow-hidden bg-black shadow-lg cursor-pointer group ${spanClasses}`}
+                                onClick={() => setSelectedImage(imgSrc)}
+                            >
+                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors z-10 duration-300 pointer-events-none"></div>
+                                <SkeletonImage
+                                    src={imgSrc}
+                                    alt={`Event Photo ${i + 1}`}
+                                    width={800}
+                                    height={800}
+                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                />
+                            </div>
+                        );
+                    })}
                 </div>
             </div>
 
@@ -447,10 +421,29 @@ export default function ChildrenOfHezbollahEventPage() {
                             e.stopPropagation();
                             setSelectedImage(null);
                         }}
-                        className="absolute top-4 right-4 md:top-8 md:right-8 z-10 bg-red hover:bg-[#a00827] text-white p-3 rounded-full transition-colors shadow-2xl"
+                        className="absolute top-4 right-4 md:top-8 md:right-8 z-50 bg-black/60 hover:bg-red text-white p-3 rounded-full transition-all shadow-lg border border-white/20 cursor-pointer"
+                        aria-label="Close modal"
                     >
                         <X className="w-6 h-6" />
                     </button>
+                    {isGalleryImage && (
+                        <>
+                            <button
+                                className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 p-3 bg-black/60 hover:bg-red text-white rounded-full transition-all shadow-lg border border-white/20 cursor-pointer"
+                                onClick={handlePrevImage}
+                                aria-label="Previous image"
+                            >
+                                <ChevronLeft className="w-6 h-6" />
+                            </button>
+                            <button
+                                className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 p-3 bg-black/60 hover:bg-red text-white rounded-full transition-all shadow-lg border border-white/20 cursor-pointer"
+                                onClick={handleNextImage}
+                                aria-label="Next image"
+                            >
+                                <ChevronRight className="w-6 h-6" />
+                            </button>
+                        </>
+                    )}
                     <div
                         className="relative w-full max-w-5xl h-full flex items-center justify-center"
                         onClick={(e) => e.stopPropagation()}

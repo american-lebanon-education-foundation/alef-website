@@ -35,8 +35,11 @@ export async function POST(req: Request) {
             attachments.push({
                 content: buffer,
                 filename: image.name,
+                contentId: 'featured-image',
             });
         }
+
+        const hasFeaturedImage = Boolean(image);
 
         const emailHtml = await render(
             React.createElement(ArticleSubmissionTemplate, {
@@ -45,9 +48,24 @@ export async function POST(req: Request) {
                 title,
                 excerpt,
                 content,
-                showAuthorName
+                showAuthorName,
+                hasFeaturedImage
             })
         );
+
+        const plainText = [
+            `New Article Submission`,
+            `From: ${name} (${email})`,
+            `Author Attribution: ${showAuthorName ? 'Show name on website' : 'Anonymous / Hide name'}`,
+            ``,
+            `Title: ${title}`,
+            ``,
+            `Excerpt:`,
+            excerpt,
+            ``,
+            `Content:`,
+            content,
+        ].join('\n');
 
         const recipients = clientEmail.split(',').map(e => e.trim());
 
@@ -57,6 +75,7 @@ export async function POST(req: Request) {
             subject: `New Article Submission: ${title}`,
             replyTo: email,
             html: emailHtml,
+            text: plainText,
             attachments: attachments
         });
 
