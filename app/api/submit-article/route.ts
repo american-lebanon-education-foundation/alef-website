@@ -1,22 +1,32 @@
 import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
+import { Resend, type Attachment } from 'resend';
 import { render } from '@react-email/render';
 import { ArticleSubmissionTemplate } from '@/app/components/ArticleSubmissionTemplate';
+import {
+    FEATURED_IMAGE_CONTENT_ID,
+    buildArticleSubmissionText,
+    buildSubmissionImageAttachment,
+    singleLine,
+} from '@/lib/articleSubmissionFormat';
 import * as React from 'react';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+function formString(value: FormDataEntryValue | null): string {
+    return typeof value === 'string' ? value : '';
+}
 
 export async function POST(req: Request) {
     try {
         const formData = await req.formData();
 
-        const title = formData.get('title') as string;
-        const excerpt = formData.get('excerpt') as string;
-        const content = formData.get('content') as string;
-        const name = formData.get('name') as string;
-        const email = formData.get('email') as string;
+        const title = formString(formData.get('title'));
+        const excerpt = formString(formData.get('excerpt'));
+        const content = formString(formData.get('content'));
+        const name = formString(formData.get('name'));
+        const email = formString(formData.get('email'));
         const showAuthorName = formData.get('showAuthorName') === 'true';
-        const image = formData.get('image') as File | null;
+        const image = formData.get('image');
 
         const clientEmail = process.env.CLIENT_EMAIL;
         const fromEmail = process.env.RESEND_FROM_EMAIL;
@@ -26,16 +36,22 @@ export async function POST(req: Request) {
             return NextResponse.json({ error: 'Email service not fully configured' }, { status: 500 });
         }
 
-        let attachments = [];
+        const attachments: Attachment[] = [];
+        let featuredImageCid: string | undefined;
 
-        if (image) {
-            const bytes = await image.arrayBuffer();
-            const buffer = Buffer.from(bytes);
-
-            attachments.push({
-                content: buffer,
-                filename: image.name,
+        if (image instanceof File && image.size > 0) {
+            const bytes = Buffer.from(await image.arrayBuffer());
+            const attachment = buildSubmissionImageAttachment({
+                name: image.name,
+                type: image.type,
+                bytes,
             });
+            if (attachment) {
+                attachments.push(attachment);
+                if (attachment.contentId) {
+                    featuredImageCid = attachment.contentId;
+                }
+            }
         }
 
         const emailHtml = await render(
@@ -45,19 +61,32 @@ export async function POST(req: Request) {
                 title,
                 excerpt,
                 content,
-                showAuthorName
+                showAuthorName,
+                featuredImageCid,
             })
         );
 
-        const recipients = clientEmail.split(',').map(e => e.trim());
+        const text = buildArticleSubmissionText({
+            name,
+            email,
+            title,
+            excerpt,
+            content,
+            showAuthorName,
+            hasFeaturedImage: featuredImageCid === FEATURED_IMAGE_CONTENT_ID,
+        });
+
+        const recipients = clientEmail.split(',').map(e => e.trim()).filter(Boolean);
+        const replyTo = singleLine(email);
 
         const data = await resend.emails.send({
             from: fromEmail,
             to: recipients,
-            subject: `New Article Submission: ${title}`,
-            replyTo: email,
+            subject: `New Article Submission: ${singleLine(title)}`,
+            ...(replyTo ? { replyTo } : {}),
             html: emailHtml,
-            attachments: attachments
+            text,
+            attachments,
         });
 
         if (data.error) {
@@ -67,10 +96,11 @@ export async function POST(req: Request) {
 
         return NextResponse.json({ success: true, data });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Submission error:', error);
+        const message = error instanceof Error ? error.message : 'Internal Server Error';
         return NextResponse.json({
-            error: error?.message || 'Internal Server Error',
+            error: message,
         }, { status: 500 });
     }
 }
