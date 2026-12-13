@@ -2,50 +2,56 @@
 import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { db } from '@/lib/firebaseAdmin';
 import * as admin from 'firebase-admin';
+import { db } from '@/lib/firebaseAdmin';
+import { createFirestoreDonationLedger } from '@/lib/donationLedgerFirestore';
+import { handleDonationWebhookEvent } from '@/lib/donationReconciliation';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
 export async function POST(req: Request) {
   const body = await req.text();
-  const headersList = await headers(); // Fix: await headers()
-  const sig = headersList.get('stripe-signature') as string;
+  const headersList = await headers();
+  const sig = headersList.get('stripe-signature');
+
+  if (!sig) {
+    return NextResponse.json({ error: 'Missing Stripe signature' }, { status: 400 });
+  }
 
   let event: Stripe.Event;
 
   try {
     event = stripe.webhooks.constructEvent(body, sig, endpointSecret);
-  } catch (err: any) {
-    return NextResponse.json({ error: `Webhook Error: ${err.message}` }, { status: 400 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Invalid signature';
+    return NextResponse.json({ error: `Webhook Error: ${message}` }, { status: 400 });
   }
 
   try {
-    switch (event.type) {
-      // 1. Handle Initial Checkout (One-Time & First Subscription Payment)
-      case 'checkout.session.completed': {
-        const session = event.data.object as Stripe.Checkout.Session;
-        await handleCheckoutSession(session);
-        break;
-      }
+    const outcome = await handleDonationWebhookEvent(event, {
+      ledger: createFirestoreDonationLedger(db),
+      lookupUserByEmail: (email) => admin.auth().getUserByEmail(email),
+      getSubscription: async (subscriptionId) => {
+        const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+        const customer = subscription.customer;
+        return {
+          metadata: subscription.metadata,
+          customer: typeof customer === 'string' ? customer : customer?.id ?? null,
+        };
+      },
+      getCustomer: async (customerId) => {
+        const customer = await stripe.customers.retrieve(customerId);
+        if (customer.deleted) return null;
+        return {
+          email: customer.email,
+          metadata: customer.metadata,
+        };
+      },
+    });
 
-      // 2. Handle Recurring Monthly Payments
-      case 'invoice.payment_succeeded': {
-        const invoice = event.data.object as Stripe.Invoice;
-        if ((invoice as any).subscription && invoice.billing_reason === 'subscription_cycle') {
-          await handleInvoicePaid(invoice);
-        }
-        break;
-      }
-
-      // 3. Handle Cancellations or Status Changes
-      case 'customer.subscription.updated':
-      case 'customer.subscription.deleted': {
-        const subscription = event.data.object as Stripe.Subscription;
-        await handleSubscriptionChange(subscription);
-        break;
-      }
+    if (outcome.contact?.email) {
+      await syncGHLContact(outcome.contact.email, outcome.contact.name, outcome.contact.phone);
     }
   } catch (error) {
     console.error('Webhook handler failed:', error);
@@ -53,105 +59,6 @@ export async function POST(req: Request) {
   }
 
   return NextResponse.json({ received: true });
-}
-
-// --- HELPER FUNCTIONS ---
-
-async function handleCheckoutSession(session: Stripe.Checkout.Session) {
-  const { firebaseUserId, donationType } = session.metadata || {};
-  const amount = session.amount_total ? session.amount_total / 100 : 0;
-  const stripeCustomerId = session.customer as string;
-
-  // Always record the donation (even for anonymous donors)
-  const donationRef = db.collection('donations').doc(session.id);
-
-  await donationRef.set({
-    amount: amount,
-    currency: session.currency,
-    status: session.payment_status,
-    date: admin.firestore.FieldValue.serverTimestamp(),
-    donationType: donationType || 'one-time',
-    userId: firebaseUserId || 'anonymous',
-    email: session.customer_details?.email,
-    stripeCustomerId: stripeCustomerId,
-    stripeSessionId: session.id,
-  }, { merge: true });
-
-  // Only update user profile if they were logged in
-  if (firebaseUserId) {
-    const userRef = db.collection('users').doc(firebaseUserId);
-    const userUpdate: any = {
-      lastDonationDate: new Date(),
-      totalDonated: admin.firestore.FieldValue.increment(amount),
-      ...(donationType !== 'one-time' && { subscriptionStatus: 'active' })
-    };
-
-    if (stripeCustomerId) {
-      userUpdate.stripeCustomerId = stripeCustomerId;
-    }
-
-    await userRef.set(userUpdate, { merge: true });
-
-    // Add to History Sub-collection
-    await userRef.collection('payment_history').doc(session.id).set({
-      amount,
-      date: new Date(),
-      type: donationType || 'one-time',
-      stripePaymentId: session.payment_intent || session.id
-    }, { merge: true });
-  }
-
-  // Sync donor with GHL
-  await syncGHLContact(
-    session.customer_details?.email,
-    session.customer_details?.name,
-    session.customer_details?.phone
-  );
-}
-
-async function handleInvoicePaid(invoice: Stripe.Invoice) {
-  const stripeCustomerId = invoice.customer as string;
-  const amount = invoice.amount_paid / 100;
-
-  // Record the recurring donation
-  await db.collection('donations').doc(invoice.id).set({
-    amount: amount,
-    currency: invoice.currency,
-    status: 'paid',
-    date: admin.firestore.FieldValue.serverTimestamp(),
-    donationType: 'monthly-renewal',
-    userId: 'anonymous', // Always anonymous since we removed auth
-    email: invoice.customer_email,
-    stripeCustomerId: stripeCustomerId,
-    stripeInvoiceId: invoice.id,
-    subscriptionId: (invoice as any).subscription as string,
-  }, { merge: true });
-
-  // Sync donor with GHL
-  await syncGHLContact(
-    invoice.customer_email,
-    invoice.customer_name,
-    invoice.customer_phone
-  );
-}
-
-async function handleSubscriptionChange(subscription: Stripe.Subscription) {
-  // Rather than updating a user profile, we can log the cancellation in Firebase
-  if (subscription.status === 'canceled') {
-    // Optional: We can look up the original donation and mark it as canceled
-    const donationsSnapshot = await db.collection('donations')
-      .where('stripeCustomerId', '==', subscription.customer as string)
-      .where('donationType', '==', 'monthly')
-      .limit(1)
-      .get();
-
-    if (!donationsSnapshot.empty) {
-      await donationsSnapshot.docs[0].ref.update({
-        subscriptionStatus: 'canceled',
-        canceledAt: admin.firestore.FieldValue.serverTimestamp()
-      });
-    }
-  }
 }
 
 async function syncGHLContact(email?: string | null, name?: string | null, phone?: string | null) {
@@ -174,7 +81,7 @@ async function syncGHLContact(email?: string | null, name?: string | null, phone
   }
 
   try {
-    const ghlBody: Record<string, any> = {
+    const ghlBody: Record<string, string> = {
       email,
       locationId: ghlLocationId,
     };
@@ -197,7 +104,7 @@ async function syncGHLContact(email?: string | null, name?: string | null, phone
       return;
     }
 
-    const ghlData = await ghlResponse.json();
+    const ghlData = await ghlResponse.json() as { contact?: { id?: string } };
     const contactId = ghlData?.contact?.id;
 
     if (contactId) {

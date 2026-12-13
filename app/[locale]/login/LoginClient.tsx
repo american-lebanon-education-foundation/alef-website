@@ -24,13 +24,18 @@ export default function LoginPage() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    // Link any anonymous donations to the newly authenticated user
-    const linkAnonymousDonations = async (uid: string, email: string) => {
+    // Link any anonymous donations to the newly authenticated user.
+    // The server trusts only the Firebase ID token, not ids in the body.
+    const linkAnonymousDonations = async (firebaseUser: { getIdToken: () => Promise<string> }) => {
         try {
+            const token = await firebaseUser.getIdToken();
             await fetch('/api/link-donations', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId: uid, userEmail: email }),
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${token}`,
+                },
+                body: JSON.stringify({}),
             });
         } catch (err) {
             console.error('Failed to link donations:', err);
@@ -43,9 +48,7 @@ export default function LoginPage() {
         const provider = new GoogleAuthProvider();
         try {
             const result = await signInWithPopup(auth, provider);
-            if (result.user.email) {
-                await linkAnonymousDonations(result.user.uid, result.user.email);
-            }
+            await linkAnonymousDonations(result.user);
             router.push("/");
         } catch (err) {
             console.error("Login failed", err);
@@ -72,37 +75,38 @@ export default function LoginPage() {
                 const defaultPhotoURL = `/home/profile-logo-2.png`;
                 await updateProfile(result.user, { displayName: defaultName, photoURL: defaultPhotoURL });
             }
-            if (result.user.email) {
-                await linkAnonymousDonations(result.user.uid, result.user.email);
-            }
+            await linkAnonymousDonations(result.user);
             router.push("/");
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error("Auth error", err);
 
+            const code = err && typeof err === "object" && "code" in err && typeof err.code === "string"
+                ? err.code
+                : "";
             let msg = t('errors.generic');
 
             if (
-                err.code === 'auth/user-not-found' ||
-                err.code === 'auth/wrong-password' ||
-                err.code === 'auth/invalid-credential' ||
-                err.code === 'auth/invalid-login-credentials'
+                code === 'auth/user-not-found' ||
+                code === 'auth/wrong-password' ||
+                code === 'auth/invalid-credential' ||
+                code === 'auth/invalid-login-credentials'
             ) {
                 msg = t('errors.invalid');
             }
 
-            else if (err.code === 'auth/user-disabled') {
+            else if (code === 'auth/user-disabled') {
                 msg = t('errors.disabled');
             }
 
-            else if (err.code === 'auth/too-many-requests') {
+            else if (code === 'auth/too-many-requests') {
                 msg = t('errors.tooMany');
             }
 
-            else if (err.code === 'auth/email-already-in-use') {
+            else if (code === 'auth/email-already-in-use') {
                 msg = t('errors.exists');
             }
 
-            else if (err.code === 'auth/weak-password') {
+            else if (code === 'auth/weak-password') {
                 msg = t('errors.weak');
             }
 

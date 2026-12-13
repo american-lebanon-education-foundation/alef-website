@@ -1,66 +1,46 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import * as admin from 'firebase-admin';
 
 import { db } from '@/lib/firebaseAdmin';
+import { planCheckoutSession } from '@/lib/donationReconciliation';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function POST(req: Request) {
+  let body: unknown = null;
   try {
-    const { amount, donationType, userId, userEmail } = await req.json();
+    body = await req.json();
+  } catch {
+    body = null;
+  }
 
-    // Server-side minimum amount guard
-    if (!amount || amount < 1) {
-      return NextResponse.json({ error: 'Minimum donation amount is $1.' }, { status: 400 });
-    }
-
-    const isSubscription = donationType === 'monthly';
-
-    // Only fetch user data if logged in
-    let userData = null;
-    if (userId) {
-      const userDoc = await db.collection('users').doc(userId).get();
-      userData = userDoc.exists ? userDoc.data() : null;
-    }
-
-    const session = await stripe.checkout.sessions.create({
-      mode: isSubscription ? 'subscription' : 'payment',
-      line_items: [
-        {
-          price_data: {
-            currency: 'usd',
-            product_data: {
-              name: donationType === 'sponsor'
-                ? 'Sponsorship Contribution to ALEF'
-                : isSubscription ? 'Monthly Donation to ALEF' : 'One-Time Donation to ALEF',
-            },
-            unit_amount: Math.round(amount * 100),
-            ...(isSubscription && {
-              recurring: {
-                interval: 'month',
-              },
-            }),
-          },
-          quantity: 1,
-        },
-      ],
-      success_url: `${req.headers.get('origin')}/donate/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${req.headers.get('origin')}/donate?canceled=true`,
-
-      ...(userData?.stripeCustomerId
-        ? { customer: userData.stripeCustomerId }
-        : userEmail ? { customer_email: userEmail } : {}
-      ),
-
-      metadata: {
-        donationType: donationType,
-        ...(userId && { firebaseUserId: userId }),
+  try {
+    const plan = await planCheckoutSession({
+      authorization: req.headers.get('authorization'),
+      body,
+      origin: req.headers.get('origin'),
+      verifyIdToken: (token) => admin.auth().verifyIdToken(token),
+      loadStripeCustomerId: async (userId) => {
+        const snap = await db.collection('users').doc(userId).get();
+        if (!snap.exists) return null;
+        const value = snap.data()?.stripeCustomerId;
+        return typeof value === 'string' && value.trim() ? value.trim() : null;
       },
     });
 
+    if (!plan.params) {
+      return NextResponse.json({ error: plan.error }, { status: plan.status });
+    }
+
+    const session = await stripe.checkout.sessions.create(
+      plan.params as Stripe.Checkout.SessionCreateParams,
+    );
+
     return NextResponse.json({ url: session.url });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error(err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    const message = err instanceof Error ? err.message : 'Checkout failed';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

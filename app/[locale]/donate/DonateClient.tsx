@@ -22,7 +22,8 @@ export default function DonatePage() {
     const [customAmount, setCustomAmount] = useState('');
     const [isError, setIsError] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [user] = useAuthState(auth);
+    const [user, authLoading] = useAuthState(auth);
+    const checkoutBusy = authLoading || isLoading;
     const router = useRouter();
 
     // Portal state — multi-step verification
@@ -46,6 +47,9 @@ export default function DonatePage() {
     };
 
     const processPayment = async (amount: number) => {
+        // Auth must finish loading first. Otherwise a signed in donor is sent through as a guest
+        // and the payment is stored without a user id.
+        if (authLoading || isLoading) return;
         setIsLoading(true);
 
         sendGAEvent('event', 'begin_checkout', {
@@ -60,13 +64,18 @@ export default function DonatePage() {
         });
 
         try {
+            const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+            if (user) {
+                const token = await user.getIdToken();
+                headers.Authorization = `Bearer ${token}`;
+            }
+
             const response = await fetch('/api/checkout', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers,
                 body: JSON.stringify({
                     amount: amount,
                     donationType: donationType,
-                    ...(user && { userId: user.uid, userEmail: user.email })
                 }),
             });
 
@@ -88,6 +97,7 @@ export default function DonatePage() {
     };
 
     const handleDonate = () => {
+        if (checkoutBusy) return;
         if (customAmount) {
             const amount = parseFloat(customAmount);
 
@@ -307,7 +317,7 @@ export default function DonatePage() {
                                     {/* UPDATED BUTTON: Calls processPayment with the tier amount */}
                                     <button
                                         onClick={() => processPayment(tier.amount)}
-                                        disabled={isLoading}
+                                        disabled={checkoutBusy}
                                         className="w-full py-3 bg-transparent border border-foreground/20 group-hover:border-red group-hover:bg-red text-foreground group-hover:text-white font-oswald uppercase tracking-widest text-sm transition-all duration-300 cursor-pointer disabled:opacity-50"
                                     >
                                         {isLoading ? t('buttons.processing') : `${t('buttons.select')} ${donationType === 'monthly' ? t('buttons.months') : ''}`}
@@ -350,7 +360,7 @@ export default function DonatePage() {
                         </div>
                         <button
                             onClick={handleDonate}
-                            disabled={isLoading}
+                            disabled={checkoutBusy}
                             className="w-full md:w-auto px-12 py-4 bg-red hover:bg-[#c4151c] text-white font-oswald font-bold tracking-widest uppercase transition-all shadow-lg shadow-red-500/20 disabled:opacity-50"
                         >
                             {isLoading ? t('customAmount.buttonWait') : (donationType === 'monthly' ? t('customAmount.buttonMonthly') : t('customAmount.button'))}
