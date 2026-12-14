@@ -125,9 +125,9 @@ export default function CampaignsPage() {
         <p className="font-oswald text-lg md:text-xl text-foreground/60 leading-relaxed max-w-3xl mx-auto text-center">
           {t("pageDescription")}
         </p>
-        {/* Repeated from this page's campaign card and the Youth Sovereignty Academy page. */}
+        {/* Repeated from this page's campaign card. */}
         <p className="font-oswald text-lg md:text-xl text-foreground/60 leading-relaxed max-w-3xl mx-auto text-center mt-4">
-          {t("academy.p2")} {t("card.description")}
+          {t("card.description")}
         </p>
       </div>
 
