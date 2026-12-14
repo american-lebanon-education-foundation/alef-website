@@ -1,24 +1,31 @@
 import { DocumentTextIcon } from '@sanity/icons'
-import { defineField, defineType } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 
 export const blogType = defineType({
   name: 'blog',
   title: 'Blog',
   type: 'document',
   icon: DocumentTextIcon,
+  groups: [
+    { name: 'content', title: 'Content', default: true },
+    { name: 'seo', title: 'SEO' },
+  ],
   fields: [
     defineField({
       name: 'title',
       type: 'localizedString',
+      group: 'content',
     }),
     defineField({
       name: 'language',
       type: 'string',
+      group: 'content',
       hidden: true, // Legacy field, hiding it
     }),
     defineField({
       name: 'slug',
       type: 'slug',
+      group: 'content',
       options: {
         source: 'title.en', // Update source
       },
@@ -26,12 +33,14 @@ export const blogType = defineType({
     defineField({
       name: 'author',
       type: 'reference',
+      group: 'content',
       to: { type: 'author' },
     }),
     defineField({
       name: 'mainImage',
       title: 'Main Image',
       type: 'image',
+      group: 'content',
       options: {
         hotspot: true,
       },
@@ -47,11 +56,13 @@ export const blogType = defineType({
     defineField({
       name: 'publishedAt',
       type: 'date',
+      group: 'content',
     }),
     defineField({
       name: 'isPinned',
       title: 'Pin to Top',
       type: 'boolean',
+      group: 'content',
       description: 'Turn on to pin this blog post at the top of the Blogs & Articles page.',
       initialValue: false,
     }),
@@ -59,6 +70,7 @@ export const blogType = defineType({
       name: 'pinnedBadge',
       title: 'Pinned Badge Label',
       type: 'string',
+      group: 'content',
       description: 'Optional badge text shown on pinned blogs (defaults to PINNED).',
       options: {
         list: [
@@ -74,37 +86,36 @@ export const blogType = defineType({
       name: 'excerpt',
       title: 'Excerpt (Short Summary)',
       type: 'localizedText',
+      group: 'content',
       description: 'This ends up on the card in the blog list.',
     }),
     defineField({
       name: 'body',
       type: 'localizedBlockContent',
+      group: 'content',
     }),
     defineField({
       name: 'seoTitle',
       title: 'SEO Title',
       type: 'localizedString',
-      description: 'Shown in search results and social cards. Keep English at 53 characters or fewer; the site appends " | ALEF".',
+      description: 'Optional search title for each language. Leave a language empty to keep that language\'s article title. Keep English at 53 characters or fewer. The site appends " | ALEF".',
       group: 'seo',
     }),
     defineField({
       name: 'seoDescription',
       title: 'SEO Description',
       type: 'localizedText',
-      description: 'Meta description, 140 to 155 characters.',
+      description: 'Optional meta description for each language, 140 to 155 characters. Leave a language empty to keep that language\'s excerpt.',
       group: 'seo',
     }),
     defineField({
       name: 'keywords',
       title: 'SEO Keywords',
       type: 'array',
-      of: [{ type: 'string' }],
+      of: [defineArrayMember({ type: 'string' })],
       options: { layout: 'tags' },
       group: 'seo',
     }),
-  ],
-  groups: [
-    { name: 'seo', title: 'SEO' },
   ],
   preview: {
     select: {

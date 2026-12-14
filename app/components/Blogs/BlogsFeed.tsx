@@ -7,6 +7,7 @@ import SkeletonImage from "../CommonCom/SkeletonImage";
 import { ArrowRight, User, ChevronLeft, ChevronRight, Sparkles, Flame, Pin } from "lucide-react";
 import FilterBar from "../CommonCom/FilterBar";
 import { urlFor } from "@/sanity/lib/image";
+import { blogImageAlt } from "@/lib/blogSeo";
 import { useTranslations, useLocale } from "next-intl";
 
 interface Sanityblog {
@@ -21,6 +22,7 @@ interface Sanityblog {
         asset: {
             _ref: string;
         };
+        alt?: string;
     };
     author?: {
         name: string;
@@ -178,7 +180,7 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
                                     {blog.mainImage?.asset ? (
                                         <SkeletonImage
                                             src={urlFor(blog.mainImage).width(600).height(400).url()}
-                                            alt={blog.title}
+                                            alt={blogImageAlt(blog.mainImage?.alt, blog.title)}
                                             fill
                                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                                             unoptimized
