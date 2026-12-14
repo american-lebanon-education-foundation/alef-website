@@ -1,13 +1,81 @@
+import type { ReactNode } from "react";
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
-import type { LegalDocument } from "@/lib/legalContent";
+import type { LegalBlock, LegalDocument } from "@/lib/legalContent";
 
-// Shared layout for /privacy and /sms-terms. It follows the same spacing, colors, and
+// Shared layout for /privacy, /terms, and /sms-terms. It follows the same spacing, colors, and
 // fonts as the FAQ page. Server component, no client JavaScript.
+//
+// Bold phrases are marked with double asterisks. A labeled link is stored as
+// [label](https://...). Only https addresses become links. All other text is rendered as text.
 
-// Legal Review's text marks bold phrases with double asterisks. This renders them as bold.
-function renderInline(text: string) {
-    return text.split("**").map((part, i) =>
-        i % 2 === 1 ? <strong key={i} className="font-semibold text-foreground">{part}</strong> : part
+const LABELED_LINK_SOURCE = "\\[([^\\]]+)\\]\\((https:\\/\\/[^\\s)]+)\\)";
+
+function renderLinks(text: string, keyPrefix: string): ReactNode[] {
+    const pattern = new RegExp(LABELED_LINK_SOURCE, "g");
+    const nodes: ReactNode[] = [];
+    let last = 0;
+    let count = 0;
+    for (const match of text.matchAll(pattern)) {
+        const index = match.index ?? 0;
+        if (index > last) nodes.push(text.slice(last, index));
+        nodes.push(
+            <a
+                key={`${keyPrefix}-a${count}`}
+                href={match[2]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-red transition-colors"
+            >
+                {match[1]}
+            </a>
+        );
+        count += 1;
+        last = index + match[0].length;
+    }
+    if (last < text.length) nodes.push(text.slice(last));
+    return nodes;
+}
+
+function renderInline(text: string): ReactNode[] {
+    const nodes: ReactNode[] = [];
+    text.split("**").forEach((part, i) => {
+        const linked = renderLinks(part, String(i));
+        if (i % 2 === 1) {
+            nodes.push(
+                <strong key={`b${i}`} className="font-semibold text-foreground">
+                    {linked}
+                </strong>
+            );
+        } else {
+            nodes.push(...linked);
+        }
+    });
+    return nodes;
+}
+
+function renderBlock(block: LegalBlock, index: number) {
+    if (block.type === "p") {
+        return (
+            <p key={index} className="font-oswald text-lg text-foreground/80 leading-relaxed mb-4 whitespace-pre-line">
+                {renderInline(block.text)}
+            </p>
+        );
+    }
+    if (block.type === "quote") {
+        return (
+            <blockquote key={index} className="border-s-4 border-foreground/30 ps-6 my-4">
+                <p className="font-oswald text-lg text-foreground/80 leading-relaxed">
+                    {renderInline(block.text)}
+                </p>
+            </blockquote>
+        );
+    }
+    return (
+        <ul key={index} className="list-disc ps-6 space-y-2 mb-4 font-oswald text-lg text-foreground/80 leading-relaxed">
+            {block.items.map((item, itemIndex) => (
+                <li key={itemIndex}>{renderInline(item)}</li>
+            ))}
+        </ul>
     );
 }
 
@@ -53,19 +121,7 @@ export default function LegalDocumentView({ doc }: { doc: LegalDocument }) {
                         <h2 className="font-bebas text-3xl md:text-4xl tracking-wide text-foreground mb-4">
                             {section.heading}
                         </h2>
-                        {section.blocks.map((block, i) =>
-                            block.type === "p" ? (
-                                <p key={i} className="font-oswald text-lg text-foreground/80 leading-relaxed mb-4 whitespace-pre-line">
-                                    {renderInline(block.text)}
-                                </p>
-                            ) : (
-                                <ul key={i} className="list-disc ps-6 space-y-2 mb-4 font-oswald text-lg text-foreground/80 leading-relaxed">
-                                    {block.items.map((item, j) => (
-                                        <li key={j}>{renderInline(item)}</li>
-                                    ))}
-                                </ul>
-                            )
-                        )}
+                        {section.blocks.map((block, i) => renderBlock(block, i))}
                     </section>
                 ))}
             </main>
