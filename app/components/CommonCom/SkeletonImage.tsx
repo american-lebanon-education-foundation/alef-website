@@ -17,8 +17,8 @@ export function Skeleton({ className = "" }: SkeletonProps) {
     );
 }
 
-export default function SkeletonImage({ className = "", onLoad, alt = "", ...props }: ImageProps) {
-    const [isLoading, setIsLoading] = useState(true);
+export default function SkeletonImage({ className = "", onLoad, alt = "", priority, ...props }: ImageProps) {
+    const [isLoading, setIsLoading] = useState(!priority);
     const hasCustomTransition = /\btransition(-[a-z]+)?\b/.test(className);
 
     return (
@@ -27,7 +27,8 @@ export default function SkeletonImage({ className = "", onLoad, alt = "", ...pro
             <Image
                 alt={alt}
                 {...props}
-                className={`${!hasCustomTransition ? "transition-opacity duration-500" : ""} ${className} ${isLoading ? "opacity-0" : "opacity-100"}`}
+                priority={priority}
+                className={`${!priority && !hasCustomTransition ? "transition-opacity duration-500" : ""} ${className} ${isLoading ? "opacity-0" : "opacity-100"}`}
                 onLoad={(e) => {
                     setIsLoading(false);
                     if (onLoad) onLoad(e);

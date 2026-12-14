@@ -67,6 +67,12 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
     const showDirectors = (categoryFilter === "All" || categoryFilter === "Directors") && directors.length > 0;
     const showAdvisors = (categoryFilter === "All" || categoryFilter === "Expert Advisors") && advisors.length > 0;
     const showDevelopmentDirectors = (categoryFilter === "All" || categoryFilter === "Development Directors") && developmentDirectors.length > 0;
+    const firstPortraitId = [
+        ...(showOfficers ? officers : []),
+        ...(showDirectors ? directors : []),
+        ...(showAdvisors ? advisors : []),
+        ...(showDevelopmentDirectors ? developmentDirectors : []),
+    ].find((person) => person.image)?._id;
 
     const highlightText = (text: string, query: string) => {
         if (!query || !text) return text;
@@ -120,6 +126,7 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
                                             fill
                                             sizes="(max-width: 768px) 100vw, 25vw"
                                             className="object-cover"
+                                            priority={officer._id === firstPortraitId}
                                         />
                                     ) : (
                                         <SkeletonImage
@@ -168,6 +175,7 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
                                             fill
                                             sizes="(max-width: 768px) 100vw, 25vw"
                                             className="object-cover"
+                                            priority={director._id === firstPortraitId}
                                         />
                                     ) : (
                                         <SkeletonImage
@@ -214,6 +222,7 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
                                             fill
                                             sizes="(max-width: 768px) 100vw, 25vw"
                                             className="object-cover"
+                                            priority={advisor._id === firstPortraitId}
                                         />
                                     ) : (
                                         <SkeletonImage
@@ -260,6 +269,7 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
                                             fill
                                             sizes="(max-width: 768px) 100vw, 25vw"
                                             className="object-cover"
+                                            priority={devDirector._id === firstPortraitId}
                                         />
                                     ) : (
                                         <SkeletonImage
