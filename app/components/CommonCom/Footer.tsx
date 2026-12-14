@@ -3,7 +3,6 @@
 import { Link } from "@/i18n/routing";
 import SkeletonImage from "./SkeletonImage";
 import { Mail, Phone, MapPin, Facebook, Linkedin, Instagram, Youtube } from "lucide-react";
-import { LEGAL_PAGES_LIVE } from "@/lib/legalContent";
 import { isNavItemHidden } from "@/lib/navVisibility";
 
 // Replaces the broken generic TikTok About page link. DRAFT FOR ZIAD'S APPROVAL: confirm this
@@ -156,39 +155,18 @@ export default function Footer() {
 
                     {/* Right: Privacy, Terms & Return Policy */}
                     <div className="flex flex-wrap justify-center lg:justify-end gap-x-6 gap-y-4">
-                        {LEGAL_PAGES_LIVE ? (
-                            <>
-                                <Link
-                                    href="/privacy"
-                                    className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
-                                >
-                                    {t('privacy')}
-                                </Link>
-                                <Link
-                                    href="/sms-terms"
-                                    className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
-                                >
-                                    {t.has('smsTerms') ? t('smsTerms') : 'SMS Terms'}
-                                </Link>
-                            </>
-                        ) : (
-                            <a
-                                href="/footerDocuments/privacyPolicy.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
-                            >
-                                {t('privacy')}
-                            </a>
-                        )}
-                        <a
-                            href="/footerDocuments/termsAndConditions.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <Link
+                            href="/privacy"
+                            className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
+                        >
+                            {t('privacy')}
+                        </Link>
+                        <Link
+                            href="/terms"
                             className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
                         >
                             {t('terms')}
-                        </a>
+                        </Link>
                         <a
                             href="/footerDocuments/returnpolicy.pdf"
                             target="_blank"
