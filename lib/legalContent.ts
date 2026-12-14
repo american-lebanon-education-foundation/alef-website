@@ -1,6 +1,11 @@
 // Content for the /privacy, /terms, and /sms-terms pages.
 //
-// STATUS: DRAFT. LEGAL_PAGES_APPROVED is false.
+// Privacy Policy and Terms of Use are approved. LEGAL_PAGES_APPROVED is true.
+// Each page is live only when that flag is true and that document has no square
+// bracket slot. /privacy and /terms do not wait on the SMS Terms slots.
+// /sms-terms stays unpublished while its own slots remain, such as
+// [PHONE NUMBER TO INSERT].
+//
 // The Privacy Policy wording is taken from privacy.html and the Terms of Use
 // wording is taken from terms.html, word for word. HTML was converted into this
 // structure: strong text uses bold markers, each link keeps its label and https
@@ -11,22 +16,10 @@
 // Square bracket slots are kept exactly as written. Notes that are not part of
 // the page text stay in LEGAL_REVIEW_NOTES and are never shown.
 //
-// Two safeguards keep this draft from reaching visitors:
-//   1. LEGAL_PAGES_APPROVED is false until there is written approval.
-//   2. LEGAL_PAGES_LIVE also requires that no square bracket slot is left in the
-//      privacy, terms, or SMS text, so a page can never go live with a blank
-//      such as [PHONE NUMBER TO INSERT].
-// While LEGAL_PAGES_LIVE is false, the pages return a 404, carry noindex, stay
-// out of the sitemap, and the footer keeps its current links.
-//
-// Release steps:
-//   1. Fill every square bracket slot (listed by getOpenLegalSlots).
-//   2. Approve the final wording in writing.
-//   3. Set LEGAL_PAGES_APPROVED to true.
-//   4. Arabic, Spanish, and French visitors see this English text until approved
-//      translations exist. A native reviewer should add them.
+// Arabic, Spanish, and French visitors see this English text until approved
+// translations exist. A native reviewer should add them.
 
-export const LEGAL_PAGES_APPROVED = false;
+export const LEGAL_PAGES_APPROVED = true;
 
 export type LegalBlock =
     | { type: "p"; text: string }
@@ -433,9 +426,12 @@ export function getOpenLegalSlots(doc: LegalDocument): string[] {
     return [...found];
 }
 
-// The pages, the footer links, and the sitemap use this value, not LEGAL_PAGES_APPROVED.
-export const LEGAL_PAGES_LIVE =
-    LEGAL_PAGES_APPROVED &&
-    getOpenLegalSlots(PRIVACY_POLICY).length === 0 &&
-    getOpenLegalSlots(TERMS_OF_USE).length === 0 &&
-    getOpenLegalSlots(SMS_TERMS).length === 0;
+// Each page is gated on its own text. Privacy and terms do not wait on SMS slots.
+export const PRIVACY_PAGE_LIVE =
+    LEGAL_PAGES_APPROVED && getOpenLegalSlots(PRIVACY_POLICY).length === 0;
+
+export const TERMS_PAGE_LIVE =
+    LEGAL_PAGES_APPROVED && getOpenLegalSlots(TERMS_OF_USE).length === 0;
+
+export const SMS_TERMS_PAGE_LIVE =
+    LEGAL_PAGES_APPROVED && getOpenLegalSlots(SMS_TERMS).length === 0;

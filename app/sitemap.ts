@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { LEGAL_PAGES_LIVE } from "@/lib/legalContent";
+import { PRIVACY_PAGE_LIVE, SMS_TERMS_PAGE_LIVE, TERMS_PAGE_LIVE } from "@/lib/legalContent";
 import { client } from "@/sanity/lib/client";
 import { CARD_DATA } from "@/app/[locale]/(research-and-news)/house-of-cards/card-data";
 import { routing } from "@/i18n/routing";
@@ -51,14 +51,10 @@ const staticRoutes: { path: string; priority: number; changeFrequency?: ChangeFr
   { path: "/faq", priority: 0.7 },
   { path: "/donate", priority: 0.8 },
   { path: "/hezbollah-accountability-act", priority: 0.8 },
-  // Legal pages join the sitemap only after approval (see lib/legalContent.ts).
-  ...(LEGAL_PAGES_LIVE
-    ? [
-        { path: "/privacy", priority: 0.4 },
-        { path: "/terms", priority: 0.4 },
-        { path: "/sms-terms", priority: 0.4 },
-      ]
-    : []),
+  // Each legal page joins the sitemap only when that page is live.
+  ...(PRIVACY_PAGE_LIVE ? [{ path: "/privacy", priority: 0.4 }] : []),
+  ...(TERMS_PAGE_LIVE ? [{ path: "/terms", priority: 0.4 }] : []),
+  ...(SMS_TERMS_PAGE_LIVE ? [{ path: "/sms-terms", priority: 0.4 }] : []),
 ];
 
 /** One entry per locale URL, each carrying the full hreflang set. */
