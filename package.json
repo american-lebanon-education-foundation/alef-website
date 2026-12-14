@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --import ./scripts/register-ts-tests.mjs --test lib/stateConfirm/stateConfirm.test.ts",
+    "mint:state-confirm-test-tokens": "node --experimental-strip-types --import ./scripts/register-ts-tests.mjs scripts/mint-state-confirm-test-tokens.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

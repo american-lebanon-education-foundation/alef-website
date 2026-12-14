@@ -6,6 +6,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import JoinUs from "./JoinUs";
 import { ThemeProvider } from "./ThemeProvider";
+import { isStateConfirmPath } from "@/lib/stateConfirm/pageGate";
 
 const SmoothScroll = dynamic(() => import("./SmoothScroll"), { ssr: false });
 const UploadFAB = dynamic(() => import("./UploadFAB"), { ssr: false });
@@ -23,9 +24,10 @@ export default function LayoutWrapper({
     const isStudioRoute = pathname?.startsWith("/studio");
     const isDonateSuccess = pathname?.includes("/donate/success");
     const isLoginPage = pathname?.includes("/login");
+    const isStateConfirm = isStateConfirmPath(pathname);
 
-    // If we're on these routes, render only the children without the site layout
-    if (isStudioRoute || isDonateSuccess || isLoginPage) {
+    // Bare pages: no header, footer, join block, or campaign button.
+    if (isStudioRoute || isDonateSuccess || isLoginPage || isStateConfirm) {
         return <>{children}</>;
     }
 

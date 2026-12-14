@@ -31,6 +31,7 @@ const NO_INDEX_PREFIXES = [
   "/submit-webinar",
   "/submit-video",
   "/submit-short",
+  "/confirm-state",
 ];
 
 // Breadcrumb labels reuse the translated navigation labels so every locale gets a real name.

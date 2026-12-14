@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../globals.css";
-import { Analytics } from "@vercel/analytics/react";
 import LayoutWrapper from "../components/CommonCom/LayoutWrapper";
+import SiteTracking from "../components/CommonCom/SiteTracking";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
-import DeferredChatWidget from "../components/CommonCom/DeferredChatWidget";
 import NextTopLoader from 'nextjs-toploader';
 
 const Oswald = localFont({
@@ -193,14 +191,7 @@ export default async function LocaleLayout({
           <LayoutWrapper>
             {children}
           </LayoutWrapper>
-          <Analytics />
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || ''} />
-          {process.env.NEXT_PUBLIC_GTM_ID && (
-            <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
-          )}
-
-          {/* GoHighLevel Chat Widget — deferred to prevent TBT main-thread blocking */}
-          <DeferredChatWidget />
+          <SiteTracking />
 
         </NextIntlClientProvider>
       </body>

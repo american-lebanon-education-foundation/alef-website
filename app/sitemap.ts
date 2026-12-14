@@ -19,7 +19,8 @@ type SitemapRoute = {
 };
 
 // Every indexable static route. Utility pages (login, profile, submit forms, donate success)
-// are noindex and stay out of the sitemap. /assassinated-leaders now redirects to /fallen-martyrs.
+// are noindex and stay out of the sitemap. The state confirmation route stays out of this list.
+// /assassinated-leaders now redirects to /fallen-martyrs.
 const staticRoutes: { path: string; priority: number; changeFrequency?: ChangeFrequency }[] = [
   { path: "/", priority: 1.0, changeFrequency: "daily" },
   { path: "/alef-profile", priority: 0.8 },

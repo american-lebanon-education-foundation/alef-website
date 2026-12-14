@@ -10,6 +10,11 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         '/api/',
         '/studio/',
+        '/confirm-state',
+        '/en/confirm-state',
+        '/fr/confirm-state',
+        '/ar/confirm-state',
+        '/es/confirm-state',
       ],
     },
     sitemap: 'https://www.usalef.org/sitemap.xml',
