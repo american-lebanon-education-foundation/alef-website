@@ -364,6 +364,26 @@ function safeImageFilename(name: string, contentType: string): string {
 
 export const MAX_FEATURED_IMAGE_BYTES = 4 * 1024 * 1024;
 
+const BROWSER_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+
+export function featuredImageClientError(file: { type: string; size: number } | null | undefined): string | null {
+  if (!file) return null;
+  if (!BROWSER_IMAGE_TYPES.has(file.type)) return "Use a JPEG, PNG, WEBP, or GIF image.";
+  if (file.size > MAX_FEATURED_IMAGE_BYTES) return "Image must be 4 MB or smaller.";
+  return null;
+}
+
+export function keptImageError(
+  currentError: string | undefined,
+  file: { type: string; size: number } | null,
+): string | null {
+  const fromFile = featuredImageClientError(file);
+  if (fromFile) return fromFile;
+  if (file) return null;
+  const message = currentError?.trim();
+  return message || null;
+}
+
 export type AllowedImageType = "image/jpeg" | "image/png" | "image/webp" | "image/gif";
 
 export type ImageValidation =

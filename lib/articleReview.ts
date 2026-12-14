@@ -36,6 +36,7 @@ export type ReviewDeps = {
   store?: ArticleReviewStore;
   now?: () => number;
   revalidate?: (slug: string) => void;
+  sleep?: (ms: number) => Promise<void>;
   fetchImpl?: FetchLike;
   provider?: TranslationProvider;
   logger?: (message: string) => void;
@@ -364,6 +365,24 @@ function draftGonePage(): Response {
   return html(410, errorPage("This draft no longer exists. It may already have been rejected. Nothing was published."));
 }
 
+const PUBLISH_READ_ATTEMPTS = 6;
+
+export async function waitUntilPublished(
+  store: ArticleReviewStore,
+  draftId: string,
+  slug: string,
+  sleep?: (ms: number) => Promise<void>,
+): Promise<boolean> {
+  const pause = sleep ?? ((ms: number) => new Promise((resolve) => setTimeout(resolve, ms)));
+  for (let attempt = 0; attempt < PUBLISH_READ_ATTEMPTS; attempt += 1) {
+    const published = await store.fetchById(draftId).catch(() => null);
+    if (published && readSlug(published) === slug) return true;
+    if (attempt === PUBLISH_READ_ATTEMPTS - 1) return false;
+    await pause(Math.min(1000, 200 * 2 ** attempt));
+  }
+  return false;
+}
+
 export async function reviewPost(request: Request, deps: ReviewDeps): Promise<Response> {
   const secret = approvalSecret(deps.env);
   let form: FormData;
@@ -467,7 +486,9 @@ export async function reviewPost(request: Request, deps: ReviewDeps): Promise<Re
     logReview(deps, `Draft publish failed: ${error instanceof Error ? error.message : "unknown error"}`);
     return html(500, errorPage("The draft could not be published. Nothing was changed."));
   }
-  deps.revalidate?.(slug);
+  const readable = await waitUntilPublished(store, draftId, slug, deps.sleep);
+  if (readable) deps.revalidate?.(slug);
+  else logReview(deps, "Published article was not readable yet, so cached pages were left unchanged.");
   return html(200, resultPage({
     heading: "Article published",
     message: "The formatted article is now published in English, Arabic, Spanish, and French.",

@@ -15,7 +15,7 @@ import {
     BookOpen
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
-import { submissionFailureMessage } from "@/lib/articleSubmissionFormat";
+import { featuredImageClientError, keptImageError, submissionFailureMessage } from "@/lib/articleSubmissionFormat";
 import { todayInNewYork } from "@/lib/publishedDate";
 
 export default function SubmitArticlePage() {
@@ -57,22 +57,24 @@ export default function SubmitArticlePage() {
     };
 
     // Handle image selection
+    const rejectImage = (message: string) => {
+        setSelectedImage(null);
+        setImagePreview("");
+        if (fileInputRef.current) fileInputRef.current.value = "";
+        setErrors(prev => ({ ...prev, image: message }));
+    };
+
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-        if (file) {
-            const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif"];
-            if (!allowed.includes(file.type)) {
-                setErrors(prev => ({ ...prev, image: "Use a JPEG, PNG, WEBP, or GIF image." }));
-                return;
-            }
-            if (file.size > 4 * 1024 * 1024) {
-                setErrors(prev => ({ ...prev, image: "Image must be 4 MB or smaller." }));
-                return;
-            }
-            setSelectedImage(file);
-            setImagePreview(URL.createObjectURL(file));
-            setErrors(prev => ({ ...prev, image: "" }));
+        if (!file) return;
+        const problem = featuredImageClientError(file);
+        if (problem) {
+            rejectImage(problem);
+            return;
         }
+        setSelectedImage(file);
+        setImagePreview(URL.createObjectURL(file));
+        setErrors(prev => ({ ...prev, image: "" }));
     };
 
     // Validate form
@@ -98,6 +100,9 @@ export default function SubmitArticlePage() {
         } else if (formData.content.length < 500) {
             newErrors.content = t('validation.contentTooShort');
         }
+
+        const imageError = keptImageError(errors.image, selectedImage);
+        if (imageError) newErrors.image = imageError;
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -135,6 +140,12 @@ export default function SubmitArticlePage() {
     };
 
     const executeSubmit = async (submitterName: string, submitterEmail: string) => {
+        const imageError = keptImageError(errors.image, selectedImage);
+        if (imageError) {
+            setErrors(prev => ({ ...prev, image: imageError }));
+            return;
+        }
+
         setIsSubmitting(true);
         setErrors({});
 
@@ -147,7 +158,7 @@ export default function SubmitArticlePage() {
             formDataToSend.append('showAuthorName', String(formData.showAuthorName));
             formDataToSend.append('name', submitterName);
             formDataToSend.append('email', submitterEmail);
-            if (selectedImage) {
+            if (selectedImage && !featuredImageClientError(selectedImage)) {
                 formDataToSend.append('image', selectedImage);
             }
 

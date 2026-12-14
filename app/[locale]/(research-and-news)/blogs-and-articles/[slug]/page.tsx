@@ -14,6 +14,7 @@ import { ReactNode } from 'react';
 import Image from 'next/image';
 import { draftMode } from 'next/headers';
 import { exitPreviewPath } from '@/lib/draftPreview';
+import { blogFetchOptions } from '@/lib/blogCache';
 
 async function fetchBlogPost(query: string, slug: string, locale: string) {
     const { isEnabled } = await draftMode();
@@ -26,7 +27,7 @@ async function fetchBlogPost(query: string, slug: string, locale: string) {
         return { post, isDraft: true };
     }
 
-    const post = await client.fetch(query, { slug, locale });
+    const post = await client.fetch(query, { slug, locale }, blogFetchOptions(slug));
     return { post, isDraft: false };
 }
 

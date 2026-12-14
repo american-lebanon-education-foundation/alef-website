@@ -8,6 +8,8 @@ import {
   normalizeNewlines,
   parseArticleBlocks,
   MAX_FEATURED_IMAGE_BYTES,
+  featuredImageClientError,
+  keptImageError,
   submissionFailureMessage,
   validateSubmissionImage,
 } from "./articleSubmissionFormat";
@@ -316,6 +318,15 @@ test("empty files are skipped and disguised or svg images are rejected", () => {
     assert.equal(oversized.status, 413);
     assert.equal(oversized.error, "Image must be 4 MB or smaller.");
   }
+  assert.equal(featuredImageClientError({ type: "image/jpeg", size: MAX_FEATURED_IMAGE_BYTES + 1 }), "Image must be 4 MB or smaller.");
+  assert.equal(featuredImageClientError({ type: "image/png", size: MAX_FEATURED_IMAGE_BYTES }), null);
+  assert.equal(featuredImageClientError({ type: "text/plain", size: 10 }), "Use a JPEG, PNG, WEBP, or GIF image.");
+  assert.equal(
+    keptImageError("Image must be 4 MB or smaller.", null),
+    "Image must be 4 MB or smaller.",
+  );
+  assert.equal(keptImageError("Image must be 4 MB or smaller.", { type: "image/png", size: 32 }), null);
+  assert.equal(keptImageError(undefined, { type: "image/jpeg", size: MAX_FEATURED_IMAGE_BYTES + 1 }), "Image must be 4 MB or smaller.");
   assert.equal(submissionFailureMessage(413, "FUNCTION_PAYLOAD_TOO_LARGE"), "Image must be 4 MB or smaller.");
   assert.equal(submissionFailureMessage(400, "{\"error\":\"A title is required.\"}"), "A title is required.");
   assert.equal(submissionFailureMessage(502, "not json"), "The article could not be submitted. Please try again.");

@@ -1,5 +1,6 @@
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import { client } from "@/sanity/lib/client";
+import { blogFetchOptions } from "@/lib/blogCache";
 import BlogsFeed from "@/app/components/Blogs/BlogsFeed";
 import SubmitBlog from "@/app/components/Blogs/SubmitBlog";
 import { getTranslations, getLocale } from 'next-intl/server';
@@ -26,7 +27,7 @@ export default async function BlogsPage() {
     }
   `;
 
-    const blogs = await client.fetch(query, { locale });
+    const blogs = await client.fetch(query, { locale }, blogFetchOptions());
 
     return (
         <div className="bg-background min-h-screen flex flex-col relative overflow-hidden">

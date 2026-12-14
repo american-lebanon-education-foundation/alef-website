@@ -3,6 +3,7 @@ import test from "node:test";
 import { signApprovalToken } from "./articleApprovalToken";
 import { blocksToPortableText } from "./articlePortableText";
 import { publishedDocument, reviewGet, reviewPost, type ArticleReviewStore, type SanityMutation } from "./articleReview";
+import { publishedBlogPaths, publishedBlogTags } from "./blogCache";
 import type { TranslationProvider } from "./articleTranslation";
 
 const SECRET = "approval-secret";
@@ -146,6 +147,78 @@ test("POST approve publishes in one transaction and can fill missing translation
   assert.match(againHtml, /Already published/);
   assert.equal(commits.length, 1);
   assert.deepEqual(revalidated, ["lebanon-recovery"]);
+});
+
+test("publish refreshes the article and the blog index for every locale", () => {
+  const slug = "lebanon-recovery";
+  const paths = publishedBlogPaths(slug);
+  for (const locale of ["en", "ar", "es", "fr"]) {
+    assert.equal(paths.includes(`/${locale}/blogs-and-articles`), true);
+    assert.equal(paths.includes(`/${locale}/blogs-and-articles/${slug}`), true);
+  }
+  assert.equal(paths.includes("/blogs-and-articles"), true);
+  assert.equal(paths.includes(`/blogs-and-articles/${slug}`), true);
+  assert.deepEqual(publishedBlogTags(slug), ["blog", "blog:lebanon-recovery"]);
+});
+
+test("approve waits until the published article can be read before revalidating", async () => {
+  const { store } = memoryStore({ draft: draftDocument() });
+  const read = store.fetchById.bind(store);
+  let publishedReads = 0;
+  store.fetchById = async (id) => {
+    if (!id.startsWith("drafts.")) {
+      publishedReads += 1;
+      if (publishedReads < 3) return null;
+    }
+    return read(id);
+  };
+  const sleeps: number[] = [];
+  const revalidated: string[] = [];
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve") }),
+    }),
+    {
+      env: env(),
+      store,
+      now: () => NOW,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+      },
+      provider: { async translate(texts) { return texts; } },
+      revalidate: (slug) => revalidated.push(slug),
+    },
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(sleeps, [200, 400]);
+  assert.deepEqual(revalidated, ["lebanon-recovery"]);
+  assert.equal(publishedReads >= 3, true);
+});
+
+test("approve does not revalidate when the published article stays unreadable", async () => {
+  const { store } = memoryStore({ draft: draftDocument() });
+  const read = store.fetchById.bind(store);
+  store.fetchById = async (id) => (id.startsWith("drafts.") ? read(id) : null);
+  const revalidated: string[] = [];
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve") }),
+    }),
+    {
+      env: env(),
+      store,
+      now: () => NOW,
+      sleep: async () => undefined,
+      provider: { async translate(texts) { return texts; } },
+      revalidate: (slug) => revalidated.push(slug),
+    },
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(revalidated, []);
 });
 
 test("approve keeps the draft publish date", async () => {
