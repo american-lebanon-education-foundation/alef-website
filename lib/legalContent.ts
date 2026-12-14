@@ -16,8 +16,10 @@
 // Square bracket slots are kept exactly as written. Notes that are not part of
 // the page text stay in LEGAL_REVIEW_NOTES and are never shown.
 //
-// Arabic, Spanish, and French visitors see this English text until approved
-// translations exist. A native reviewer should add them.
+// Arabic, Spanish, and French texts are in lib/privacyTranslations.ts and
+// lib/termsTranslations.ts. lib/legalLocale.ts picks the document for each
+// locale. English stays the text below. A native speaker should review the
+// translations.
 
 export const LEGAL_PAGES_APPROVED = true;
 
