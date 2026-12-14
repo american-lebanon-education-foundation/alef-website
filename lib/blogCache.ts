@@ -23,12 +23,63 @@ export function publishedBlogTags(slug: string): string[] {
   return [BLOG_INDEX_TAG, blogPostTag(slug)];
 }
 
+export const BLOG_INDEX_QUERY = `
+    *[_type == "blog"] | order(publishedAt desc) {
+      _id,
+      "title": coalesce(title[$locale], title.en, title),
+      slug,
+      publishedAt,
+      "excerpt": coalesce(excerpt[$locale], excerpt.en, excerpt),
+      mainImage,
+      isPinned,
+      pinnedBadge,
+      author->{
+        "name": coalesce(name[$locale], name.en, name),
+        discloseName,
+        image,
+        "position": coalesce(position[$locale], position.en, position)
+      }
+    }
+  `;
+
+export const BLOG_POST_QUERY = `
+    *[_type == "blog" && slug.current == $slug][0] {
+      _id,
+      _createdAt,
+      _updatedAt,
+      "title": coalesce(title[$locale], title.en, title),
+      slug,
+      publishedAt,
+      authorName,
+      mainImage,
+      author->{
+        "name": coalesce(name[$locale], name.en, name),
+        discloseName,
+        image,
+        "position": coalesce(position[$locale], position.en, position)
+      },
+      "body": coalesce(body[$locale], body.en, body)
+    }
+  `;
+
+export const BLOG_META_QUERY = `
+    *[_type == "blog" && slug.current == $slug][0] {
+      "title": coalesce(title[$locale], title.en, title),
+      "excerpt": coalesce(excerpt[$locale], excerpt.en, excerpt),
+      "seoTitle": seoTitle[$locale],
+      "seoDescription": seoDescription[$locale],
+      category,
+      keywords,
+      mainImage
+    }
+  `;
+
 export function blogFetchOptions(slug?: string): {
-  useCdn: false;
+  useCdn: true;
   next: { revalidate: number; tags: string[] };
 } {
   return {
-    useCdn: false,
+    useCdn: true,
     next: {
       revalidate: 60,
       tags: slug ? publishedBlogTags(slug) : [BLOG_INDEX_TAG],

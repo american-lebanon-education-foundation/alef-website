@@ -14,7 +14,7 @@ import { ReactNode } from 'react';
 import Image from 'next/image';
 import { draftMode } from 'next/headers';
 import { exitPreviewPath } from '@/lib/draftPreview';
-import { blogFetchOptions } from '@/lib/blogCache';
+import { BLOG_META_QUERY, BLOG_POST_QUERY, blogFetchOptions } from '@/lib/blogCache';
 
 async function fetchBlogPost(query: string, slug: string, locale: string) {
     const { isEnabled } = await draftMode();
@@ -54,18 +54,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; locale: string }> }): Promise<Metadata> {
     const { slug, locale } = await params;
 
-    const query = `
-    *[_type == "blog" && slug.current == $slug][0] {
-      "title": coalesce(title[$locale], title.en, title),
-      "excerpt": coalesce(excerpt[$locale], excerpt.en, excerpt),
-      "seoTitle": seoTitle[$locale],
-      "seoDescription": seoDescription[$locale],
-      category,
-      keywords,
-      mainImage
-    }
-  `;
-    const { post, isDraft } = await fetchBlogPost(query, slug, locale);
+    const { post, isDraft } = await fetchBlogPost(BLOG_META_QUERY, slug, locale);
 
     if (!post) {
         return isDraft ? { robots: { index: false, follow: false } } : {};
@@ -190,27 +179,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     setRequestLocale(locale);
     const t = await getTranslations('BlogPostPage');
 
-    const query = `
-    *[_type == "blog" && slug.current == $slug][0] {
-      _id,
-      _createdAt,
-      _updatedAt,
-      "title": coalesce(title[$locale], title.en, title),
-      slug,
-      publishedAt,
-      authorName,
-      mainImage,
-      author->{
-        "name": coalesce(name[$locale], name.en, name),
-        discloseName,
-        image,
-        "position": coalesce(position[$locale], position.en, position)
-      },
-      "body": coalesce(body[$locale], body.en, body)
-    }
-  `;
-
-    const { post, isDraft } = await fetchBlogPost(query, slug, locale);
+    const { post, isDraft } = await fetchBlogPost(BLOG_POST_QUERY, slug, locale);
 
     if (!post) {
         notFound();

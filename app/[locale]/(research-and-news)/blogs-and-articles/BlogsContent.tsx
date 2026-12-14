@@ -1,6 +1,6 @@
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import { client } from "@/sanity/lib/client";
-import { blogFetchOptions } from "@/lib/blogCache";
+import { BLOG_INDEX_QUERY, blogFetchOptions } from "@/lib/blogCache";
 import BlogsFeed from "@/app/components/Blogs/BlogsFeed";
 import SubmitBlog from "@/app/components/Blogs/SubmitBlog";
 import { getTranslations, getLocale } from 'next-intl/server';
@@ -8,26 +8,7 @@ import { getTranslations, getLocale } from 'next-intl/server';
 export default async function BlogsPage() {
     const t = await getTranslations('BlogsPage');
     const locale = await getLocale();
-    const query = `
-    *[_type == "blog"] | order(publishedAt desc) {
-      _id,
-      "title": coalesce(title[$locale], title.en, title),
-      slug,
-      publishedAt,
-      "excerpt": coalesce(excerpt[$locale], excerpt.en, excerpt),
-      mainImage,
-      isPinned,
-      pinnedBadge,
-      author->{
-        "name": coalesce(name[$locale], name.en, name),
-        discloseName,
-        image,
-        "position": coalesce(position[$locale], position.en, position)
-      }
-    }
-  `;
-
-    const blogs = await client.fetch(query, { locale }, blogFetchOptions());
+    const blogs = await client.fetch(BLOG_INDEX_QUERY, { locale }, blogFetchOptions());
 
     return (
         <div className="bg-background min-h-screen flex flex-col relative overflow-hidden">

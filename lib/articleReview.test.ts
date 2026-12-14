@@ -3,7 +3,7 @@ import test from "node:test";
 import { signApprovalToken } from "./articleApprovalToken";
 import { blocksToPortableText } from "./articlePortableText";
 import { publishedDocument, reviewGet, reviewPost, type ArticleReviewStore, type SanityMutation } from "./articleReview";
-import { publishedBlogPaths, publishedBlogTags } from "./blogCache";
+import { blogFetchOptions, publishedBlogPaths, publishedBlogTags } from "./blogCache";
 import type { TranslationProvider } from "./articleTranslation";
 
 const SECRET = "approval-secret";
@@ -159,6 +159,10 @@ test("publish refreshes the article and the blog index for every locale", () => 
   assert.equal(paths.includes("/blogs-and-articles"), true);
   assert.equal(paths.includes(`/blogs-and-articles/${slug}`), true);
   assert.deepEqual(publishedBlogTags(slug), ["blog", "blog:lebanon-recovery"]);
+  assert.equal(blogFetchOptions().useCdn, true);
+  assert.equal(blogFetchOptions(slug).useCdn, true);
+  assert.deepEqual(blogFetchOptions().next.tags, ["blog"]);
+  assert.deepEqual(blogFetchOptions(slug).next.tags, ["blog", "blog:lebanon-recovery"]);
 });
 
 test("approve waits until the published article can be read before revalidating", async () => {
@@ -195,6 +199,61 @@ test("approve waits until the published article can be read before revalidating"
   assert.deepEqual(sleeps, [200, 400]);
   assert.deepEqual(revalidated, ["lebanon-recovery"]);
   assert.equal(publishedReads >= 3, true);
+});
+
+test("approve revalidates only after the CDN returns the new article", async () => {
+  const { store } = memoryStore({ draft: draftDocument() });
+  let cdnReads = 0;
+  const sleeps: number[] = [];
+  const revalidated: string[] = [];
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve") }),
+    }),
+    {
+      env: env(),
+      store,
+      now: () => NOW,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+      },
+      cdnHasPublished: async () => {
+        cdnReads += 1;
+        return cdnReads >= 3;
+      },
+      provider: { async translate(texts) { return texts; } },
+      revalidate: (slug) => revalidated.push(slug),
+    },
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(sleeps, [2000, 2000]);
+  assert.deepEqual(revalidated, ["lebanon-recovery"]);
+  assert.equal(cdnReads, 3);
+});
+
+test("approve does not revalidate when the CDN does not have the article yet", async () => {
+  const { store } = memoryStore({ draft: draftDocument() });
+  const revalidated: string[] = [];
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve") }),
+    }),
+    {
+      env: env(),
+      store,
+      now: () => NOW,
+      sleep: async () => undefined,
+      cdnHasPublished: async () => false,
+      provider: { async translate(texts) { return texts; } },
+      revalidate: (slug) => revalidated.push(slug),
+    },
+  );
+  assert.equal(response.status, 200);
+  assert.deepEqual(revalidated, []);
 });
 
 test("approve does not revalidate when the published article stays unreadable", async () => {
