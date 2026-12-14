@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Share2, Check } from "lucide-react";
-import { trackDonateStart } from "@/lib/analytics";
 
 export default function AlefYouthSovereigntyAcademyPage() {
   const t = useTranslations("CampaignsPage.academy");
@@ -141,7 +140,6 @@ export default function AlefYouthSovereigntyAcademyPage() {
               {t("p7Part1")}
               <Link
                 href="/donate"
-                onClick={() => trackDonateStart()}
                 className="text-white underline font-semibold hover:text-red transition-colors mx-1"
               >
                 {t("p7Link")}
@@ -194,7 +192,6 @@ export default function AlefYouthSovereigntyAcademyPage() {
               {/* Primary Button: Shimmer Swipe Animation */}
               <Link
                 href="/donate"
-                onClick={() => trackDonateStart()}
                 className="group relative overflow-hidden bg-red hover:bg-[#a00827] text-white font-bebas text-lg px-7 py-2.5 tracking-wider uppercase rounded-none transition-all cursor-pointer inline-flex items-center justify-center isolate"
               >
                 <span className="relative z-10">{t("supportBtn")}</span>

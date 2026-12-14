@@ -12,7 +12,6 @@ import dynamic from "next/dynamic";
 import { usePathname, useRouter, Link } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 import { sendGAEvent } from '@next/third-parties/google';
-import { trackDonateStart } from '@/lib/analytics';
 import Image from "next/image";
 
 const NavbarUserButton = dynamic(() => import("./NavbarUserButton"), {
@@ -296,10 +295,7 @@ export default function Navbar() {
                     <div className="relative group">
                         <Link href="/donate">
                             <button 
-                                onClick={() => {
-                                    sendGAEvent('event', 'donate_click', { value: 'navbar' });
-                                    trackDonateStart();
-                                }}
+                                onClick={() => sendGAEvent('event', 'donate_click', { value: 'navbar' })}
                                 className="relative overflow-hidden bg-red hover:bg-[#c4151c] text-white px-4.5 py-2.5 sm:px-6 sm:py-2.5 md:px-8 md:py-3.5 text-xs md:text-sm uppercase font-semibold transition-all shadow-lg shadow-red-900/20 tracking-wider rounded-none font-oswald cursor-pointer isolate animate-heartbeat"
                             >
                                 <span className="relative z-10 tracking-wider">{t('donate')}</span>

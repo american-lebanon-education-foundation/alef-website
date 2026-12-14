@@ -1,22 +1,22 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  DONATE_CLICK_STORAGE_KEY,
-  DONATE_CLICK_WINDOW_MS,
-  DONATION_FORM_OPEN_WINDOW_MS,
   GA_CURRENCY,
+  GA_TRANSPORT_BEACON,
   LEAD_FORM,
   buildBeginCheckoutParams,
   buildGenerateLeadParams,
+  flushBeginCheckoutQueue,
   knownAmount,
-  parseStoredTime,
-  planDonationFormOpen,
+  pushBeginCheckoutCommand,
   readGtag,
   sendAnalyticsEvent,
+  sendOrQueueBeginCheckout,
   trackCheckoutStart,
-  trackDonateStart,
-  trackDonationFormOpen,
   trackGenerateLead,
+  trackZeffyCheckout,
+  type AnalyticsScope,
+  type BeginCheckoutParams,
   type GtagCommand,
 } from "./analytics";
 
@@ -26,43 +26,25 @@ type RecordedCall = {
   params: Record<string, unknown>;
 };
 
-function createStore() {
-  const map = new Map<string, string>();
-  return {
-    getItem(key: string) {
-      return map.has(key) ? map.get(key)! : null;
-    },
-    setItem(key: string, value: string) {
-      map.set(key, value);
-    },
-    removeItem(key: string) {
-      map.delete(key);
-    },
-  };
-}
-
 function withBrowser(
-  setup: { pathname: string; gtag?: GtagCommand | undefined },
-  run: (store: ReturnType<typeof createStore>, calls: RecordedCall[]) => void,
+  setup: { pathname: string; gtag?: GtagCommand | null },
+  run: (calls: RecordedCall[]) => void,
 ) {
-  const store = createStore();
   const calls: RecordedCall[] = [];
-  const gtag: GtagCommand =
-    setup.gtag ??
-    ((command, eventName, params) => {
-      calls.push({ command, eventName, params: params as Record<string, unknown> });
-    });
+  const gtag: GtagCommand = (command, eventName, params) => {
+    calls.push({ command, eventName, params: params as Record<string, unknown> });
+  };
   const previousWindow = global.window;
   Object.defineProperty(global, "window", {
     configurable: true,
     value: {
       location: { pathname: setup.pathname },
-      sessionStorage: store,
-      gtag: setup.gtag === undefined ? gtag : setup.gtag,
+      dataLayer: [] as unknown[],
+      gtag: setup.gtag === null ? undefined : (setup.gtag ?? gtag),
     },
   });
   try {
-    run(store, calls);
+    run(calls);
   } finally {
     if (previousWindow === undefined) {
       Reflect.deleteProperty(global, "window");
@@ -93,29 +75,26 @@ test("known amounts are finite numbers above zero", () => {
   assert.equal(knownAmount(12.5), 12.5);
 });
 
-test("begin_checkout always includes USD and the source page", () => {
-  const params = buildBeginCheckoutParams({ sourcePage: "  /ar/donate  " });
-  assert.deepEqual(params, {
-    currency: GA_CURRENCY,
-    source_page: "/ar/donate",
-  });
-  assert.equal("value" in params, false);
-  assert.equal("items" in params, false);
+test("begin_checkout includes USD, the source page, and a beacon", () => {
+  const params = buildBeginCheckoutParams({ sourcePage: "  /ar/donate  ", value: 40 });
+  assert.equal(params.currency, GA_CURRENCY);
+  assert.equal(params.source_page, "/ar/donate");
+  assert.equal(params.transport_type, GA_TRANSPORT_BEACON);
+  assert.equal(params.value, 40);
 });
 
-test("begin_checkout adds value and items only when the amount is known", () => {
+test("begin_checkout omits value and items until the amount is known", () => {
   const items = [
     { item_id: "donation_monthly", item_name: "Donation monthly", price: 25, quantity: 1 },
   ];
-  assert.deepEqual(buildBeginCheckoutParams({ sourcePage: "/donate", value: 25, items }), {
-    currency: "USD",
-    source_page: "/donate",
-    value: 25,
-    items,
-  });
   const withoutValue = buildBeginCheckoutParams({ sourcePage: "/donate", value: 0, items });
   assert.equal("value" in withoutValue, false);
   assert.equal("items" in withoutValue, false);
+  assert.equal(withoutValue.transport_type, "beacon");
+
+  const withValue = buildBeginCheckoutParams({ sourcePage: "/donate", value: 25, items });
+  assert.equal(withValue.value, 25);
+  assert.deepEqual(withValue.items, items);
 });
 
 test("blank source pages are recorded as unknown", () => {
@@ -134,139 +113,122 @@ test("generate_lead names the form and the source page", () => {
 });
 
 test("sendAnalyticsEvent no-ops when gtag is missing and swallows gtag errors", () => {
-  const params = buildBeginCheckoutParams({ sourcePage: "/donate" });
-  assert.equal(sendAnalyticsEvent("begin_checkout", params, null), false);
+  const params = buildGenerateLeadParams({ formName: LEAD_FORM.joinAlef, sourcePage: "/" });
+  assert.equal(sendAnalyticsEvent("generate_lead", params, null), false);
   const throwingGtag: GtagCommand = () => {
     throw new Error("tag blocked");
   };
-  assert.equal(sendAnalyticsEvent("begin_checkout", params, throwingGtag), false);
+  assert.equal(sendAnalyticsEvent("generate_lead", params, throwingGtag), false);
 });
 
-test("sendAnalyticsEvent forwards the event when gtag exists", () => {
+test("a ready gtag receives begin_checkout once", () => {
   const calls: RecordedCall[] = [];
-  const gtag: GtagCommand = (command, eventName, params) => {
-    calls.push({ command, eventName, params: params as Record<string, unknown> });
+  const scope: AnalyticsScope = {
+    dataLayer: [],
+    gtag: ((command, eventName, params) => {
+      calls.push({ command, eventName, params: params as Record<string, unknown> });
+    }) as GtagCommand,
   };
-  const params = buildGenerateLeadParams({ formName: LEAD_FORM.joinAlef, sourcePage: "/" });
-  assert.equal(sendAnalyticsEvent("generate_lead", params, gtag), true);
-  assert.deepEqual(calls, [{ command: "event", eventName: "generate_lead", params }]);
+  const params = buildBeginCheckoutParams({ sourcePage: "/donate", value: 100 });
+  const queue: BeginCheckoutParams[] = [];
+  assert.equal(sendOrQueueBeginCheckout(scope, params, queue), "sent");
+  assert.deepEqual(queue, []);
+  assert.deepEqual(scope.dataLayer, []);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].eventName, "begin_checkout");
+  assert.equal(calls[0].params.currency, "USD");
+  assert.equal(calls[0].params.value, 100);
+  assert.equal(calls[0].params.transport_type, "beacon");
+  assert.equal(calls[0].params.source_page, "/donate");
 });
 
-test("stored times ignore empty and non numeric values", () => {
-  assert.equal(parseStoredTime(null), null);
-  assert.equal(parseStoredTime(""), null);
-  assert.equal(parseStoredTime("soon"), null);
-  assert.equal(parseStoredTime("1700000000000"), 1700000000000);
+test("begin_checkout waits in a queue when gtag is missing and flushes once", () => {
+  const calls: RecordedCall[] = [];
+  const scope: AnalyticsScope = { dataLayer: [] };
+  const params = buildBeginCheckoutParams({ sourcePage: "/hezbollah-accountability-act", value: 500 });
+  const queue: BeginCheckoutParams[] = [];
+  assert.equal(sendOrQueueBeginCheckout(scope, params, queue), "queued");
+  assert.equal(flushBeginCheckoutQueue(scope, queue), 0);
+  assert.equal(calls.length, 0);
+  assert.deepEqual(queue, [params]);
+
+  scope.gtag = ((command, eventName, eventParams) => {
+    calls.push({ command, eventName, params: eventParams as Record<string, unknown> });
+  }) as GtagCommand;
+  assert.equal(flushBeginCheckoutQueue(scope, queue), 1);
+  assert.deepEqual(queue, []);
+  assert.equal(flushBeginCheckoutQueue(scope, queue), 0);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].params.value, 500);
+  assert.equal(calls[0].params.transport_type, "beacon");
 });
 
-test("donation form open is skipped after a recent donate click or a recent open", () => {
-  const now = 1_000_000;
-  const afterClick = planDonationFormOpen({
-    donateClickAt: now - DONATE_CLICK_WINDOW_MS,
-    formOpenAt: null,
-    now,
+test("a throwing gtag still leaves one dataLayer command", () => {
+  const scope: AnalyticsScope = {
+    dataLayer: [],
+    gtag: () => {
+      throw new Error("blocked");
+    },
+  };
+  const params = buildBeginCheckoutParams({ sourcePage: "/donate", value: 20 });
+  const queue: BeginCheckoutParams[] = [];
+  assert.doesNotThrow(() => {
+    assert.equal(sendOrQueueBeginCheckout(scope, params, queue), "sent");
   });
-  assert.equal(afterClick.send, false);
-  assert.equal(afterClick.clearDonateClick, true);
-
-  const staleClick = planDonationFormOpen({
-    donateClickAt: now - DONATE_CLICK_WINDOW_MS - 1,
-    formOpenAt: null,
-    now,
-  });
-  assert.equal(staleClick.send, true);
-  assert.equal(staleClick.clearDonateClick, false);
-
-  const repeatOpen = planDonationFormOpen({
-    donateClickAt: null,
-    formOpenAt: now - DONATION_FORM_OPEN_WINDOW_MS,
-    now,
-  });
-  assert.equal(repeatOpen.send, false);
-
-  const laterOpen = planDonationFormOpen({
-    donateClickAt: null,
-    formOpenAt: now - DONATION_FORM_OPEN_WINDOW_MS - 1,
-    now,
-  });
-  assert.equal(laterOpen.send, true);
+  assert.deepEqual(queue, []);
+  assert.equal(scope.dataLayer?.length, 1);
+  const command = scope.dataLayer?.[0] as ArrayLike<unknown>;
+  assert.equal(command[0], "event");
+  assert.equal(command[1], "begin_checkout");
+  assert.equal((command[2] as BeginCheckoutParams).transport_type, "beacon");
+  assert.equal((command[2] as BeginCheckoutParams).value, 20);
 });
 
-test("browser helpers no-op when gtag is missing", () => {
-  withBrowser({ pathname: "/es/sponsors", gtag: undefined }, (store, calls) => {
-    const scope = global.window as { gtag?: unknown };
-    scope.gtag = undefined;
-    trackDonateStart();
-    trackDonationFormOpen();
-    trackCheckoutStart({ value: 50 });
-    trackGenerateLead(LEAD_FORM.contact);
-    assert.deepEqual(calls, []);
-    assert.equal(store.getItem(DONATE_CLICK_STORAGE_KEY), null);
-  });
+test("pushBeginCheckoutCommand matches the gtag arguments queue", () => {
+  const scope: AnalyticsScope = {};
+  const params = buildBeginCheckoutParams({ sourcePage: "/donate", value: 15 });
+  pushBeginCheckoutCommand(scope, params);
+  const command = scope.dataLayer?.[0] as ArrayLike<unknown>;
+  assert.equal(command.length, 3);
+  assert.equal(command[0], "event");
+  assert.equal(command[1], "begin_checkout");
+  assert.equal((command[2] as BeginCheckoutParams).currency, "USD");
+  assert.equal((command[2] as BeginCheckoutParams).transport_type, "beacon");
 });
 
-test("a donate click is not followed by a second form open event", () => {
-  withBrowser({ pathname: "/fr" }, (store, calls) => {
-    trackDonateStart();
-    assert.equal(calls.length, 1);
-    assert.equal(calls[0].eventName, "begin_checkout");
-    assert.deepEqual(calls[0].params, {
-      currency: "USD",
-      source_page: "/fr",
-    });
-    assert.equal(typeof store.getItem(DONATE_CLICK_STORAGE_KEY), "string");
-
-    (global.window.location as { pathname: string }).pathname = "/fr/donate";
-    trackDonationFormOpen();
-    assert.equal(calls.length, 1);
-    assert.equal(store.getItem(DONATE_CLICK_STORAGE_KEY), null);
-  });
-});
-
-test("opening the donate page directly sends begin_checkout once", () => {
-  withBrowser({ pathname: "/donate" }, (_store, calls) => {
-    trackDonationFormOpen();
-    trackDonationFormOpen();
-    assert.equal(calls.length, 1);
-    assert.deepEqual(calls[0].params, {
-      currency: "USD",
-      source_page: "/donate",
-    });
-  });
-});
-
-test("checkout start sends the known amount and does not require a prior click", () => {
-  withBrowser({ pathname: "/ar/donate" }, (_store, calls) => {
+test("checkout start sends value, currency, and a beacon when gtag exists", () => {
+  withBrowser({ pathname: "/ar/donate" }, (calls) => {
     const items = [
       { item_id: "donation_one-time", item_name: "Donation one time", price: 100, quantity: 1 },
     ];
     trackCheckoutStart({ value: 100, items });
-    assert.deepEqual(calls, [
-      {
-        command: "event",
-        eventName: "begin_checkout",
-        params: {
-          currency: "USD",
-          source_page: "/ar/donate",
-          value: 100,
-          items,
-        },
-      },
-    ]);
-  });
-});
-
-test("a Zeffy tier click includes the known amount", () => {
-  withBrowser({ pathname: "/hezbollah-accountability-act" }, (_store, calls) => {
-    trackDonateStart({ value: 500 });
-    assert.equal(calls[0].params.value, 500);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].eventName, "begin_checkout");
+    assert.equal(calls[0].params.value, 100);
     assert.equal(calls[0].params.currency, "USD");
-    assert.equal(calls[0].params.source_page, "/hezbollah-accountability-act");
+    assert.equal(calls[0].params.transport_type, "beacon");
+    assert.equal(calls[0].params.source_page, "/ar/donate");
+    assert.deepEqual(calls[0].params.items, items);
   });
 });
 
-test("generate_lead is sent only through the helper when gtag exists", () => {
-  withBrowser({ pathname: "/contact" }, (_store, calls) => {
+test("a Zeffy click sends begin_checkout with the tier amount when it is known", () => {
+  withBrowser({ pathname: "/hezbollah-accountability-act" }, (calls) => {
+    trackZeffyCheckout({ value: 2500 });
+    trackZeffyCheckout();
+    assert.equal(calls[0].params.value, 2500);
+    assert.equal(calls[0].params.transport_type, "beacon");
+    assert.equal("value" in calls[1].params, false);
+    assert.equal(calls[1].params.currency, "USD");
+    assert.equal(calls[1].params.source_page, "/hezbollah-accountability-act");
+  });
+});
+
+test("generate_lead is sent only when gtag exists", () => {
+  withBrowser({ pathname: "/contact", gtag: null }, () => {
+    assert.doesNotThrow(() => trackGenerateLead(LEAD_FORM.contact));
+  });
+  withBrowser({ pathname: "/contact" }, (calls) => {
     trackGenerateLead(LEAD_FORM.petition);
     assert.deepEqual(calls, [
       {
@@ -275,17 +237,5 @@ test("generate_lead is sent only through the helper when gtag exists", () => {
         params: { form_name: "petition", source_page: "/contact" },
       },
     ]);
-  });
-});
-
-test("a throwing gtag does not escape the browser helpers", () => {
-  const throwing: GtagCommand = () => {
-    throw new Error("blocked");
-  };
-  withBrowser({ pathname: "/donate", gtag: throwing }, () => {
-    assert.doesNotThrow(() => trackDonateStart({ value: 20 }));
-    assert.doesNotThrow(() => trackDonationFormOpen());
-    assert.doesNotThrow(() => trackCheckoutStart({ value: 20 }));
-    assert.doesNotThrow(() => trackGenerateLead(LEAD_FORM.submitArticle));
   });
 });

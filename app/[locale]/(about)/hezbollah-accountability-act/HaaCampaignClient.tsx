@@ -6,7 +6,7 @@ import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { sendGAEvent } from "@next/third-parties/google";
-import { LEAD_FORM, trackDonateStart, trackGenerateLead } from "@/lib/analytics";
+import { LEAD_FORM, trackGenerateLead, trackZeffyCheckout } from "@/lib/analytics";
 import { 
   ShieldAlert, 
   Users, 
@@ -26,7 +26,7 @@ import {
 const ZEFFY_DONATION_URL = "https://www.zeffy.com/en-US/donation-form/support-the-hezbollah-accountability-act";
 
 function startZeffyDonation(value?: number) {
-  trackDonateStart(value === undefined ? undefined : { value });
+  trackZeffyCheckout(value === undefined ? undefined : { value });
 }
 
 export default function HaaCampaignPage() {

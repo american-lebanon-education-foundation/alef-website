@@ -7,7 +7,7 @@ import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { CreditCard, Loader2, Mail, ChevronRight, ShieldCheck, ArrowLeft, Heart, SearchX } from "lucide-react";
 import { sendGAEvent } from '@next/third-parties/google';
-import { trackCheckoutStart, trackDonationFormOpen } from "@/lib/analytics";
+import { trackCheckoutStart, whenBeginCheckoutSettled } from "@/lib/analytics";
 import DonateTrustBlock from "@/app/components/CommonCom/DonateTrustBlock";
 import NyCharityDisclosure from "@/app/components/CommonCom/NyCharityDisclosure";
 import {
@@ -38,11 +38,6 @@ export default function DonatePage() {
     useEffect(() => {
         const requested = parseDonationFrequency(new URLSearchParams(window.location.search).get('frequency'));
         if (requested) setDonationType(requested);
-    }, []);
-
-    // Opening this form starts a donation. A click that just navigated here is counted once.
-    useEffect(() => {
-        trackDonationFormOpen();
     }, []);
 
     const toggleLabels: Record<DonationFrequency, string> = {
@@ -83,7 +78,10 @@ export default function DonatePage() {
                 return;
             }
 
-            if (url) window.location.href = url;
+            if (url) {
+                await whenBeginCheckoutSettled();
+                window.location.href = url;
+            }
 
         } catch (error) {
             console.error("Network error:", error);

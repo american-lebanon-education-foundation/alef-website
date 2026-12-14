@@ -1,8 +1,10 @@
-// Typed events for the Google Analytics tag already loaded by
-// GoogleAnalytics in the locale layout. Calls window.gtag and does nothing
-// when that function is missing, so a blocked or unloaded tag cannot break a page.
+// Events for the Google Analytics tag loaded by GoogleAnalytics in the locale layout.
+// begin_checkout is the start of checkout: the donate page payment button, or an
+// external Zeffy donation link. The command waits on dataLayer until gtag exists,
+// and it uses a beacon so the hit can leave before the next page opens.
 
 export const GA_CURRENCY = "USD" as const;
+export const GA_TRANSPORT_BEACON = "beacon" as const;
 
 export const LEAD_FORM = {
   joinAlef: "join_alef",
@@ -23,6 +25,7 @@ export type CheckoutItem = {
 export type BeginCheckoutParams = {
   currency: typeof GA_CURRENCY;
   source_page: string;
+  transport_type: typeof GA_TRANSPORT_BEACON;
   value?: number;
   items?: CheckoutItem[];
 };
@@ -40,26 +43,15 @@ export type GtagCommand = (
   params: AnalyticsParams,
 ) => void;
 
-type TimeStore = {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-  removeItem(key: string): void;
+export type AnalyticsScope = {
+  gtag?: unknown;
+  dataLayer?: unknown[];
 };
 
-export const DONATE_CLICK_STORAGE_KEY = "alef_donate_click_at";
-export const DONATION_FORM_OPEN_STORAGE_KEY = "alef_donation_form_open_at";
-
-// A donate button click and the donate page that follows are one start.
-export const DONATE_CLICK_WINDOW_MS = 30_000;
-
-// Ignores a second open fired immediately after the first, such as a dev remount.
-export const DONATION_FORM_OPEN_WINDOW_MS = 2_000;
-
-export type DonationFormOpenPlan = {
-  send: boolean;
-  clearDonateClick: boolean;
-  formOpenAt: number;
-};
+const pendingBeginCheckout: BeginCheckoutParams[] = [];
+let flushTimer: ReturnType<typeof setInterval> | null = null;
+let flushStartedAt = 0;
+const FLUSH_LIMIT_MS = 10_000;
 
 export function readGtag(scope: object | null | undefined): GtagCommand | null {
   if (scope == null || !("gtag" in scope)) return null;
@@ -83,6 +75,7 @@ export function buildBeginCheckoutParams(input: {
   const params: BeginCheckoutParams = {
     currency: GA_CURRENCY,
     source_page: sourcePage,
+    transport_type: GA_TRANSPORT_BEACON,
   };
   if (value === undefined) return params;
   params.value = value;
@@ -102,30 +95,52 @@ export function buildGenerateLeadParams(input: {
   };
 }
 
-export function parseStoredTime(value: string | null): number | null {
-  if (!value) return null;
-  const parsed = Number(value);
-  if (!Number.isFinite(parsed)) return null;
-  return parsed;
+export function sendOrQueueBeginCheckout(
+  scope: AnalyticsScope,
+  params: BeginCheckoutParams,
+  queue: BeginCheckoutParams[],
+): "sent" | "queued" {
+  const gtag = readGtag(scope);
+  if (gtag) {
+    try {
+      gtag("event", "begin_checkout", params);
+      return "sent";
+    } catch {
+      pushBeginCheckoutCommand(scope, params);
+      return "sent";
+    }
+  }
+  queue.push(params);
+  return "queued";
 }
 
-export function planDonationFormOpen(input: {
-  donateClickAt: number | null;
-  formOpenAt: number | null;
-  now: number;
-}): DonationFormOpenPlan {
-  const clickIsRecent = isRecent(input.donateClickAt, input.now, DONATE_CLICK_WINDOW_MS);
-  const openIsRecent = isRecent(input.formOpenAt, input.now, DONATION_FORM_OPEN_WINDOW_MS);
-  return {
-    send: !clickIsRecent && !openIsRecent,
-    clearDonateClick: clickIsRecent,
-    formOpenAt: input.now,
-  };
+export function flushBeginCheckoutQueue(scope: AnalyticsScope, queue: BeginCheckoutParams[]): number {
+  const gtag = readGtag(scope);
+  if (!gtag || queue.length === 0) return 0;
+  const batch = queue.splice(0);
+  let sent = 0;
+  for (const params of batch) {
+    try {
+      gtag("event", "begin_checkout", params);
+      sent += 1;
+    } catch {
+      pushBeginCheckoutCommand(scope, params);
+      sent += 1;
+    }
+  }
+  return sent;
+}
+
+// Same shape as the Google tag snippet: gtag() pushes its arguments object onto dataLayer.
+export function pushBeginCheckoutCommand(scope: AnalyticsScope, params: BeginCheckoutParams): void {
+  const layer = scope.dataLayer ?? (scope.dataLayer = []);
+  // Command list the Google tag reads from dataLayer: event name, then parameters.
+  layer.push(["event", "begin_checkout", params]);
 }
 
 export function sendAnalyticsEvent(
-  eventName: "begin_checkout" | "generate_lead",
-  params: AnalyticsParams,
+  eventName: "generate_lead",
+  params: GenerateLeadParams,
   gtag: GtagCommand | null,
 ): boolean {
   if (!gtag) return false;
@@ -137,62 +152,82 @@ export function sendAnalyticsEvent(
   }
 }
 
-export function trackDonateStart(input?: { value?: number }): void {
-  const sent = emitBeginCheckout({ value: input?.value });
-  if (!sent) return;
-  writeTime(DONATE_CLICK_STORAGE_KEY, Date.now());
-}
-
-export function trackDonationFormOpen(): void {
-  const now = Date.now();
-  const plan = planDonationFormOpen({
-    donateClickAt: readTime(DONATE_CLICK_STORAGE_KEY),
-    formOpenAt: readTime(DONATION_FORM_OPEN_STORAGE_KEY),
-    now,
-  });
-  if (plan.clearDonateClick) {
-    writeTime(DONATE_CLICK_STORAGE_KEY, null);
-  }
-  writeTime(DONATION_FORM_OPEN_STORAGE_KEY, plan.formOpenAt);
-  if (!plan.send) return;
-  emitBeginCheckout({});
-}
-
 export function trackCheckoutStart(input: { value: number; items?: CheckoutItem[] }): void {
-  emitBeginCheckout({ value: input.value, items: input.items });
+  const scope = browserScope();
+  if (!scope) return;
+  const params = buildBeginCheckoutParams({
+    sourcePage: currentSourcePage(),
+    value: input.value,
+    items: input.items,
+  });
+  if (sendOrQueueBeginCheckout(scope, params, pendingBeginCheckout) === "queued") {
+    ensureFlushTimer();
+  }
+}
+
+export function trackZeffyCheckout(input?: { value?: number }): void {
+  const scope = browserScope();
+  if (!scope) return;
+  const params = buildBeginCheckoutParams({
+    sourcePage: currentSourcePage(),
+    value: input?.value,
+  });
+  if (sendOrQueueBeginCheckout(scope, params, pendingBeginCheckout) === "queued") {
+    ensureFlushTimer();
+  }
+}
+
+// Resolves once a queued begin_checkout has been handed to gtag, or the command is on dataLayer.
+export function whenBeginCheckoutSettled(timeoutMs = 2000): Promise<void> {
+  const scope = browserScope();
+  if (!scope || pendingBeginCheckout.length === 0) return Promise.resolve();
+  return new Promise((resolve) => {
+    const started = Date.now();
+    const timer = setInterval(() => {
+      flushBeginCheckoutQueue(scope, pendingBeginCheckout);
+      if (pendingBeginCheckout.length === 0 || Date.now() - started >= timeoutMs) {
+        clearInterval(timer);
+        for (const params of pendingBeginCheckout.splice(0)) {
+          pushBeginCheckoutCommand(scope, params);
+        }
+        resolve();
+      }
+    }, 50);
+  });
 }
 
 export function trackGenerateLead(formName: LeadFormName): void {
-  const gtag = browserGtag();
-  if (!gtag) return;
+  const scope = browserScope();
+  if (!scope) return;
   sendAnalyticsEvent(
     "generate_lead",
     buildGenerateLeadParams({
       formName,
       sourcePage: currentSourcePage(),
     }),
-    gtag,
+    readGtag(scope),
   );
 }
 
-function emitBeginCheckout(input: { value?: number; items?: CheckoutItem[] }): boolean {
-  const gtag = browserGtag();
-  if (!gtag) return false;
-  return sendAnalyticsEvent(
-    "begin_checkout",
-    buildBeginCheckoutParams({
-      sourcePage: currentSourcePage(),
-      value: input.value,
-      items: input.items,
-    }),
-    gtag,
-  );
-}
-
-function isRecent(storedAt: number | null, now: number, windowMs: number): boolean {
-  if (storedAt == null) return false;
-  const age = now - storedAt;
-  return age >= 0 && age <= windowMs;
+function ensureFlushTimer(): void {
+  if (flushTimer != null || typeof window === "undefined") return;
+  flushStartedAt = Date.now();
+  flushTimer = setInterval(() => {
+    const scope = browserScope();
+    if (!scope) return;
+    flushBeginCheckoutQueue(scope, pendingBeginCheckout);
+    const expired = Date.now() - flushStartedAt >= FLUSH_LIMIT_MS;
+    if (!expired && pendingBeginCheckout.length > 0) return;
+    if (expired) {
+      for (const params of pendingBeginCheckout.splice(0)) {
+        pushBeginCheckoutCommand(scope, params);
+      }
+    }
+    if (flushTimer != null) {
+      clearInterval(flushTimer);
+      flushTimer = null;
+    }
+  }, 50);
 }
 
 function currentSourcePage(): string {
@@ -202,40 +237,7 @@ function currentSourcePage(): string {
   return path.trim() || "unknown";
 }
 
-function browserGtag(): GtagCommand | null {
+function browserScope(): AnalyticsScope | null {
   if (typeof window === "undefined") return null;
-  return readGtag(window);
-}
-
-function browserStore(): TimeStore | null {
-  if (typeof window === "undefined") return null;
-  try {
-    return window.sessionStorage;
-  } catch {
-    return null;
-  }
-}
-
-function readTime(key: string): number | null {
-  const store = browserStore();
-  if (!store) return null;
-  try {
-    return parseStoredTime(store.getItem(key));
-  } catch {
-    return null;
-  }
-}
-
-function writeTime(key: string, value: number | null): void {
-  const store = browserStore();
-  if (!store) return;
-  try {
-    if (value == null) {
-      store.removeItem(key);
-      return;
-    }
-    store.setItem(key, String(value));
-  } catch {
-    // Private browsing can block storage. The event itself already succeeded or was skipped.
-  }
+  return window as AnalyticsScope;
 }
