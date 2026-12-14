@@ -55,6 +55,7 @@ const staticRoutes: { path: string; priority: number; changeFrequency?: ChangeFr
   ...(LEGAL_PAGES_LIVE
     ? [
         { path: "/privacy", priority: 0.4 },
+        { path: "/terms", priority: 0.4 },
         { path: "/sms-terms", priority: 0.4 },
       ]
     : []),
