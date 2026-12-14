@@ -15,6 +15,7 @@ import {
     BookOpen
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { LEAD_FORM, trackGenerateLead } from "@/lib/analytics";
 
 export default function SubmitArticlePage() {
     const t = useTranslations('SubmitArticlePage');
@@ -154,6 +155,7 @@ export default function SubmitArticlePage() {
                 throw new Error(result.error || 'Failed to submit article');
             }
 
+            trackGenerateLead(LEAD_FORM.submitArticle);
             setIsSubmitted(true);
         } catch (error) {
             console.error('Submission error:', error);

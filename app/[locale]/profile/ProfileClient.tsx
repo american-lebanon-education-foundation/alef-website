@@ -14,6 +14,7 @@ import {
     getDocs
 } from "firebase/firestore";
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
+import { trackDonateStart } from "@/lib/analytics";
 import {
     Loader2,
     LogOut,
@@ -407,7 +408,7 @@ export default function ProfilePage() {
 
                         {/* CTA */}
                         <div className="text-center pt-2">
-                            <Link href="/donate" onClick={() => setShowTierInfo(false)}>
+                            <Link href="/donate" onClick={() => { setShowTierInfo(false); trackDonateStart(); }}>
                                 <button className="inline-flex items-center gap-2 px-8 py-3 bg-red hover:bg-[#c4151c] text-white font-oswald font-semibold tracking-wider uppercase rounded-xl transition-all duration-300 text-sm shadow-lg shadow-red/20">
                                     <Heart className="w-5 h-5" />
                                     {t('tierModal.donateNow')}
@@ -445,7 +446,7 @@ export default function ProfilePage() {
                             </p>
 
                             {/* Action */}
-                            <Link href="/donate" className="w-full" onClick={() => setShowNoSubscriptionMsg(false)}>
+                            <Link href="/donate" className="w-full" onClick={() => { setShowNoSubscriptionMsg(false); trackDonateStart(); }}>
                                 <button className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-blue hover:bg-blue/90 text-white font-oswald font-semibold tracking-wider uppercase rounded-xl transition-all duration-300 shadow-lg shadow-blue/20 text-sm group">
                                     <Heart className="w-4 h-4 fill-white/20" />
                                     {t('noSubscription.activate')}
@@ -718,7 +719,7 @@ export default function ProfilePage() {
                                 ) : (
                                     <div>
                                         <p className="text-2xl font-bebas text-foreground/40 mb-2">{t('currentBadge.none')}</p>
-                                        <Link href="/donate">
+                                        <Link href="/donate" onClick={() => trackDonateStart()}>
                                             <span className="inline-flex items-center gap-1 text-xs font-oswald text-red hover:text-red/80 transition-colors uppercase tracking-wider cursor-pointer">
                                                 <Heart className="w-3 h-3" />
                                                 {t('currentBadge.donateToEarn')}
@@ -816,7 +817,7 @@ export default function ProfilePage() {
                                 <p className="font-oswald text-foreground/60 max-w-md mx-auto mb-8">
                                     {t('firstImpact.description')}
                                 </p>
-                                <Link href="/donate">
+                                <Link href="/donate" onClick={() => trackDonateStart()}>
                                     <button className="inline-flex items-center gap-3 px-8 py-4 bg-red hover:bg-[#c4151c] text-white font-oswald font-bold tracking-widest uppercase rounded-xl transition-all duration-300 shadow-lg shadow-red/30 group">
                                         <Heart className="w-5 h-5" />
                                         {t('firstImpact.donateNow')}

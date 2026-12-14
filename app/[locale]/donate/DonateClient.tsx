@@ -7,6 +7,7 @@ import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { CreditCard, Loader2, Mail, ChevronRight, ShieldCheck, ArrowLeft, Heart, SearchX } from "lucide-react";
 import { sendGAEvent } from '@next/third-parties/google';
+import { trackCheckoutStart, trackDonationFormOpen } from "@/lib/analytics";
 import DonateTrustBlock from "@/app/components/CommonCom/DonateTrustBlock";
 import NyCharityDisclosure from "@/app/components/CommonCom/NyCharityDisclosure";
 import {
@@ -39,6 +40,11 @@ export default function DonatePage() {
         if (requested) setDonationType(requested);
     }, []);
 
+    // Opening this form starts a donation. A click that just navigated here is counted once.
+    useEffect(() => {
+        trackDonationFormOpen();
+    }, []);
+
     const toggleLabels: Record<DonationFrequency, string> = {
         'one-time': t('toggles.oneTime'),
         monthly: t('toggles.monthly'),
@@ -48,9 +54,8 @@ export default function DonatePage() {
     const processPayment = async (amount: number) => {
         setIsLoading(true);
 
-        sendGAEvent('event', 'begin_checkout', {
+        trackCheckoutStart({
             value: amount,
-            currency: 'USD',
             items: [{
                 item_id: `donation_${donationType}`,
                 item_name: `Donation - ${donationType}`,

@@ -1,7 +1,10 @@
+"use client";
+
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { trackDonateStart } from "@/lib/analytics";
 
 const sponsors = [
     {
@@ -88,7 +91,7 @@ export default function SponsorsPage() {
                     <p className="font-oswald text-foreground/50 uppercase tracking-widest text-sm mb-6">
                         {t('cta.text')}
                     </p>
-                    <Link href="/donate" className="inline-block bg-red hover:bg-[#c4151c] text-white px-8 py-3 uppercase font-oswald tracking-widest text-sm rounded transition-colors shadow-lg shadow-red/20">
+                    <Link href="/donate" onClick={() => trackDonateStart()} className="inline-block bg-red hover:bg-[#c4151c] text-white px-8 py-3 uppercase font-oswald tracking-widest text-sm rounded transition-colors shadow-lg shadow-red/20">
                         {t('cta.button')}
                     </Link>
                 </div>
