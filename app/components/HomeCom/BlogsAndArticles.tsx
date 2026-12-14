@@ -4,6 +4,7 @@ import AnimatedTitle from "../CommonCom/AnimatedTitle";
 import { client } from "../../../sanity/lib/client";
 import { urlFor } from "../../../sanity/lib/image";
 import type { SanityImageObject } from "@sanity/image-url/lib/types/types";
+import { blogImageAlt } from "@/lib/blogSeo";
 
 interface BlogPost {
     title: string;
@@ -12,7 +13,7 @@ interface BlogPost {
     excerpt: string;
     isPinned?: boolean;
     pinnedBadge?: string;
-    mainImage?: SanityImageObject;
+    mainImage?: SanityImageObject & { alt?: string };
     author: {
         name: string;
     };
@@ -142,7 +143,7 @@ export default async function BlogsAndArticles() {
                         {blog.mainImage?.asset && (
                             <SkeletonImage
                                 src={urlFor(blog.mainImage).url()}
-                                alt={blog.title}
+                                alt={blogImageAlt(blog.mainImage?.alt, blog.title)}
                                 fill
                                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                                 unoptimized

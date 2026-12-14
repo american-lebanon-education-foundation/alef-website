@@ -9,6 +9,7 @@ import ArticleProgressClient from './ArticleProgressClient';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import BreadcrumbJsonLd from '@/app/components/SEO/BreadcrumbJsonLd';
 import { buildBreadcrumbs, languageAlternates, localizedUrl, SITE_NAME } from '@/lib/seo';
+import { BLOG_METADATA_QUERY, blogImageAlt, resolveBlogMetadata } from '@/lib/blogSeo';
 import { Metadata } from 'next';
 import { ReactNode } from 'react';
 import Image from 'next/image';
@@ -45,18 +46,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; locale: string }> }): Promise<Metadata> {
     const { slug, locale } = await params;
 
-    const query = `
-    *[_type == "blog" && slug.current == $slug][0] {
-      "title": coalesce(title[$locale], title.en, title),
-      "excerpt": coalesce(excerpt[$locale], excerpt.en, excerpt),
-      "seoTitle": seoTitle[$locale],
-      "seoDescription": seoDescription[$locale],
-      category,
-      keywords,
-      mainImage
-    }
-  `;
-    const { post, isDraft } = await fetchBlogPost(query, slug, locale);
+    const { post, isDraft } = await fetchBlogPost(BLOG_METADATA_QUERY, slug, locale);
 
     if (!post) {
         return isDraft ? { robots: { index: false, follow: false } } : {};
@@ -64,8 +54,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
     const pagePath = `/blogs-and-articles/${slug}`;
     const canonical = localizedUrl(locale, pagePath);
-    const title = post.seoTitle ? `${post.seoTitle} | ALEF` : `${post.title} | ALEF`;
-    const description = post.seoDescription || post.excerpt || `Read the latest analysis from American Lebanon Education Foundation regarding: ${post.title}`;
+    const meta = resolveBlogMetadata({
+        locale,
+        title: post.title,
+        excerpt: post.excerpt,
+        seoTitle: post.seoTitle,
+        seoDescription: post.seoDescription,
+        imageAlt: post.mainImage?.alt,
+    });
+    const title = meta.title;
+    const description = meta.description;
     const imageUrl = post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined;
     const keywords = Array.isArray(post.keywords) && post.keywords.length > 0 
         ? post.keywords 
@@ -85,7 +83,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             type: 'article',
             url: canonical,
             siteName: SITE_NAME,
-            images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: post.mainImage?.alt || post.title }] : undefined,
+            images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: meta.imageAlt }] : undefined,
         },
         twitter: {
             card: 'summary_large_image',
@@ -340,7 +338,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             <div className="relative aspect-video w-full rounded-sm overflow-hidden shadow-2xl border border-theme-white/10">
                                 <SkeletonImage
                                     src={urlFor(post.mainImage).width(1200).height(675).url()}
-                                    alt={post.title}
+                                    alt={blogImageAlt(post.mainImage?.alt, post.title)}
                                     fill
                                     priority
                                     className="object-cover"
