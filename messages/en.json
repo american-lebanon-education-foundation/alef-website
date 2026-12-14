@@ -1613,7 +1613,7 @@
       "tagsLabel": "Tags (Optional)",
       "tagsPlaceholder": "Add relevant tags (comma separated)",
       "showAuthorLabel": "Show my name as the author",
-      "showAuthorHelp": "If checked, your name will be displayed with the article. Otherwise, it will be published as 'Anonymous'.",
+      "showAuthorHelp": "If checked, your name will be displayed with the article. Otherwise, it will be published as 'ALEF Team'.",
       "submitButton": "Submit for Review",
       "submitting": "Submitting...",
       "cancel": "Cancel"

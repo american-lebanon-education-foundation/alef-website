@@ -191,7 +191,7 @@ export const ArticleSubmissionTemplate: React.FC<Readonly<ArticleSubmissionTempl
                                 <tr>
                                     <td style={textCell('#333333')}>
                                         <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
-                                            <strong>Author Attribution:</strong> {showAuthorName ? 'Show name on website' : 'Anonymous / Hide name'}
+                                            <strong>Author Attribution:</strong> {showAuthorName ? 'Show name on website' : 'ALEF Team'}
                                         </p>
                                     </td>
                                 </tr>

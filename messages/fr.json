@@ -1614,7 +1614,7 @@
       "tagsLabel": "Tags (Optionnel)",
       "tagsPlaceholder": "Ajouter des tags pertinents (séparés par des virgules)",
       "showAuthorLabel": "Afficher mon nom en tant qu'auteur",
-      "showAuthorHelp": "Si coché, votre nom sera affiché avec l'article. Sinon, il sera publié sous le nom 'Anonyme'.",
+      "showAuthorHelp": "Si coché, votre nom sera affiché avec l'article. Sinon, il sera publié sous le nom 'ALEF Team'.",
       "submitButton": "Soumettre pour Révision",
       "submitting": "Soumission...",
       "cancel": "Annuler"

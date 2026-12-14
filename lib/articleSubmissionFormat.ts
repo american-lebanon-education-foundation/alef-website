@@ -271,7 +271,7 @@ export function buildArticleSubmissionText(input: {
 }): string {
   const attribution = input.showAuthorName
     ? "Show name on website"
-    : "Anonymous / Hide name";
+    : "ALEF Team";
   const lines = [
     "New Article Submission",
     "",

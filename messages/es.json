@@ -1608,7 +1608,7 @@
       "tagsLabel": "Etiquetas (Opcional)",
       "tagsPlaceholder": "Añadir etiquetas pertinentes (separadas por comas)",
       "showAuthorLabel": "Mostrar mi nombre como autor",
-      "showAuthorHelp": "Si está marcado, tu nombre se mostrará con el artículo. De lo contrario, se publicará como 'Anónimo'.",
+      "showAuthorHelp": "Si está marcado, tu nombre se mostrará con el artículo. De lo contrario, se publicará como 'ALEF Team'.",
       "submitButton": "Enviar para Revisión",
       "submitting": "Enviando...",
       "cancel": "Cancelar"

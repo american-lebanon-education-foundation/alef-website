@@ -206,7 +206,7 @@ test("plain text fallback keeps paragraphs and notes an inline image", () => {
     hasFeaturedImage: true,
   });
   assert.match(text, /From: Ada Lovelace \(ada@example.com\)/);
-  assert.match(text, /Author Attribution: Anonymous \/ Hide name/);
+  assert.match(text, /Author Attribution: ALEF Team/);
   assert.match(text, /Excerpt:\nShort\nexcerpt/);
   assert.match(text, /Content:\nLine one\n\nLine two/);
   assert.match(text, /Featured image: included inline\./);
