@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/lib/firebase";
 import { useRouter } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { CreditCard, Loader2, Mail, ChevronRight, ShieldCheck, ArrowLeft, Heart, SearchX } from "lucide-react";
 import { sendGAEvent } from '@next/third-parties/google';
 import DonateTrustBlock from "@/app/components/CommonCom/DonateTrustBlock";
@@ -18,6 +18,7 @@ import {
 
 export default function DonatePage() {
     const t = useTranslations('DonatePage');
+    const locale = useLocale();
     const [donationType, setDonationType] = useState<DonationFrequency>(getInitialDonationFrequency());
     const [customAmount, setCustomAmount] = useState('');
     const [isError, setIsError] = useState(false);
@@ -535,6 +536,13 @@ export default function DonatePage() {
                     <p className="font-oswald text-xs text-foreground/40 uppercase tracking-widest">
                         {t('footer.taxInfo')}
                     </p>
+                    {/* English only. Arabic, Spanish, and French need a native translation before this line is shown. */}
+                    {locale === "en" ? (
+                        <p className="font-oswald text-xs text-foreground/40 uppercase tracking-widest">
+                            For wire transfer details, contact{" "}
+                            <a href="mailto:contact@usalef.org" className="underline">contact@usalef.org</a>.
+                        </p>
+                    ) : null}
                 </div>
 
             </div>
