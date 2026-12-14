@@ -139,11 +139,11 @@ export default async function LocaleLayout({
                 "addressCountry": "US"
               },
               "sameAs": [
-                "https://twitter.com/usalef",
-                "https://www.facebook.com/usalef",
-                "https://www.linkedin.com/company/usalef",
                 "https://www.instagram.com/alef_foundation/",
-                "https://www.youtube.com/@TheALEF"
+                "https://www.youtube.com/@TheALEF",
+                "https://www.tiktok.com/@alef.foundation",
+                "https://www.threads.com/@alef_foundation",
+                "https://www.linkedin.com/groups/16682004/"
               ],
               "contactPoint": {
                 "@type": "ContactPoint",

@@ -343,8 +343,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                     alt={post.title}
                                     fill
                                     priority
+                                    sizes="(max-width: 768px) 100vw, 1200px"
                                     className="object-cover"
-                                    unoptimized
                                 />
                             </div>
                         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "next-intl";
 
 import { Play, Instagram, Facebook, Video } from "lucide-react";
 import { urlFor } from "@/sanity/lib/image";
@@ -50,6 +51,7 @@ interface VideoCardProps {
 }
 
 export default function VideoCard({ title, videoUrl, thumbnail, publishedAt, platform, type, transcriptUrl, itemIndex }: VideoCardProps) {
+    const locale = useLocale();
     const [isPlaying, setIsPlaying] = useState(false);
     const [isIframeLoading, setIsIframeLoading] = useState(true);
 
@@ -137,7 +139,7 @@ export default function VideoCard({ title, videoUrl, thumbnail, publishedAt, pla
                         {itemIndex ? `${type} #${itemIndex}` : type}
                     </span>
                     <span className="text-[10px] text-white/40 font-oswald uppercase tracking-widest">
-                        {new Date(publishedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}
+                        {new Date(publishedAt).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
                     </span>
                 </div>
                 <h3 className="text-xl font-bebas text-white leading-tight transition-colors line-clamp-3">

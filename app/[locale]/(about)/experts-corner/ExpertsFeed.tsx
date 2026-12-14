@@ -8,13 +8,15 @@ import { urlFor } from '@/sanity/lib/image';
 import { useTranslations, useLocale } from "next-intl";
 import { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
+type LocalizedField = string | Record<string, string> | null;
+
 interface Author {
     _id: string;
-    name?: string;
+    name?: LocalizedField;
     discloseName?: boolean;
     category?: 'officer' | 'director' | 'advisor' | 'developmentDirector' | 'blogAuthor';
-    position?: string;
-    description?: string;
+    position?: LocalizedField;
+    description?: LocalizedField;
     image?: SanityImageSource;
 }
 
@@ -114,10 +116,10 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
                                     {officer.image ? (
                                         <SkeletonImage
                                             src={urlFor(officer.image).width(400).height(500).url()}
-                                            alt={officer.discloseName === true ? (officer.name || 'Officer') : 'Officer'}
+                                            alt={officer.discloseName === true ? (getString(officer.name) || 'Officer') : 'Officer'}
                                             fill
+                                            sizes="(max-width: 768px) 100vw, 25vw"
                                             className="object-cover"
-                                            unoptimized
                                         />
                                     ) : (
                                         <SkeletonImage
@@ -162,10 +164,10 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
                                     {director.image ? (
                                         <SkeletonImage
                                             src={urlFor(director.image).width(400).height(500).url()}
-                                            alt={director.discloseName === true ? (director.name || 'Director') : 'Director'}
+                                            alt={director.discloseName === true ? (getString(director.name) || 'Director') : 'Director'}
                                             fill
+                                            sizes="(max-width: 768px) 100vw, 25vw"
                                             className="object-cover"
-                                            unoptimized
                                         />
                                     ) : (
                                         <SkeletonImage
@@ -208,10 +210,10 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
                                     {advisor.image ? (
                                         <SkeletonImage
                                             src={urlFor(advisor.image).width(400).height(500).url()}
-                                            alt={advisor.discloseName === true ? (advisor.name || 'Advisor') : 'Advisor'}
+                                            alt={advisor.discloseName === true ? (getString(advisor.name) || 'Advisor') : 'Advisor'}
                                             fill
+                                            sizes="(max-width: 768px) 100vw, 25vw"
                                             className="object-cover"
-                                            unoptimized
                                         />
                                     ) : (
                                         <SkeletonImage
@@ -254,10 +256,10 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
                                     {devDirector.image ? (
                                         <SkeletonImage
                                             src={urlFor(devDirector.image).width(400).height(500).url()}
-                                            alt={devDirector.discloseName === true ? (devDirector.name || 'Development Director') : 'Development Director'}
+                                            alt={devDirector.discloseName === true ? (getString(devDirector.name) || 'Development Director') : 'Development Director'}
                                             fill
+                                            sizes="(max-width: 768px) 100vw, 25vw"
                                             className="object-cover"
-                                            unoptimized
                                         />
                                     ) : (
                                         <SkeletonImage
