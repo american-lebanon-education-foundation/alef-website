@@ -1,13 +1,18 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
-import { publishedBlogPaths, publishedBlogTags } from '@/lib/blogCache';
+import { blogTagRevalidateProfile, publishedBlogPaths, publishedBlogTags } from '@/lib/blogCache';
 import { reviewGet, reviewPost } from '@/lib/articleReview';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 function revalidatePublishedArticle(slug: string) {
-    for (const path of publishedBlogPaths(slug)) revalidatePath(path);
-    for (const tag of publishedBlogTags(slug)) revalidateTag(tag, { expire: 0 });
+    for (const path of publishedBlogPaths(slug)) {
+        revalidatePath(path);
+        revalidatePath(path, 'page');
+    }
+    for (const tag of publishedBlogTags(slug)) {
+        revalidateTag(tag, blogTagRevalidateProfile() as unknown as string);
+    }
 }
 
 export async function GET(request: Request) {

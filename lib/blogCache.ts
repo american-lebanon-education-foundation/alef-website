@@ -76,13 +76,21 @@ export const BLOG_META_QUERY = `
 
 export function blogFetchOptions(slug?: string): {
   useCdn: true;
+  cacheMode: "noStale";
   next: { revalidate: number; tags: string[] };
 } {
   return {
     useCdn: true,
+    cacheMode: "noStale",
     next: {
       revalidate: 60,
       tags: slug ? publishedBlogTags(slug) : [BLOG_INDEX_TAG],
     },
   };
+}
+
+// Next 16.0.10 treats { expire: 0 } as stale-while-revalidate and keeps the cached fetch.
+// A missing profile expires the tag immediately.
+export function blogTagRevalidateProfile(): undefined {
+  return undefined;
 }

@@ -15,7 +15,6 @@ import {
   excerptNeedsGeneration,
   type TranslationProvider,
 } from "./articleTranslation";
-import { BLOG_INDEX_QUERY, BLOG_LOCALES, BLOG_META_QUERY, BLOG_POST_QUERY } from "./blogCache";
 import { resolveSiteBaseUrl } from "./draftPreview";
 
 export const REVIEW_EMAIL_NOTE =
@@ -38,7 +37,6 @@ export type ReviewDeps = {
   now?: () => number;
   revalidate?: (slug: string) => void;
   sleep?: (ms: number) => Promise<void>;
-  cdnHasPublished?: (slug: string, id: string) => Promise<boolean>;
   fetchImpl?: FetchLike;
   provider?: TranslationProvider;
   logger?: (message: string) => void;
@@ -367,9 +365,7 @@ function draftGonePage(): Response {
   return html(410, errorPage("This draft no longer exists. It may already have been rejected. Nothing was published."));
 }
 
-const PUBLISH_READ_ATTEMPTS = 6;
-const CDN_READ_ATTEMPTS = 10;
-const CDN_READ_DELAY_MS = 2000;
+const PUBLISH_READ_ATTEMPTS = 2;
 
 export async function waitUntilPublished(
   store: ArticleReviewStore,
@@ -382,51 +378,9 @@ export async function waitUntilPublished(
     const published = await store.fetchById(draftId).catch(() => null);
     if (published && readSlug(published) === slug) return true;
     if (attempt === PUBLISH_READ_ATTEMPTS - 1) return false;
-    await pause(Math.min(1000, 200 * 2 ** attempt));
+    await pause(200);
   }
   return false;
-}
-
-export async function waitUntilCdnVisible(
-  read: (slug: string, id: string) => Promise<boolean>,
-  slug: string,
-  id: string,
-  sleep?: (ms: number) => Promise<void>,
-): Promise<boolean> {
-  const pause = sleep ?? ((ms: number) => new Promise((resolve) => setTimeout(resolve, ms)));
-  for (let attempt = 0; attempt < CDN_READ_ATTEMPTS; attempt += 1) {
-    const visible = await read(slug, id).catch(() => false);
-    if (visible) return true;
-    if (attempt === CDN_READ_ATTEMPTS - 1) return false;
-    await pause(CDN_READ_DELAY_MS);
-  }
-  return false;
-}
-
-function cdnReaderFromEnv(env: Record<string, string | undefined>): ((slug: string, id: string) => Promise<boolean>) | null {
-  const config = readSanityWriteConfig(env);
-  if (!config) return null;
-  const client = createClient({
-    projectId: config.projectId,
-    dataset: config.dataset,
-    apiVersion: config.apiVersion,
-    useCdn: true,
-    perspective: "published",
-  });
-  return async (slug, id) => {
-    const checks = await Promise.all(
-      BLOG_LOCALES.map(async (locale) => {
-        const [post, meta, list] = await Promise.all([
-          client.fetch<{ _id?: string } | null>(BLOG_POST_QUERY, { slug, locale }, { useCdn: true }),
-          client.fetch<Record<string, unknown> | null>(BLOG_META_QUERY, { slug, locale }, { useCdn: true }),
-          client.fetch<Array<{ _id?: string }>>(BLOG_INDEX_QUERY, { locale }, { useCdn: true }),
-        ]);
-        const listed = Array.isArray(list) && list.some((item) => item?._id === id);
-        return post?._id === id && meta != null && listed;
-      }),
-    );
-    return checks.every(Boolean);
-  };
 }
 
 export async function reviewPost(request: Request, deps: ReviewDeps): Promise<Response> {
@@ -532,25 +486,15 @@ export async function reviewPost(request: Request, deps: ReviewDeps): Promise<Re
     logReview(deps, `Draft publish failed: ${error instanceof Error ? error.message : "unknown error"}`);
     return html(500, errorPage("The draft could not be published. Nothing was changed."));
   }
-  const publishedPage = () => html(200, resultPage({
+  const readable = await waitUntilPublished(store, draftId, slug, deps.sleep);
+  if (!readable) {
+    logReview(deps, "Published article was not readable on the API yet. Cached pages are still refreshed.");
+  }
+  deps.revalidate?.(slug);
+  return html(200, resultPage({
     heading: "Article published",
     message: "The formatted article is now published in English, Arabic, Spanish, and French.",
     link: articleUrl(deps.env, slug),
     linkLabel: "Open the published article",
   }));
-  const readable = await waitUntilPublished(store, draftId, slug, deps.sleep);
-  if (!readable) {
-    logReview(deps, "Published article was not readable yet, so cached pages were left unchanged.");
-    return publishedPage();
-  }
-  const readCdn = deps.cdnHasPublished ?? cdnReaderFromEnv(deps.env);
-  if (readCdn) {
-    const onCdn = await waitUntilCdnVisible(readCdn, slug, draftId, deps.sleep);
-    if (!onCdn) {
-      logReview(deps, "Published article was not on the CDN yet, so cached pages were left unchanged.");
-      return publishedPage();
-    }
-  }
-  deps.revalidate?.(slug);
-  return publishedPage();
 }
