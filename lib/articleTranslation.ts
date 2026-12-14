@@ -188,10 +188,58 @@ async function readJson(response: Response): Promise<unknown> {
   }
 }
 
+const MAX_TRANSLATION_ATTEMPTS = 4;
+
+export function translationRetryDelayMs(
+  attemptIndex: number,
+  retryAfter: string | null,
+  random: () => number = Math.random,
+): number {
+  if (retryAfter) {
+    const seconds = Number(retryAfter);
+    if (Number.isFinite(seconds)) return Math.min(8000, Math.max(0, Math.round(seconds * 1000)));
+    const when = Date.parse(retryAfter);
+    if (!Number.isNaN(when)) return Math.min(8000, Math.max(0, when - Date.now()));
+  }
+  const base = 1000 * 2 ** attemptIndex;
+  const jitter = Math.floor(Math.min(1, Math.max(0, random())) * 250);
+  return base + jitter;
+}
+
+export const translationRetryHooks: {
+  sleep: (ms: number) => Promise<void>;
+  random: () => number;
+} = {
+  sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  random: () => Math.random(),
+};
+
+async function fetchTranslation(fetchImpl: FetchLike, url: string, init: RequestInit): Promise<Response> {
+  let response: Response | null = null;
+  let waited = 0;
+  for (let attempt = 0; attempt < MAX_TRANSLATION_ATTEMPTS; attempt += 1) {
+    response = await fetchImpl(url, {
+      ...init,
+      signal: AbortSignal.timeout(15000),
+    });
+    if (response.status !== 429 && response.status !== 503) return response;
+    if (attempt === MAX_TRANSLATION_ATTEMPTS - 1) return response;
+    const delay = Math.min(
+      translationRetryDelayMs(attempt, response.headers.get("retry-after"), translationRetryHooks.random),
+      8000 - waited,
+    );
+    if (delay <= 0) return response;
+    waited += delay;
+    await translationRetryHooks.sleep(delay);
+  }
+  if (!response) throw new Error("Translation request failed");
+  return response;
+}
+
 export function createOpenAiProvider(config: OpenAiTranslationConfig, fetchImpl: FetchLike = fetch): TranslationProvider {
   return {
     async translate(texts, target) {
-      const response = await fetchImpl(`${config.baseUrl}/chat/completions`, {
+      const response = await fetchTranslation(fetchImpl, `${config.baseUrl}/chat/completions`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${config.apiKey}`,
@@ -208,7 +256,6 @@ export function createOpenAiProvider(config: OpenAiTranslationConfig, fetchImpl:
             { role: "user", content: JSON.stringify({ texts }) },
           ],
         }),
-        signal: AbortSignal.timeout(45000),
       });
       const parsed = parseOpenAiTranslations(await readJson(response), texts.length);
       if (!parsed) throw new Error("Translation response did not match the source text.");
@@ -223,7 +270,7 @@ export function createDeepLProvider(config: DeepLTranslationConfig, fetchImpl: F
     : `${config.baseUrl}/v2/translate`;
   return {
     async translate(texts, target) {
-      const response = await fetchImpl(url, {
+      const response = await fetchTranslation(fetchImpl, url, {
         method: "POST",
         headers: {
           Authorization: `DeepL-Auth-Key ${config.apiKey}`,
@@ -234,7 +281,6 @@ export function createDeepLProvider(config: DeepLTranslationConfig, fetchImpl: F
           source_lang: "EN",
           target_lang: LOCALE_LANGUAGE[target].deepl,
         }),
-        signal: AbortSignal.timeout(45000),
       });
       const parsed = parseDeepLTranslations(await readJson(response), texts.length);
       if (!parsed) throw new Error("Translation response did not match the source text.");
@@ -271,7 +317,7 @@ export function parseGeminiTranslations(payload: unknown, expected: number): str
 
 async function geminiGenerate(config: GeminiTranslationConfig, fetchImpl: FetchLike, system: string, user: string): Promise<string> {
   const url = `${GEMINI_ENDPOINT}/${encodeURIComponent(config.model)}:generateContent`;
-  const response = await fetchImpl(url, {
+  const response = await fetchTranslation(fetchImpl, url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -282,7 +328,6 @@ async function geminiGenerate(config: GeminiTranslationConfig, fetchImpl: FetchL
       contents: [{ role: "user", parts: [{ text: user }] }],
       generationConfig: { temperature: 0, responseMimeType: "application/json" },
     }),
-    signal: AbortSignal.timeout(45000),
   });
   const text = geminiResponseText(await readJson(response));
   if (!text) throw new Error("Translation response did not match the source text.");
@@ -395,6 +440,7 @@ export async function translateArticle(
 
   const locales: Partial<Record<TargetLocale, TranslatedFields>> = {};
   const succeeded: TargetLocale[] = [];
+  // One locale at a time so a rate limit does not skip a later language.
   for (const locale of TARGET_LOCALES) {
     try {
       const translated = await translateStrings(provider, source, locale);
@@ -499,7 +545,7 @@ function createSummaryGenerator(
   }
   return {
     async summarize(title, body) {
-      const response = await fetchImpl(`${config.baseUrl}/chat/completions`, {
+      const response = await fetchTranslation(fetchImpl, `${config.baseUrl}/chat/completions`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${config.apiKey}`,
@@ -513,7 +559,6 @@ function createSummaryGenerator(
             { role: "user", content: JSON.stringify({ title, body }) },
           ],
         }),
-        signal: AbortSignal.timeout(45000),
       });
       const payload = await readJson(response);
       const content = payload && typeof payload === "object"

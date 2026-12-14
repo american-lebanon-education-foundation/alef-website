@@ -4,6 +4,7 @@ import { ArticleSubmissionTemplate } from "@/app/components/ArticleSubmissionTem
 import { approvalSecret } from "./articleApprovalToken";
 import { buildReviewLinks } from "./articleReview";
 import { describeDraftResult, saveArticleDraft, type ArticleDraftResult } from "./articleSanityDraft";
+import { isReasonablePublishedDate, todayInNewYork } from "./publishedDate";
 import {
   FEATURED_IMAGE_CONTENT_ID,
   buildArticleSubmissionText,
@@ -109,6 +110,8 @@ export async function handleArticleSubmission(request: Request, deps: SubmitHand
   const name = bounded(singleLine(formString(formData.get("name"))), LIMITS.name);
   const email = singleLine(formString(formData.get("email")));
   const showAuthorName = formData.get("showAuthorName") === "true";
+  const publishedAtRaw = singleLine(formString(formData.get("publishedAt")));
+  const publishedAt = publishedAtRaw || todayInNewYork();
   const image = formData.get("image");
 
   if (!title.trim()) return json(400, "A title is required.");
@@ -116,6 +119,7 @@ export async function handleArticleSubmission(request: Request, deps: SubmitHand
   if (!normalizeNewlines(contentRaw).trim()) return json(400, "Article text is required.");
   if (contentRaw.length > LIMITS.content) return json(400, "The article text is too long.");
   if (excerptRaw.length > LIMITS.excerpt) return json(400, "The excerpt is too long.");
+  if (!isReasonablePublishedDate(publishedAt)) return json(400, "The publish date is not valid.");
   if (showAuthorName && !validEmail(email)) return json(400, "A valid email address is required.");
   if (email && !validEmail(email)) return json(400, "The email address is not valid.");
 
@@ -174,6 +178,8 @@ export async function handleArticleSubmission(request: Request, deps: SubmitHand
         blocks,
         translations: translation.locales,
         showAuthorName,
+        submitterName: name,
+        publishedAt,
         image: imageFile,
       },
       { env },

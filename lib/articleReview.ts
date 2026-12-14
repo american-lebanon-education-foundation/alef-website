@@ -8,6 +8,7 @@ import {
 } from "./articleApprovalToken";
 import { blocksToPortableText, portableTextToArticleBlocks } from "./articlePortableText";
 import { readSanityWriteConfig, type SanityWriteConfig } from "./articleSanityDraft";
+import { isReasonablePublishedDate, todayInNewYork } from "./publishedDate";
 import {
   prepareTranslatedArticle,
   TARGET_LOCALES,
@@ -185,7 +186,8 @@ export function publishedDocument(draft: Record<string, unknown>, publishedAt: s
   }
   document._id = rawDraftId(String(draft._id ?? ""));
   document._type = "blog";
-  document.publishedAt = publishedAt;
+  const current = typeof draft.publishedAt === "string" ? draft.publishedAt : "";
+  document.publishedAt = isReasonablePublishedDate(current) ? current : publishedAt;
   return document;
 }
 
@@ -446,7 +448,7 @@ export async function reviewPost(request: Request, deps: ReviewDeps): Promise<Re
     return html(400, errorPage("This review link does not match the draft."));
   }
   const ready = await withTranslations(draft, deps);
-  const publishedAt = new Date(deps.now?.() ?? Date.now()).toISOString();
+  const publishedAt = todayInNewYork(new Date(deps.now?.() ?? Date.now()));
   const document = publishedDocument(ready, publishedAt);
   const mutations: SanityMutation[] = [
     { type: "createOrReplace", document },

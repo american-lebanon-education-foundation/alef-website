@@ -74,6 +74,31 @@ test("rejects a disguised image and an oversized image before sending mail", asy
   assert.equal((await tooBig.json()).error, "Image must be 4 MB or smaller.");
 });
 
+test("saves the chosen publish date and submitter name", async () => {
+  const saved: { publishedAt?: string; submitterName?: string; showAuthorName?: boolean } = {};
+  const response = await handleArticleSubmission(request({ ...baseFields(), publishedAt: "2026-03-15" }), {
+    env: ENV,
+    save: async (input) => {
+      saved.publishedAt = input.publishedAt;
+      saved.submitterName = input.submitterName;
+      saved.showAuthorName = input.showAuthorName;
+      return { created: false, reason: "unconfigured" };
+    },
+    send: async () => ({ ok: true }),
+  });
+  assert.equal(response.status, 200);
+  assert.equal(saved.publishedAt, "2026-03-15");
+  assert.equal(saved.submitterName, "Ada Lovelace");
+  assert.equal(saved.showAuthorName, true);
+
+  const bad = await handleArticleSubmission(request({ ...baseFields(), publishedAt: "1800-01-01" }), {
+    env: ENV,
+    send: async () => ({ ok: true }),
+  });
+  assert.equal(bad.status, 400);
+  assert.equal((await bad.json()).error, "The publish date is not valid.");
+});
+
 test("rejects a missing title, an invalid email, and a malformed body", async () => {
   const missing = await handleArticleSubmission(request({ ...baseFields(), title: "   " }), {
     env: ENV,

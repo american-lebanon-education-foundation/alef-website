@@ -8,6 +8,7 @@ import {
   type SubmissionImageInput,
 } from "./articleSubmissionFormat";
 import { blocksToPortableText } from "./articlePortableText";
+import { isReasonablePublishedDate } from "./publishedDate";
 import { TARGET_LOCALES, type TargetLocale, type TranslatedFields } from "./articleTranslation";
 
 const SLUG_COUNT_QUERY =
@@ -28,10 +29,13 @@ export type SanityWriteConfig = {
   authorId: string | null;
 };
 
+export type AuthorNameRow = { _id: string; name: string };
+
 export interface ArticleSanityClient {
   fetch<T = unknown>(query: string, params?: Record<string, unknown>): Promise<T>;
   create(document: Record<string, unknown>): Promise<{ _id: string }>;
   uploadImage(bytes: Buffer, options: { filename: string; contentType: string }): Promise<{ _id: string }>;
+  findAuthors?: () => Promise<AuthorNameRow[]>;
 }
 
 export type SaveArticleDraftInput = {
@@ -40,9 +44,24 @@ export type SaveArticleDraftInput = {
   blocks: ArticleBlock[];
   translations?: Partial<Record<TargetLocale, TranslatedFields>>;
   showAuthorName: boolean;
+  submitterName?: string;
+  publishedAt?: string;
   image?: SubmissionImageInput | null;
   id?: string;
 };
+
+export function normalizePersonName(value: string): string {
+  return value.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+export function matchAuthorId(authors: AuthorNameRow[], wanted: string): string | null {
+  const target = normalizePersonName(wanted);
+  if (!target) return null;
+  const matches = authors
+    .filter((author) => author._id && normalizePersonName(author.name) === target)
+    .sort((left, right) => left._id.localeCompare(right._id));
+  return matches[0]?._id ?? null;
+}
 
 function report(logger: ((message: string) => void) | undefined, message: string) {
   if (logger) logger(message);
@@ -135,6 +154,8 @@ export function buildBlogDraftDocument(input: {
   translations?: Partial<Record<TargetLocale, TranslatedFields>>;
   showAuthorName: boolean;
   authorId?: string | null;
+  authorName?: string | null;
+  publishedAt?: string | null;
   imageAssetId?: string | null;
 }): Record<string, unknown> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.slug)) {
@@ -150,8 +171,13 @@ export function buildBlogDraftDocument(input: {
     excerpt: localized("localizedText", input.excerpt.trim(), translations, (fields) => fields.excerpt),
     body: localizedBody(input.blocks, translations),
   };
-  if (input.showAuthorName && input.authorId) {
+  if (input.publishedAt && isReasonablePublishedDate(input.publishedAt)) {
+    document.publishedAt = input.publishedAt;
+  }
+  if (input.authorId) {
     document.author = { _type: "reference", _ref: input.authorId };
+  } else if (input.authorName) {
+    document.authorName = input.authorName;
   }
   if (input.imageAssetId) {
     document.mainImage = {
@@ -187,10 +213,34 @@ async function uniqueSlug(client: ArticleSanityClient, base: string): Promise<st
   throw new Error("Could not find an unused slug.");
 }
 
+async function resolveAuthor(
+  client: ArticleSanityClient,
+  input: SaveArticleDraftInput,
+  logger?: (message: string) => void,
+): Promise<{ authorId: string | null; authorName: string | null }> {
+  let authors: AuthorNameRow[] = [];
+  if (client.findAuthors) {
+    try {
+      authors = await client.findAuthors();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "unknown error";
+      report(logger, `Author lookup failed: ${message}`);
+    }
+  }
+  if (input.showAuthorName) {
+    const wanted = singleLine(input.submitterName ?? "").replace(/\s+/g, " ").slice(0, 120).trim();
+    const found = matchAuthorId(authors, wanted);
+    if (found) return { authorId: found, authorName: null };
+    return { authorId: null, authorName: wanted || null };
+  }
+  const team = matchAuthorId(authors, "ALEF Team");
+  if (team) return { authorId: team, authorName: null };
+  return { authorId: null, authorName: "ALEF Team" };
+}
+
 async function writeDraft(
   input: SaveArticleDraftInput,
   client: ArticleSanityClient,
-  authorId: string | null,
   logger?: (message: string) => void,
 ): Promise<ArticleDraftResult> {
   let imageAssetId: string | null = null;
@@ -214,6 +264,7 @@ async function writeDraft(
   }
 
   const slug = await uniqueSlug(client, slugFromTitle(input.title));
+  const byline = await resolveAuthor(client, input, logger);
   const document = buildBlogDraftDocument({
     id: input.id ?? randomUUID(),
     slug,
@@ -222,11 +273,19 @@ async function writeDraft(
     blocks: input.blocks,
     translations: input.translations,
     showAuthorName: input.showAuthorName,
-    authorId,
+    authorId: byline.authorId,
+    authorName: byline.authorName,
+    publishedAt: input.publishedAt,
     imageAssetId,
   });
-  if (!String(document._id).startsWith("drafts.") || "publishedAt" in document) {
+  delete document.seoTitle;
+  delete document.seoDescription;
+  delete document.keywords;
+  if (!String(document._id).startsWith("drafts.")) {
     throw new Error("Refusing to write a blog document that is not an unpublished draft.");
+  }
+  if (document.publishedAt != null && !isReasonablePublishedDate(String(document.publishedAt))) {
+    throw new Error("Invalid publish date.");
   }
   const created = await client.create(document);
   return { created: true, id: created._id, slug };
@@ -254,6 +313,15 @@ export function createArticleSanityClient(config: SanityWriteConfig): ArticleSan
       });
       return { _id: asset._id };
     },
+    findAuthors: async () => {
+      const rows = await client.fetch<Array<{ _id?: string; name?: string }>>(
+        `*[_type == "author" && defined(name.en)][0...500]{ _id, "name": name.en }`,
+      );
+      return (rows ?? []).flatMap((row) => {
+        if (!row?._id || typeof row.name !== "string") return [];
+        return [{ _id: row._id, name: row.name }];
+      });
+    },
   };
 }
 
@@ -274,8 +342,7 @@ export async function saveArticleDraft(
     return { created: false, reason: "unconfigured" };
   }
   try {
-    const authorId = input.showAuthorName ? validAuthorId(env.SANITY_DEFAULT_AUTHOR_ID) : null;
-    return await writeDraft(input, client, authorId, options?.logger);
+    return await writeDraft(input, client, options?.logger);
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown error";
     report(options?.logger, `Sanity draft creation failed: ${message}`);

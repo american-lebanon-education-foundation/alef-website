@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { signApprovalToken } from "./articleApprovalToken";
 import { blocksToPortableText } from "./articlePortableText";
-import { reviewGet, reviewPost, type ArticleReviewStore, type SanityMutation } from "./articleReview";
+import { publishedDocument, reviewGet, reviewPost, type ArticleReviewStore, type SanityMutation } from "./articleReview";
 import type { TranslationProvider } from "./articleTranslation";
 
 const SECRET = "approval-secret";
@@ -124,7 +124,7 @@ test("POST approve publishes in one transaction and can fill missing translation
   assert.ok(created && created.type === "createOrReplace");
   assert.ok(deleted && deleted.type === "delete");
   assert.equal(created.document._id, "fixeddraft1");
-  assert.equal(created.document.publishedAt, "2026-06-01T15:04:05.000Z");
+  assert.equal(created.document.publishedAt, "2026-06-01");
   assert.equal(Object.hasOwn(created.document, "_rev"), false);
   assert.equal(deleted.id, "drafts.fixeddraft1");
   const title = created.document.title as Record<string, string>;
@@ -146,6 +146,32 @@ test("POST approve publishes in one transaction and can fill missing translation
   assert.match(againHtml, /Already published/);
   assert.equal(commits.length, 1);
   assert.deepEqual(revalidated, ["lebanon-recovery"]);
+});
+
+test("approve keeps the draft publish date", async () => {
+  const kept = publishedDocument({ ...draftDocument(), publishedAt: "2026-03-15" }, "2026-06-01");
+  assert.equal(kept.publishedAt, "2026-03-15");
+  const fallback = publishedDocument({ ...draftDocument(), publishedAt: "2026-06-01T15:04:05.000Z" }, "2026-06-01");
+  assert.equal(fallback.publishedAt, "2026-06-01");
+
+  const { store, commits } = memoryStore({ draft: { ...draftDocument(), publishedAt: "2026-03-15" } });
+  const response = await reviewPost(
+    new Request("https://www.usalef.org/api/submit-article/review", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token: token("approve") }),
+    }),
+    {
+      env: env(),
+      store,
+      now: () => NOW,
+      provider: { async translate(texts) { return texts; } },
+    },
+  );
+  assert.equal(response.status, 200);
+  const created = commits[0]?.find((mutation) => mutation.type === "createOrReplace");
+  assert.ok(created && created.type === "createOrReplace");
+  assert.equal(created.document.publishedAt, "2026-03-15");
 });
 
 test("POST reject deletes only the draft and is idempotent", async () => {

@@ -14,6 +14,8 @@ import {
   prepareTranslatedArticle,
   resolveTranslationConfig,
   translateArticle,
+  translationRetryDelayMs,
+  translationRetryHooks,
   type TranslationProvider,
 } from "./articleTranslation";
 
@@ -251,6 +253,8 @@ test("openai provider posts the source strings and keeps the key out of the body
 });
 
 test("deepl provider sends the target language and preserves order", async () => {
+  const originalSleep = translationRetryHooks.sleep;
+  translationRetryHooks.sleep = async () => undefined;
   const calls: { url: string; authorization: string; body: { text: string[]; target_lang: string } }[] = [];
   const fetchImpl: typeof fetch = async (input, init) => {
     const body = JSON.parse(String(init?.body)) as { text: string[]; target_lang: string };
@@ -279,7 +283,8 @@ test("deepl provider sends the target language and preserves order", async () =>
   assert.equal(result.locales.fr, undefined);
   assert.equal(calls[0]?.url, "https://api.deepl.com/v2/translate");
   assert.equal(calls[0]?.authorization, "DeepL-Auth-Key test-deepl-key");
-  assert.deepEqual(calls.map((call) => call.body.target_lang), ["AR", "ES", "FR"]);
+  assert.deepEqual(calls.slice(0, 2).map((call) => call.body.target_lang), ["AR", "ES"]);
+  assert.equal(calls.filter((call) => call.body.target_lang === "FR").length, 4);
   assert.equal(logs.some((line) => line.includes("503")), true);
   assert.equal(logs.some((line) => line.includes("test-deepl-key")), false);
 
@@ -290,9 +295,55 @@ test("deepl provider sends the target language and preserves order", async () =>
   assert.deepEqual(await direct.translate(["Hello"], "ar"), ["AR:Hello"]);
   assert.deepEqual(parseDeepLTranslations({ translations: [{ text: "Bonjour" }] }, 1), ["Bonjour"]);
   assert.equal(parseDeepLTranslations({ translations: [{ text: 1 }] }, 1), null);
+  translationRetryHooks.sleep = originalSleep;
+});
+
+test("translation retries wait about one, two, and four seconds unless Retry-After is set", () => {
+  assert.equal(translationRetryDelayMs(0, null, () => 0), 1000);
+  assert.equal(translationRetryDelayMs(1, null, () => 0), 2000);
+  assert.equal(translationRetryDelayMs(2, null, () => 0), 4000);
+  assert.equal(translationRetryDelayMs(0, "2", () => 0), 2000);
+  assert.equal(translationRetryDelayMs(0, "30", () => 0), 8000);
+});
+
+test("gemini retries a 429 and then accepts the translation", async () => {
+  const delays: number[] = [];
+  const originalSleep = translationRetryHooks.sleep;
+  const originalRandom = translationRetryHooks.random;
+  translationRetryHooks.sleep = async (ms) => {
+    delays.push(ms);
+  };
+  translationRetryHooks.random = () => 0;
+  let calls = 0;
+  const fetchImpl: typeof fetch = async (_input, init) => {
+    calls += 1;
+    if (calls <= 2) return new Response("slow", { status: calls === 1 ? 429 : 503 });
+    const body = String(init?.body);
+    const texts = JSON.parse(JSON.parse(body).contents[0].parts[0].text).texts as string[];
+    return new Response(
+      JSON.stringify({
+        candidates: [{ content: { parts: [{ text: JSON.stringify({ translations: texts.map((text) => `ok:${text}`) }) }] } }],
+      }),
+      { status: 200 },
+    );
+  };
+  try {
+    const result = await translateArticle(
+      { title: "Lebanon Recovery", excerpt: STRONG_EXCERPT, blocks: BLOCKS },
+      { env: { TRANSLATION_PROVIDER: "gemini", GEMINI_API_KEY: "test-gemini-key" }, fetchImpl },
+    );
+    assert.equal(result.status, "translated");
+    assert.equal(result.locales.fr?.title, "ok:Lebanon Recovery");
+    assert.deepEqual(delays, [1000, 2000]);
+  } finally {
+    translationRetryHooks.sleep = originalSleep;
+    translationRetryHooks.random = originalRandom;
+  }
 });
 
 test("a gemini 429 or malformed body does not throw and does not echo the key", async () => {
+  const originalSleep = translationRetryHooks.sleep;
+  translationRetryHooks.sleep = async () => undefined;
   const fetchImpl: typeof fetch = async (_input, init) => {
     const headers = init?.headers as Record<string, string>;
     if (headers["x-goog-api-key"] !== "test-gemini-key") {
@@ -313,6 +364,7 @@ test("a gemini 429 or malformed body does not throw and does not echo the key", 
   assert.deepEqual(result.locales, {});
   assert.equal(logs.join("\n").includes("test-gemini-key"), false);
   assert.match(logs.join("\n"), /429/);
+  translationRetryHooks.sleep = originalSleep;
 });
 
 test("gemini provider posts to generateContent and keeps the key out of the url", async () => {

@@ -4,11 +4,14 @@ import type { ArticleBlock } from "./articleSubmissionFormat";
 import {
   buildBlogDraftDocument,
   describeDraftResult,
+  matchAuthorId,
   readSanityWriteConfig,
   saveArticleDraft,
   slugFromTitle,
   type ArticleSanityClient,
+  type AuthorNameRow,
 } from "./articleSanityDraft";
+import { isReasonablePublishedDate, todayInNewYork } from "./publishedDate";
 import { isSafeSlug } from "./draftPreview";
 import type { TranslatedFields } from "./articleTranslation";
 
@@ -34,6 +37,7 @@ function mockClient(options?: {
   taken?: string;
   uploadError?: boolean;
   createError?: boolean;
+  authors?: AuthorNameRow[];
 }): { client: ArticleSanityClient; created: Record<string, unknown>[]; uploads: { filename: string; contentType: string; bytes: Buffer }[]; queries: string[] } {
   const created: Record<string, unknown>[] = [];
   const uploads: { filename: string; contentType: string; bytes: Buffer }[] = [];
@@ -54,9 +58,31 @@ function mockClient(options?: {
       uploads.push({ filename: image.filename, contentType: image.contentType, bytes });
       return { _id: "image-asset-1" };
     },
+    async findAuthors() {
+      return options?.authors ?? [];
+    },
   };
   return { client, created, uploads, queries };
 }
+
+test("publish dates stay inside a real calendar range", () => {
+  assert.equal(isReasonablePublishedDate("2026-12-14", new Date("2026-12-14T16:00:00.000Z")), true);
+  assert.equal(isReasonablePublishedDate("2026-02-31"), false);
+  assert.equal(isReasonablePublishedDate("1800-01-01"), false);
+  assert.equal(isReasonablePublishedDate("2026-12-14T00:00:00.000Z"), false);
+  assert.match(todayInNewYork(new Date("2026-06-01T15:04:05.000Z")), /^2026-06-01$/);
+});
+
+test("author names match exactly after case and whitespace folding", () => {
+  const authors = [
+    { _id: "b", name: "  Jane   Doe " },
+    { _id: "a", name: "jane doe" },
+    { _id: "team", name: "ALEF Team" },
+  ];
+  assert.equal(matchAuthorId(authors, "Jane Doe"), "a");
+  assert.equal(matchAuthorId(authors, "  alef   team "), "team");
+  assert.equal(matchAuthorId(authors, "Jane"), null);
+});
 
 test("slugFromTitle keeps a collision safe english slug", () => {
   assert.equal(slugFromTitle("Lebanon's Recovery Agenda"), "lebanons-recovery-agenda");
@@ -90,7 +116,9 @@ test("readSanityWriteConfig requires the write token, project, and dataset", () 
 });
 
 test("creates an unpublished multilingual draft with the uploaded image", async () => {
-  const { client, created, uploads, queries } = mockClient();
+  const { client, created, uploads, queries } = mockClient({
+    authors: [{ _id: "author-123", name: "  jane   doe " }],
+  });
   const bytes = Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     Buffer.from("image-bytes"),
@@ -102,6 +130,8 @@ test("creates an unpublished multilingual draft with the uploaded image", async 
       excerpt: "A short summary",
       blocks: BLOCKS,
       showAuthorName: true,
+      submitterName: "Jane Doe",
+      publishedAt: "2026-12-14",
       translations: { ar: fields("ar"), es: fields("es"), fr: fields("fr") },
       image: { name: "../photos/Cover Photo.PNG", type: "image/png", bytes },
     },
@@ -125,7 +155,11 @@ test("creates an unpublished multilingual draft with the uploaded image", async 
   const document = created[0] ?? {};
   assert.equal(document._type, "blog");
   assert.equal(String(document._id).startsWith("drafts."), true);
-  assert.equal(Object.hasOwn(document, "publishedAt"), false);
+  assert.equal(document.publishedAt, "2026-12-14");
+  assert.equal(Object.hasOwn(document, "seoTitle"), false);
+  assert.equal(Object.hasOwn(document, "seoDescription"), false);
+  assert.equal(Object.hasOwn(document, "keywords"), false);
+  assert.equal(Object.hasOwn(document, "authorName"), false);
   const title = document.title as Record<string, string>;
   const excerpt = document.excerpt as Record<string, string>;
   const body = document.body as Record<string, { style?: string; listItem?: string; children?: { text: string }[] }[]>;
@@ -168,6 +202,60 @@ test("uses the next slug when the english slug is already taken", async () => {
   assert.equal((created[0]?.slug as { current: string }).current, "taken-title-2");
 });
 
+test("uses a free text byline when no author document matches", async () => {
+  const { client, created } = mockClient({ authors: [{ _id: "someone", name: "Other Person" }] });
+  await saveArticleDraft(
+    {
+      id: "fixed-draft-id",
+      title: "Named Piece",
+      excerpt: "Summary",
+      blocks: BLOCKS,
+      showAuthorName: true,
+      submitterName: "  Jane   Doe ",
+      publishedAt: "2026-12-14",
+    },
+    { env: {}, client, logger: () => undefined },
+  );
+  assert.equal(Object.hasOwn(created[0] ?? {}, "author"), false);
+  assert.equal(created[0]?.authorName, "Jane Doe");
+});
+
+test("uses the ALEF Team author document when the name is hidden", async () => {
+  const { client, created } = mockClient({ authors: [{ _id: "team-1", name: " alef   team " }] });
+  await saveArticleDraft(
+    {
+      id: "fixed-draft-id",
+      title: "Quiet Piece",
+      excerpt: "Summary",
+      blocks: BLOCKS,
+      showAuthorName: false,
+      submitterName: "Jane Doe",
+      publishedAt: "2026-12-14",
+    },
+    { env: {}, client, logger: () => undefined },
+  );
+  assert.deepEqual(created[0]?.author, { _type: "reference", _ref: "team-1" });
+  assert.equal(Object.hasOwn(created[0] ?? {}, "authorName"), false);
+});
+
+test("keeps ALEF Team as text when that author document does not exist", async () => {
+  const { client, created } = mockClient();
+  await saveArticleDraft(
+    {
+      id: "fixed-draft-id",
+      title: "Quiet Piece",
+      excerpt: "Summary",
+      blocks: BLOCKS,
+      showAuthorName: false,
+      publishedAt: "not-a-date",
+    },
+    { env: {}, client, logger: () => undefined },
+  );
+  assert.equal(Object.hasOwn(created[0] ?? {}, "author"), false);
+  assert.equal(created[0]?.authorName, "ALEF Team");
+  assert.equal(Object.hasOwn(created[0] ?? {}, "publishedAt"), false);
+});
+
 test("omits the author for an anonymous submission and skips a non image", async () => {
   const { client, created, uploads } = mockClient();
   const result = await saveArticleDraft(
@@ -184,6 +272,7 @@ test("omits the author for an anonymous submission and skips a non image", async
   assert.equal(result.created, true);
   assert.equal(uploads.length, 0);
   assert.equal(Object.hasOwn(created[0] ?? {}, "author"), false);
+  assert.equal(created[0]?.authorName, "ALEF Team");
   assert.equal(Object.hasOwn(created[0] ?? {}, "mainImage"), false);
 });
 

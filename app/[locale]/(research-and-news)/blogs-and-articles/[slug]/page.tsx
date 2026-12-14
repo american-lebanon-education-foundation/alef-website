@@ -30,6 +30,14 @@ async function fetchBlogPost(query: string, slug: string, locale: string) {
     return { post, isDraft: false };
 }
 
+function formatPublishedDate(value: string, locale: string): string {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+    const date = match
+        ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+        : new Date(value);
+    return date.toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" });
+}
+
 function isAlefTeamAuthor(author?: { name?: string | null; position?: string | null; discloseName?: boolean } | null): boolean {
     if (!author) return true;
     const name = author.name?.trim().toLowerCase();
@@ -189,6 +197,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       "title": coalesce(title[$locale], title.en, title),
       slug,
       publishedAt,
+      authorName,
       mainImage,
       author->{
         "name": coalesce(name[$locale], name.en, name),
@@ -206,15 +215,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         notFound();
     }
 
-    const isAlef = isAlefTeamAuthor(post.author);
-    const authorDisplayName = isAlef
-        ? (post.author?.discloseName && post.author?.name ? post.author.name : t('alefTeam'))
-        : (post.author?.discloseName === true ? (post.author?.name || t('alefAnalysts')) : '★★★★★★');
-    const authorSubline = isAlef
-        ? (post.author?.position && !post.author.position.toLowerCase().includes('alef team')
-            ? post.author.position
-            : t('alefAnalysts'))
-        : (post.author?.position || t('alefTeam'));
+    const freeAuthorName = typeof post.authorName === "string" ? post.authorName.trim() : "";
+    const freeAuthorIsTeam = freeAuthorName.toLowerCase() === "alef team";
+    const isAlef = post.author ? isAlefTeamAuthor(post.author) : (freeAuthorName ? freeAuthorIsTeam : true);
+    const authorDisplayName = post.author
+        ? (isAlef
+            ? (post.author?.discloseName && post.author?.name ? post.author.name : t('alefTeam'))
+            : (post.author?.discloseName === true ? (post.author?.name || t('alefAnalysts')) : '★★★★★★'))
+        : (freeAuthorName || t('alefTeam'));
+    const authorSubline = post.author
+        ? (isAlef
+            ? (post.author?.position && !post.author.position.toLowerCase().includes('alef team')
+                ? post.author.position
+                : t('alefAnalysts'))
+            : (post.author?.position || t('alefTeam')))
+        : (freeAuthorName && !freeAuthorIsTeam ? "" : t('alefAnalysts'));
 
     const blogSchema = {
         "@context": "https://schema.org",
@@ -225,7 +240,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         "dateModified": post._updatedAt || post.publishedAt,
         "author": {
             "@type": isAlef ? "Organization" : "Person",
-            "name": isAlef ? "American Lebanon Education Foundation (ALEF)" : (post.author?.discloseName !== false ? (post.author?.name || "ALEF Expert") : "ALEF Expert")
+            "name": isAlef
+                ? "American Lebanon Education Foundation (ALEF)"
+                : (post.author
+                    ? (post.author?.discloseName !== false ? (post.author?.name || "ALEF Expert") : "ALEF Expert")
+                    : (freeAuthorName || "ALEF Expert"))
         },
         "publisher": {
             "@type": "Organization",
@@ -325,9 +344,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         <div>
                             <p className="font-oswald text-foreground/40 text-[10px] uppercase tracking-widest mb-1">{t('published')}</p>
                             <p className="font-oswald text-sm text-foreground/80 uppercase">
-                                {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString(locale, {
-                                    year: "numeric", month: "long", day: "numeric"
-                                }) : t('recentUpdate')}
+                                {post.publishedAt ? formatPublishedDate(String(post.publishedAt), locale) : t('recentUpdate')}
                             </p>
                         </div>
                     </div>

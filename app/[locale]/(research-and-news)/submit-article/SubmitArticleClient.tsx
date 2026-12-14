@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { submissionFailureMessage } from "@/lib/articleSubmissionFormat";
+import { todayInNewYork } from "@/lib/publishedDate";
 
 export default function SubmitArticlePage() {
     const t = useTranslations('SubmitArticlePage');
@@ -27,6 +28,7 @@ export default function SubmitArticlePage() {
         title: "",
         excerpt: "",
         content: "",
+        publishedAt: todayInNewYork(),
         showAuthorName: true
     });
     const [selectedImage, setSelectedImage] = useState<File | null>(null);
@@ -83,6 +85,10 @@ export default function SubmitArticlePage() {
             newErrors.title = t('validation.titleTooShort');
         }
 
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(formData.publishedAt)) {
+            newErrors.publishedAt = "Choose a publish date.";
+        }
+
         if (formData.excerpt.length > 2000) {
             newErrors.excerpt = "The excerpt is too long.";
         }
@@ -137,6 +143,7 @@ export default function SubmitArticlePage() {
             formDataToSend.append('title', formData.title);
             formDataToSend.append('excerpt', formData.excerpt);
             formDataToSend.append('content', formData.content);
+            formDataToSend.append('publishedAt', formData.publishedAt);
             formDataToSend.append('showAuthorName', String(formData.showAuthorName));
             formDataToSend.append('name', submitterName);
             formDataToSend.append('email', submitterEmail);
@@ -251,6 +258,30 @@ export default function SubmitArticlePage() {
                                 <p className="mt-2 text-sm text-red font-oswald flex items-center gap-2">
                                     <AlertCircle className="w-4 h-4" />
                                     {errors.title}
+                                </p>
+                            )}
+                        </div>
+
+                        {/* Publish date */}
+                        <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6 hover:border-blue/30 transition-colors">
+                            <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-3">
+                                Publish date
+                            </label>
+                            <input
+                                type="date"
+                                name="publishedAt"
+                                value={formData.publishedAt}
+                                onChange={handleChange}
+                                className={`w-full bg-blue/10 border ${errors.publishedAt ? 'border-red' : 'border-foreground/20'} rounded-xl px-4 py-3 font-oswald text-foreground focus:outline-none focus:border-blue transition-colors`}
+                            />
+                            {errors.publishedAt ? (
+                                <p className="mt-2 text-sm text-red font-oswald flex items-center gap-2">
+                                    <AlertCircle className="w-4 h-4" />
+                                    {errors.publishedAt}
+                                </p>
+                            ) : (
+                                <p className="mt-2 text-xs text-foreground/40 font-oswald">
+                                    Shown on the article. Defaults to today in New York.
                                 </p>
                             )}
                         </div>
