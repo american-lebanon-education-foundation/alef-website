@@ -41,7 +41,7 @@ export default function MediaFeed({ items, type }: MediaFeedProps) {
 
     const years = useMemo(() => {
         const uniqueYears = Array.from(new Set(items.map(item =>
-            new Date(item.publishedAt).getFullYear().toString()
+            new Date(item.publishedAt).getUTCFullYear().toString()
         ))).sort((a, b) => b.localeCompare(a));
 
         return ["All", ...uniqueYears];
@@ -49,7 +49,7 @@ export default function MediaFeed({ items, type }: MediaFeedProps) {
 
     const filteredItems = useMemo(() => {
         return items.filter(item => {
-            const itemYear = new Date(item.publishedAt).getFullYear().toString();
+            const itemYear = new Date(item.publishedAt).getUTCFullYear().toString();
             const matchesYear = filter === "All" || itemYear === filter;
             const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase());
             return matchesYear && matchesSearch;

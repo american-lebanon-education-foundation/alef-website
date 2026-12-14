@@ -35,6 +35,9 @@ export default function JoinAlefModal() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
+    // Set NEXT_PUBLIC_JOIN_MODAL_AUTOOPEN=true to restore automatic opening.
+    if (process.env.NEXT_PUBLIC_JOIN_MODAL_AUTOOPEN !== "true") return;
+
     if (initialLoadedPath === null) {
       initialLoadedPath = window.location.pathname;
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import SkeletonImage from "../CommonCom/SkeletonImage";
@@ -55,6 +55,14 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
     const [filter, setFilter] = useState("All"); // Year filter
     const [searchQuery, setSearchQuery] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
+    const [prevFilter, setPrevFilter] = useState(filter);
+    const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
+
+    if (prevFilter !== filter || prevSearchQuery !== searchQuery) {
+        setPrevFilter(filter);
+        setPrevSearchQuery(searchQuery);
+        setCurrentPage(1);
+    }
 
     // Hoist pinned blogs to top based on Sanity Studio
     const baseBlogs = useMemo(() => {
@@ -70,14 +78,14 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
     // Extract unique years for horizontal tabs
     const years = useMemo(() => {
         const uniqueYears = Array.from(new Set(baseBlogs.map(blog =>
-            blog.publishedAt ? new Date(blog.publishedAt).getFullYear().toString() : "N/A"
+            blog.publishedAt ? new Date(blog.publishedAt).getUTCFullYear().toString() : "N/A"
         ))).filter(y => y !== "N/A").sort((a, b) => b.localeCompare(a));
         return ["All", ...uniqueYears];
     }, [baseBlogs]);
 
     const filteredBlogs = useMemo(() => {
         return baseBlogs.filter(blog => {
-            const blogYear = blog.publishedAt ? new Date(blog.publishedAt).getFullYear().toString() : "N/A";
+            const blogYear = blog.publishedAt ? new Date(blog.publishedAt).getUTCFullYear().toString() : "N/A";
             const isAlef = isAlefTeamAuthor(blog.author);
             const blogAuthor = isAlef
                 ? (blog.author?.name || t('alefTeam'))
@@ -91,11 +99,6 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
             return matchesYear && matchesSearch;
         });
     }, [baseBlogs, filter, searchQuery, t]);
-
-    // Reset to page 1 when filters change
-    useEffect(() => {
-        setCurrentPage(1);
-    }, [filter, searchQuery]);
 
     // Pagination Logic
     const totalPages = Math.ceil(filteredBlogs.length / ITEMS_PER_PAGE);
@@ -242,7 +245,7 @@ export default function BlogsFeed({ initialBlogs }: BlogsFeedProps) {
 
                                     <span className="font-oswald text-xs text-white/40 tracking-wider uppercase">
                                         {blog.publishedAt && new Date(blog.publishedAt).toLocaleDateString(locale, {
-                                            year: "numeric", month: "short", day: "numeric"
+                                            year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
                                         })}
                                     </span>
                                 </div>
