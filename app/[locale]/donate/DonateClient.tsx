@@ -16,6 +16,7 @@ import {
     type DonationFrequency,
 } from "@/lib/donateConfig";
 
+// Guests can donate. Sign in is not required. The billing portal on this page is optional.
 export default function DonatePage() {
     const t = useTranslations('DonatePage');
     const [donationType, setDonationType] = useState<DonationFrequency>(getInitialDonationFrequency());

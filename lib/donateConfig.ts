@@ -24,6 +24,30 @@ export function getInitialDonationFrequency(): DonationFrequency {
     return MONTHLY_DEFAULT_ENABLED ? "monthly" : "one-time";
 }
 
+// Donor advised fund widget mount point (DAFpay or Chariot). Off unless this is the
+// exact string true. The slot stays empty: no vendor script, no account, and no copy.
+export function isDafWidgetEnabled(env: Record<string, string | undefined> = process.env): boolean {
+    return env.DAF_WIDGET_ENABLED === "true";
+}
+
+export function dafWidgetSlotProps(enabled: boolean): { id: string; "data-daf-widget": "placeholder" } | null {
+    if (!enabled) return null;
+    return { id: "daf-widget-slot", "data-daf-widget": "placeholder" };
+}
+
+// Zeffy donation form linked from the Hezbollah Accountability Act page.
+// Those links are plain URLs with an empty query string. Zeffy can prefill amount,
+// firstName, lastName, email, address, city, postalCode, and country. The public link
+// and the embed URL cannot set the giving frequency or the suggested amount buttons.
+// Set both in the Zeffy form editor for "Support the Hezbollah Accountability Initiative":
+//   1. Open the form editor. In giving frequencies, turn Monthly on.
+//   2. For Monthly, set three suggested amounts: 25, 50, and 100 USD.
+//   3. In Default options, set Default a frequency to Monthly.
+// Monthly must be turned on, or it cannot be the default.
+// Guide: https://support.zeffy.com/set-suggested-donation-amounts-and-custom-amount-options-3dnzs
+export const ZEFFY_DONATION_FORM_URL =
+    "https://www.zeffy.com/en-US/donation-form/support-the-hezbollah-accountability-act";
+
 // NEW YORK EXECUTIVE LAW SECTION 174-B DISCLOSURE.
 // Wording comes from Document 03, Part C of the 2027 compliance pack (Attorney General
 // guidance, August 2019). It stays hidden until counsel has supplied the items below and
