@@ -18,6 +18,8 @@ const BACK_IMAGE = "/home/card-back.webp";
 
 export default function HouseOfCardsPage() {
     const t = useTranslations("HouseOfCardsPage");
+    const mission = useTranslations("ChairmanMessage");
+    const footer = useTranslations("Footer");
     const containerRef = useRef<HTMLDivElement>(null);
     const gridRef = useRef<HTMLDivElement>(null);
     const [filter, setFilter] = useState(() => t("filters.all"));
@@ -156,6 +158,20 @@ export default function HouseOfCardsPage() {
                         />
                         <p className="font-oswald text-xl text-foreground/50 max-w-2xl uppercase tracking-widest leading-relaxed">
                             {t("hero.desc")}
+                        </p>
+                        {/* Same statement already used on the homepage chairman message. */}
+                        <p className="font-oswald text-base md:text-lg text-foreground/70 normal-case tracking-normal leading-relaxed max-w-3xl">
+                            {mission("p1")}
+                        </p>
+                        <p className="font-oswald text-sm text-foreground/70 normal-case tracking-normal">
+                            <a
+                                href="/footerDocuments/Legal Notice and Disclaimer.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline underline-offset-2 hover:text-red"
+                            >
+                                {footer("legal2")}
+                            </a>
                         </p>
                     </div>
 
