@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -13,11 +12,6 @@ interface ArchiveItem {
 }
 
 const archiveItems: ArchiveItem[] = [
-    {
-        id: "hezbollahAccountability",
-        url: "https://docs.google.com/document/d/e/2PACX-1vS5f00Bza5q1dniXTU6VsUr61FZ0oMGjcOnTUQoKGWZXEYrkLjKbnkJER0qleXYIA/pub",
-        highlight: true
-    },
     {
         id: "res1559",
         url: "https://share.google/ByXPi7Vm2E4PcBYWF"
@@ -45,10 +39,6 @@ const archiveItems: ArchiveItem[] = [
     {
         id: "noHezbollahAct",
         url: "https://www.curtis.senate.gov/press-releases/curtis-rosen-introduce-bill-to-counter-hezbollahs-influence-in-latin-america/"
-    },
-    {
-        id: "charlesMalik",
-        url: "https://share.google/P1g2gs6pLw9EYt9gF"
     },
     {
         id: "cfrLebanon",
@@ -82,7 +72,7 @@ export default function ArchivesPage() {
                     {archiveItems.map((item, index) => {
                         const titleKey = `items.${item.id}.title`;
                         const descKey = `items.${item.id}.description`;
-                        const hasDesc = ["hezbollahAccountability", "hr533", "resolution7311", "noHezbollahAct", "cfrLebanon", "randHezbollah"].includes(item.id);
+                        const hasDesc = ["hr533", "resolution7311", "noHezbollahAct", "cfrLebanon", "randHezbollah"].includes(item.id);
 
                         return (
                             <Link
