@@ -24,15 +24,41 @@ export function getInitialDonationFrequency(): DonationFrequency {
     return MONTHLY_DEFAULT_ENABLED ? "monthly" : "one-time";
 }
 
-// Donor advised fund widget mount point (DAFpay or Chariot). Off unless this is the
-// exact string true. The slot stays empty: no vendor script, no account, and no copy.
+// Donor advised fund slot. Off unless DAF_WIDGET_ENABLED is the exact string true.
+// The public DAF Direct guide shows a settings string that is issued only after
+// registration, so this slot uses the documented Fidelity Charitable link and
+// puts the organization EIN in Npo_Id. Amount and designation stay unset.
+// Guide: https://www.dafdirect.org/popups/DAF-Direct-User-Guide.pdf
+export const DAF_DIRECT_LOGO_URL = "https://www.dafdirect.org/ddirect/images/logo-DAF-direct2.jpg";
+export const DAF_DIRECT_LOGO_ALT = "Logo DAF Direct";
+
 export function isDafWidgetEnabled(env: Record<string, string | undefined> = process.env): boolean {
     return env.DAF_WIDGET_ENABLED === "true";
 }
 
-export function dafWidgetSlotProps(enabled: boolean): { id: string; "data-daf-widget": "placeholder" } | null {
+export function dafDirectGrantUrl(ein: string = ORG_EIN): string {
+    const npoId = ein.replace(/\D/g, "");
+    const url = new URL("https://charitablegift.fidelity.com/cgfweb/CGFLogon.cgfdo");
+    url.searchParams.set("Npo_Id", npoId);
+    url.searchParams.set("Device_Type", "Widget");
+    url.searchParams.set("App_Id", "MDNR");
+    url.searchParams.set("source", "widget");
+    return url.toString();
+}
+
+export function dafWidgetSlotProps(enabled: boolean): {
+    id: string;
+    href: string;
+    logoUrl: string;
+    logoAlt: string;
+} | null {
     if (!enabled) return null;
-    return { id: "daf-widget-slot", "data-daf-widget": "placeholder" };
+    return {
+        id: "daf-widget-slot",
+        href: dafDirectGrantUrl(),
+        logoUrl: DAF_DIRECT_LOGO_URL,
+        logoAlt: DAF_DIRECT_LOGO_ALT,
+    };
 }
 
 // Zeffy donation form linked from the Hezbollah Accountability Act page.

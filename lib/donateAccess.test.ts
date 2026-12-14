@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
     ZEFFY_DONATION_FORM_URL,
+    dafDirectGrantUrl,
     dafWidgetSlotProps,
     isDafWidgetEnabled,
 } from "./donateConfig";
@@ -25,12 +26,27 @@ test("donor advised fund slot stays off unless the flag is exactly true", () => 
     assert.equal(isDafWidgetEnabled({ DAF_WIDGET_ENABLED: "true" }), true);
 });
 
-test("enabled donor advised fund slot has no visible text", () => {
+test("enabled donor advised fund slot is the documented link and stays empty when off", () => {
     assert.equal(dafWidgetSlotProps(false), null);
+    const href = dafDirectGrantUrl();
+    const parsed = new URL(href);
+    assert.equal(parsed.origin + parsed.pathname, "https://charitablegift.fidelity.com/cgfweb/CGFLogon.cgfdo");
+    assert.equal(parsed.searchParams.get("Npo_Id"), "413957218");
+    assert.equal(parsed.searchParams.get("Device_Type"), "Widget");
+    assert.equal(parsed.searchParams.get("App_Id"), "MDNR");
+    assert.equal(parsed.searchParams.get("source"), "widget");
+    assert.equal(parsed.searchParams.get("Grnt_amnt"), null);
+    assert.equal(parsed.searchParams.get("Grnt_Amnt"), null);
+    assert.equal(parsed.searchParams.get("Grnt_Dsg_Txt"), null);
+    assert.equal(parsed.searchParams.get("ddtoken"), null);
     const props = dafWidgetSlotProps(true);
-    assert.deepEqual(props, { id: "daf-widget-slot", "data-daf-widget": "placeholder" });
+    assert.equal(props?.id, "daf-widget-slot");
+    assert.equal(props?.href, href);
+    assert.equal(props?.logoAlt, "Logo DAF Direct");
     const slot = read("app/[locale]/donate/DafWidgetSlot.tsx");
     assert.equal(slot.includes("useTranslations"), false);
+    assert.equal(slot.includes("next/script"), false);
+    assert.equal(slot.includes("dafdirect4.js"), false);
     assert.doesNotMatch(slot, /wire|brokerage|stock|Chariot|DAFpay|sign up|Sign up/i);
 });
 
