@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
+import { HIDE_EVENTS_AND_TESTIMONIALS } from "@/lib/navVisibility";
 import EventsClient from "./EventsClient";
 
 const PAGE_PATH = "/events";
@@ -10,7 +11,9 @@ type PageProps = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  return buildPageMetadata(locale, PAGE_PATH);
+  const metadata = await buildPageMetadata(locale, PAGE_PATH);
+  if (!HIDE_EVENTS_AND_TESTIMONIALS) return metadata;
+  return { ...metadata, robots: { index: false, follow: false } };
 }
 
 export default async function EventsPage({ params }: PageProps) {
