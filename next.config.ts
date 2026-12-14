@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Temporary so the short address can change later without a cached permanent redirect.
+      { source: '/about', destination: '/alef-profile', permanent: false },
+      { source: '/:locale(en|ar|es|fr)/about', destination: '/:locale/alef-profile', permanent: false },
       // Old duplicate route. Consolidate on /fallen-martyrs with a permanent redirect.
       { source: '/assassinated-leaders', destination: '/fallen-martyrs', permanent: true },
       { source: '/:locale(ar|es|fr)/assassinated-leaders', destination: '/:locale/fallen-martyrs', permanent: true },

@@ -1,9 +1,16 @@
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import { Link } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ShieldAlert, Gavel, Radio, Mic2, ShieldCheck, TrendingUp, AlarmClock, Quote, BookOpen, GraduationCap, Users, HeartHandshake, Building2, Scale } from "lucide-react";
+// English only. Other languages keep the existing page until a native translation exists.
+const ABOUT_HEADING = "About ALEF";
+const ABOUT_BODY =
+    "The American Lebanon Education Foundation (ALEF) is a global initiative of professionals, activists, and leaders united by a shared vision of a free, sovereign, and prosperous Lebanon. We are an independent, non-partisan 501(c)(3) nonprofit based at 445 Park Avenue, New York, NY 10022. Our work includes policy research and reports, public briefings, diaspora outreach, educational forums, the Hezbollah Accountability Initiative, and the Alef Youth Sovereignty Academy campaign.";
+
 export default function AlefProfilePage() {
     const t = useTranslations('AlefProfilePage');
+    const locale = useLocale();
+    const isEnglish = locale === "en";
 
     const supportTiers = [
         { icon: <Gavel className="w-6 h-6 md:w-8 md:h-8" />, title: t('support.tiers.0.title'), desc: t('support.tiers.0.desc') },
@@ -18,6 +25,18 @@ export default function AlefProfilePage() {
 
                 {/* --- Header Section (Full Message) --- */}
                 <div className="space-y-8 md:space-y-12 text-center md:text-left">
+                    {isEnglish && (
+                        <div className="text-center space-y-4 md:space-y-6 max-w-4xl mx-auto">
+                            <AnimatedTitle
+                                as="h1"
+                                text={ABOUT_HEADING}
+                                className="text-4xl md:text-7xl lg:text-8xl font-bold font-bebas text-foreground uppercase leading-none"
+                            />
+                            <p className="font-oswald text-base md:text-xl text-foreground/70 leading-relaxed text-left md:text-center">
+                                {ABOUT_BODY}
+                            </p>
+                        </div>
+                    )}
                     <div className="text-center space-y-4 md:space-y-6">
                         <div className="flex items-center justify-center gap-3">
                             <span className="w-1.5 h-1.5 md:w-2 md:h-2 bg-red rounded-full animate-pulse"></span>
@@ -26,7 +45,7 @@ export default function AlefProfilePage() {
                         </div>
 
                         <AnimatedTitle
-                            as="h1"
+                            as={isEnglish ? "h2" : "h1"}
                             text={t('header.title')}
                             className="text-4xl md:text-7xl lg:text-8xl font-bold font-bebas text-foreground uppercase leading-none"
                         />
