@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import Stripe from 'stripe';
+import * as admin from 'firebase-admin';
 import { db } from '@/lib/firebaseAdmin';
 import { createPortalGrant, portalGrantSecret } from '@/lib/portalGrant';
 import {
@@ -9,12 +10,25 @@ import {
     generatePortalCode,
     portalVerificationDocId,
     readCodeRecord,
+    type CodeRecord,
     type PortalDecision,
 } from '@/lib/portalVerification';
 import { PUBLIC_SERVER_ERROR } from '@/lib/publicError';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+
+function storedCodeRecord(record: CodeRecord) {
+    return {
+        codeHash: record.codeHash,
+        attempts: record.attempts,
+        lastSentAt: record.lastSentAt,
+        expiresAt: admin.firestore.Timestamp.fromMillis(record.expiresAt),
+        lockedUntil: typeof record.lockedUntil === 'number'
+            ? admin.firestore.Timestamp.fromMillis(record.lockedUntil)
+            : null,
+    };
+}
 
 async function donorHasStripeCustomer(email: string): Promise<boolean> {
     const customers = await stripe.customers.list({ email, limit: 1 });
@@ -84,7 +98,7 @@ export async function POST(req: Request) {
                 ? decidePortalSend({ now, isDonor: donor, existing, secret, nextCode })
                 : decidePortalVerify({ now, existing, secret, submittedCode: code });
             if (next.remove) tx.delete(ref);
-            else if (next.write) tx.set(ref, next.write);
+            else if (next.write) tx.set(ref, storedCodeRecord(next.write));
             return next;
         });
 

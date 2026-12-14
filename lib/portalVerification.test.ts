@@ -9,6 +9,7 @@ import {
   decidePortalVerify,
   generatePortalCode,
   hashPortalCode,
+  readCodeRecord,
   type CodeRecord,
 } from "./portalVerification";
 
@@ -111,14 +112,18 @@ test("verify enforces expiry and attempt count and does not reveal a missing cod
     assert.ok(result.write);
     current = result.write;
   }
+  assert.equal(current.attempts, 5);
+  assert.equal(current.lockedUntil, record.expiresAt);
   const blocked = decidePortalVerify({
     now: NOW,
     existing: current,
     secret: SECRET,
     submittedCode: "123456",
   });
-  assert.equal(blocked.status, 429);
-  assert.equal(blocked.remove, true);
+  assert.equal(blocked.status, 400);
+  assert.deepEqual(blocked.body, INVALID_CODE_BODY);
+  assert.equal(blocked.remove, false);
+  assert.equal(blocked.write, null);
 
   const success = decidePortalVerify({
     now: NOW,
@@ -129,4 +134,111 @@ test("verify enforces expiry and attempt count and does not reveal a missing cod
   assert.equal(success.status, 200);
   assert.equal(success.remove, true);
   assert.deepEqual(success.body, { verified: true });
+});
+
+test("a locked record stays locked across a send and does not email a new code", () => {
+  const locked: CodeRecord = {
+    codeHash: hashPortalCode("123456", SECRET),
+    expiresAt: NOW + 10 * 60 * 1000,
+    attempts: 5,
+    lastSentAt: NOW - 5 * 60 * 1000,
+    lockedUntil: NOW + 10 * 60 * 1000,
+  };
+  const send = decidePortalSend({
+    now: NOW,
+    isDonor: true,
+    existing: locked,
+    secret: SECRET,
+    nextCode: "654321",
+  });
+  assert.equal(send.status, 200);
+  assert.deepEqual(send.body, CODE_SENT_BODY);
+  assert.equal(send.deliverCode, null);
+  assert.equal(send.write, null);
+  assert.equal(send.remove, false);
+
+  const recentSend = decidePortalSend({
+    now: NOW,
+    isDonor: true,
+    existing: { ...locked, lastSentAt: NOW - 10_000 },
+    secret: SECRET,
+    nextCode: "654321",
+  });
+  assert.equal(recentSend.status, 200);
+  assert.equal(recentSend.deliverCode, null);
+  assert.equal(recentSend.write, null);
+
+  const guess = decidePortalVerify({
+    now: NOW,
+    existing: locked,
+    secret: SECRET,
+    submittedCode: "123456",
+  });
+  assert.equal(guess.status, 400);
+  assert.deepEqual(guess.body, INVALID_CODE_BODY);
+  assert.equal(guess.remove, false);
+  assert.equal(guess.write, null);
+});
+
+test("a send stays limited to one per minute after the lock ends", () => {
+  const cooledLock: CodeRecord = {
+    codeHash: hashPortalCode("123456", SECRET),
+    expiresAt: NOW + 10 * 60 * 1000,
+    attempts: 5,
+    lastSentAt: NOW - 30_000,
+    lockedUntil: NOW - 1_000,
+  };
+  const blocked = decidePortalSend({
+    now: NOW,
+    isDonor: true,
+    existing: cooledLock,
+    secret: SECRET,
+    nextCode: "654321",
+  });
+  assert.equal(blocked.status, 429);
+  assert.deepEqual(blocked.body, WAIT_BODY);
+  assert.equal(blocked.deliverCode, null);
+  assert.equal(blocked.write, null);
+
+  const allowed = decidePortalSend({
+    now: NOW,
+    isDonor: true,
+    existing: { ...cooledLock, lastSentAt: NOW - 60_000 },
+    secret: SECRET,
+    nextCode: "654321",
+  });
+  assert.equal(allowed.status, 200);
+  assert.equal(allowed.deliverCode, "654321");
+  assert.equal(allowed.write?.attempts, 0);
+  assert.equal(allowed.write?.lockedUntil, null);
+  assert.ok(allowed.write && allowed.write.expiresAt > NOW);
+});
+
+test("stored records keep expiresAt for donors and non donors", () => {
+  const donor = decidePortalSend({
+    now: NOW,
+    isDonor: true,
+    existing: null,
+    secret: SECRET,
+    nextCode: "123456",
+  });
+  const stranger = decidePortalSend({
+    now: NOW,
+    isDonor: false,
+    existing: null,
+    secret: SECRET,
+    nextCode: "123456",
+  });
+  assert.equal(donor.write?.expiresAt, NOW + 10 * 60 * 1000);
+  assert.equal(stranger.write?.expiresAt, NOW + 10 * 60 * 1000);
+
+  const parsed = readCodeRecord({
+    codeHash: null,
+    expiresAt: { toMillis: () => NOW + 1000 },
+    attempts: 0,
+    lastSentAt: NOW,
+    lockedUntil: { toMillis: () => NOW + 1000 },
+  });
+  assert.equal(parsed?.expiresAt, NOW + 1000);
+  assert.equal(parsed?.lockedUntil, NOW + 1000);
 });
