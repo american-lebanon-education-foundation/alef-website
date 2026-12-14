@@ -3,11 +3,12 @@
 import React, { useState, FormEvent } from 'react';
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import { Send, CalendarDays } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { sendGAEvent } from '@next/third-parties/google';
 
 export default function ContactPage() {
     const t = useTranslations('ContactPage');
+    const locale = useLocale();
 
     const [formData, setFormData] = useState({
         name: '',
@@ -81,6 +82,20 @@ export default function ContactPage() {
                         <p className="font-oswald text-lg md:text-xl text-foreground/60 max-w-2xl mx-auto leading-relaxed">
                             {t('description')}
                         </p>
+                        {/* English only. Other languages keep the existing page until a native translation exists. */}
+                        {locale === "en" && (
+                            <p className="font-oswald text-lg md:text-xl text-foreground/60 max-w-2xl mx-auto leading-relaxed mt-8">
+                                Contact ALEF. American Lebanon Education Foundation, 445 Park Avenue, New York, NY 10022. Email{" "}
+                                <a href="mailto:contact@usalef.org" className="text-foreground underline underline-offset-2 hover:text-red">
+                                    contact@usalef.org
+                                </a>
+                                . Phone{" "}
+                                <a href="tel:+12129702533" dir="ltr" className="text-foreground underline underline-offset-2 hover:text-red">
+                                    +1 (212) 970-ALEF
+                                </a>
+                                . Use the form for general questions, media requests, partnership opportunities, volunteering, or donation support.
+                            </p>
+                        )}
                     </div>
 
                     {/* Main Content Centered */}
