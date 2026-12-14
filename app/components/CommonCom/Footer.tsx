@@ -4,6 +4,7 @@ import { Link } from "@/i18n/routing";
 import SkeletonImage from "./SkeletonImage";
 import { Mail, Phone, MapPin, Facebook, Linkedin, Instagram, Youtube } from "lucide-react";
 import { LEGAL_PAGES_LIVE } from "@/lib/legalContent";
+import { isNavItemHidden } from "@/lib/navVisibility";
 
 // Replaces the broken generic TikTok About page link. DRAFT FOR ZIAD'S APPROVAL: confirm this
 // is the account ALEF owns before merging. If it is not, remove the TikTok button instead.
@@ -96,7 +97,9 @@ export default function Footer() {
                             <li><NavLink href="/house-of-cards">{tMenu('houseOfCards')}</NavLink></li>
                             <li><NavLink href="/archives">{tMenu('archives')}</NavLink></li>
                             <li><NavLink href="/podcasts">{tMenu('podcasts')}</NavLink></li>
-                            <li><NavLink href="/events">{tMenu('events')}</NavLink></li>
+                            {!isNavItemHidden("/events") && (
+                                <li><NavLink href="/events">{tMenu('events')}</NavLink></li>
+                            )}
                         </ul>
                     </div>
 

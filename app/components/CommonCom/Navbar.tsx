@@ -13,6 +13,7 @@ import { usePathname, useRouter, Link } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 import { sendGAEvent } from '@next/third-parties/google';
 import Image from "next/image";
+import { isNavItemHidden } from "@/lib/navVisibility";
 
 const NavbarUserButton = dynamic(() => import("./NavbarUserButton"), {
     ssr: false,
@@ -153,7 +154,11 @@ export default function Navbar() {
                 { label: t('menu.faq'), href: "/faq" } 
             ]
         }
-    ];
+    ].map((link) =>
+        "dropdown" in link && link.dropdown
+            ? { ...link, dropdown: link.dropdown.filter((item) => !isNavItemHidden(item.href)) }
+            : link
+    );
 
     const languages = [
         { name: "English", code: "en" },
