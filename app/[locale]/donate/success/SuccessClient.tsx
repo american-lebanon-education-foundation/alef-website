@@ -3,8 +3,9 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useRouter, Link } from '@/i18n/routing';
 import { sendGAEvent } from '@next/third-parties/google';
+import { DONATE_MONTHLY_COPY } from "@/lib/donateMonthlyCopy";
 
-export default function SuccessPage() {
+export default function SuccessPage({ showStagedCopy = false }: { showStagedCopy?: boolean }) {
     const searchParams = useSearchParams();
     const sessionId = searchParams.get('session_id');
     const router = useRouter();
@@ -121,6 +122,14 @@ export default function SuccessPage() {
                     <p className="text-foreground/70 font-light leading-relaxed">
                         A receipt has been sent to your email address. Your support is vital to our mission for a sovereign Lebanon.
                     </p>
+
+                    {showStagedCopy ? (
+                        <div className="space-y-3 text-left">
+                            <p className="font-oswald text-sm text-foreground/70 leading-relaxed">{DONATE_MONTHLY_COPY.S72}</p>
+                            <p className="font-oswald text-sm text-foreground/70 leading-relaxed">{DONATE_MONTHLY_COPY.S73}</p>
+                            <p className="font-oswald text-sm text-foreground/70 leading-relaxed">{DONATE_MONTHLY_COPY.S74}</p>
+                        </div>
+                    ) : null}
 
                     <div className="pt-4">
                         <Link 
