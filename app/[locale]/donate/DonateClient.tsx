@@ -7,6 +7,7 @@ import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 import { CreditCard, Loader2, Mail, ChevronRight, ShieldCheck, ArrowLeft, Heart, SearchX } from "lucide-react";
 import { sendGAEvent } from '@next/third-parties/google';
+import { trackCheckoutStart, whenBeginCheckoutSettled } from "@/lib/analytics";
 import DonateTrustBlock from "@/app/components/CommonCom/DonateTrustBlock";
 import NyCharityDisclosure from "@/app/components/CommonCom/NyCharityDisclosure";
 import {
@@ -48,9 +49,8 @@ export default function DonatePage() {
     const processPayment = async (amount: number) => {
         setIsLoading(true);
 
-        sendGAEvent('event', 'begin_checkout', {
+        trackCheckoutStart({
             value: amount,
-            currency: 'USD',
             items: [{
                 item_id: `donation_${donationType}`,
                 item_name: `Donation - ${donationType}`,
@@ -78,7 +78,10 @@ export default function DonatePage() {
                 return;
             }
 
-            if (url) window.location.href = url;
+            if (url) {
+                await whenBeginCheckoutSettled();
+                window.location.href = url;
+            }
 
         } catch (error) {
             console.error("Network error:", error);
