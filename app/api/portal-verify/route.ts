@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import Stripe from 'stripe';
+import { createPortalGrant, portalGrantSecret } from '@/lib/portalGrant';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -143,15 +144,27 @@ export async function POST(req: Request) {
                 );
             }
 
-            // Code is valid - clean up and return success
+            // Code is valid. The grant is the only proof create-portal-session accepts.
             verificationCodes.delete(normalizedEmail);
-            return NextResponse.json({ verified: true });
+            const secret = portalGrantSecret();
+            if (!secret) {
+                console.error('Portal grant secret is not configured');
+                return NextResponse.json({ error: 'Server misconfigured' }, { status: 500 });
+            }
+            return NextResponse.json(
+                {
+                    verified: true,
+                    portalGrant: createPortalGrant(normalizedEmail, secret),
+                },
+                { headers: { 'Cache-Control': 'no-store' } },
+            );
         }
 
         return NextResponse.json({ error: 'Invalid action.' }, { status: 400 });
 
-    } catch (err: any) {
+    } catch (err: unknown) {
         console.error('Portal verify error:', err);
-        return NextResponse.json({ error: err.message }, { status: 500 });
+        const message = err instanceof Error ? err.message : 'Portal verify error';
+        return NextResponse.json({ error: message }, { status: 500 });
     }
 }

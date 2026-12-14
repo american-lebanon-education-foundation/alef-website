@@ -230,12 +230,18 @@ export default function ProfilePage() {
             return;
         }
 
+        if (!user) return;
+
         setPortalLoading(true);
         try {
+            const idToken = await user.getIdToken();
             const res = await fetch('/api/create-portal-session', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId: user?.uid }),
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${idToken}`,
+                },
+                body: JSON.stringify({}),
             });
 
             const data = await res.json();

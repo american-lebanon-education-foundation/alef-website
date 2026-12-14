@@ -25,13 +25,20 @@ export default function LoginPage() {
     const [error, setError] = useState<string | null>(null);
 
     // Link any anonymous donations to the newly authenticated user
-    const linkAnonymousDonations = async (uid: string, email: string) => {
+    const linkAnonymousDonations = async (account: { getIdToken: () => Promise<string> }) => {
         try {
-            await fetch('/api/link-donations', {
+            const idToken = await account.getIdToken();
+            const res = await fetch('/api/link-donations', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId: uid, userEmail: email }),
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${idToken}`,
+                },
+                body: JSON.stringify({}),
             });
+            if (!res.ok) {
+                console.error('Failed to link donations');
+            }
         } catch (err) {
             console.error('Failed to link donations:', err);
         }
@@ -44,7 +51,7 @@ export default function LoginPage() {
         try {
             const result = await signInWithPopup(auth, provider);
             if (result.user.email) {
-                await linkAnonymousDonations(result.user.uid, result.user.email);
+                await linkAnonymousDonations(result.user);
             }
             router.push("/");
         } catch (err) {
@@ -73,7 +80,7 @@ export default function LoginPage() {
                 await updateProfile(result.user, { displayName: defaultName, photoURL: defaultPhotoURL });
             }
             if (result.user.email) {
-                await linkAnonymousDonations(result.user.uid, result.user.email);
+                await linkAnonymousDonations(result.user);
             }
             router.push("/");
         } catch (err: any) {
