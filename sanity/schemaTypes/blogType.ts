@@ -48,7 +48,7 @@ export const blogType = defineType({
         defineField({
           name: 'alt',
           type: 'string',
-          title: 'Alternative text',
+          title: 'Alt text',
           description: 'Short description of the image for screen readers and search engines.',
         }),
       ],
