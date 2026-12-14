@@ -15,6 +15,7 @@ import {
     ChevronRight,
 } from "lucide-react";
 import Link from "next/link";
+import { isNavItemHidden } from "@/lib/navVisibility";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -399,6 +400,7 @@ export default function ChildrenOfHezbollahEventPage() {
             </div>
 
             {/* ── BACK BUTTON ── */}
+            {!isNavItemHidden("/events") && (
             <div className="flex justify-center mt-4">
                 <Link href="/events">
                     <button className="group relative bg-transparent border border-foreground/70 text-foreground px-12 py-4 text-sm font-bold tracking-[0.2em] uppercase font-oswald overflow-hidden transition-all hover:border-foreground/50 isolate cursor-pointer">
@@ -409,6 +411,7 @@ export default function ChildrenOfHezbollahEventPage() {
                     </button>
                 </Link>
             </div>
+            )}
 
             {/* ── IMAGE LIGHTBOX MODAL ── */}
             {selectedImage && (
