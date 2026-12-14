@@ -12,6 +12,7 @@ export type FirebaseCaller = {
   guest: false;
   uid: string;
   email: string | null;
+  unverifiedEmail: boolean;
 };
 
 export type GuestCaller = {
@@ -19,11 +20,12 @@ export type GuestCaller = {
   guest: true;
   uid: null;
   email: string;
+  unverifiedEmail: false;
 };
 
 export type PortalCaller = FirebaseCaller | GuestCaller;
 
-export type IdTokenClaims = { uid?: string; email?: string };
+export type IdTokenClaims = { uid?: string; email?: string; email_verified?: boolean };
 
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
@@ -79,10 +81,11 @@ export function requestedDonorConflicts(
   );
 }
 
-function tokenEmail(email: string | undefined): string | null {
-  if (!email) return null;
-  const normalized = normalizeEmail(email);
-  return normalized.length > 0 ? normalized : null;
+export function verifiedTokenEmail(claims: IdTokenClaims): { email: string | null; unverifiedEmail: boolean } {
+  const normalized = claims.email ? normalizeEmail(claims.email) : "";
+  if (!normalized) return { email: null, unverifiedEmail: false };
+  if (claims.email_verified === true) return { email: normalized, unverifiedEmail: false };
+  return { email: null, unverifiedEmail: true };
 }
 
 async function firebaseCallerFromToken(
@@ -105,16 +108,24 @@ async function firebaseCallerFromToken(
     return { ok: false, status: 401, error: AUTH_INVALID };
   }
 
+  const emailState = verifiedTokenEmail(claims);
   const caller = {
     uid: claims.uid,
-    email: tokenEmail(claims.email),
+    email: emailState.email,
+    unverifiedEmail: emailState.unverifiedEmail,
   };
 
   if (requestedDonorConflicts(caller, body)) {
     return { ok: false, status: 403, error: AUTH_FORBIDDEN };
   }
 
-  return { ok: true, guest: false, uid: caller.uid, email: caller.email };
+  return {
+    ok: true,
+    guest: false,
+    uid: caller.uid,
+    email: caller.email,
+    unverifiedEmail: caller.unverifiedEmail,
+  };
 }
 
 export async function requireFirebaseUser(options: {
@@ -173,7 +184,7 @@ export async function requirePortalCaller(options: {
     return { ok: false, status: 403, error: AUTH_FORBIDDEN };
   }
 
-  return { ok: true, guest: true, uid: null, email };
+  return { ok: true, guest: true, uid: null, email, unverifiedEmail: false };
 }
 
 export type CheckoutCaller =

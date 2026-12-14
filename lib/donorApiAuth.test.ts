@@ -9,14 +9,20 @@ import {
   type IdTokenClaims,
 } from "./donorAuth";
 import { linkDonationsResponse, planDonationLink, type StoredDonation } from "./linkDonations";
-import { createPortalGrant, portalGrantSecretFrom, readPortalGrant } from "./portalGrant";
+import { createPortalGrant, portalGrantSecretFrom, readPortalGrant, selectPortalGrantSecret } from "./portalGrant";
 
 const SECRET = "test-grant-secret";
 const ORIGIN = "https://usalef.org";
 
 function claimsFor(token: string): IdTokenClaims {
-  if (token === "token-donor") return { uid: "user-1", email: "Donor@Example.com" };
+  if (token === "token-donor") {
+    return { uid: "user-1", email: "Donor@Example.com", email_verified: true };
+  }
   if (token === "token-no-email") return { uid: "user-2" };
+  if (token === "token-unverified") {
+    return { uid: "user-3", email: "donor@example.com", email_verified: false };
+  }
+  if (token === "token-missing-verified-flag") return { uid: "user-4", email: "donor@example.com" };
   if (token === "token-empty") return { uid: "" };
   throw new Error("invalid token");
 }
@@ -32,6 +38,13 @@ test("portal grant secret trims the firebase private key and rejects blanks", ()
   assert.equal(portalGrantSecretFrom(""), null);
   assert.equal(portalGrantSecretFrom("   "), null);
   assert.equal(portalGrantSecretFrom("line1\\nline2"), "line1\nline2");
+});
+
+test("portal grant secret prefers PORTAL_GRANT_SECRET and falls back only when it is unset", () => {
+  assert.equal(selectPortalGrantSecret("dedicated-secret", "fallback-secret"), "dedicated-secret");
+  assert.equal(selectPortalGrantSecret("  ", "fallback-secret"), "fallback-secret");
+  assert.equal(selectPortalGrantSecret(undefined, "fallback-secret"), "fallback-secret");
+  assert.equal(selectPortalGrantSecret(undefined, undefined), null);
 });
 
 test("portal grant round trip keeps the normalized email and rejects tampering", () => {
@@ -267,6 +280,78 @@ test("create portal session success for a guest uses the grant email", async () 
   assert.equal(userLookup, false);
 });
 
+test("create portal session refuses email matching when the token email is not verified", async () => {
+  for (const token of ["token-unverified", "token-missing-verified-flag"]) {
+    let emailLookups = 0;
+    const result = await createPortalSessionResponse({
+      authorization: `Bearer ${token}`,
+      portalGrant: null,
+      origin: ORIGIN,
+      body: {},
+      verifyIdToken: async (value) => claimsFor(value),
+      readGuestGrant: () => null,
+      getUserStripeCustomerId: async () => null,
+      findStripeCustomerIdByEmail: async () => {
+        emailLookups += 1;
+        return "cus_should_not_load";
+      },
+      stripeCustomerOwnedByOtherUser: unused<boolean>("stripeCustomerOwnedByOtherUser"),
+      createBillingPortalUrl: unused<string>("createBillingPortalUrl"),
+    });
+    assert.equal(result.status, 403);
+    assert.deepEqual(result.body, { error: AUTH_FORBIDDEN });
+    assert.equal(emailLookups, 0);
+  }
+});
+
+test("create portal session can use the uid customer when the email is not verified", async () => {
+  let emailLookups = 0;
+  const result = await createPortalSessionResponse({
+    authorization: "Bearer token-unverified",
+    portalGrant: null,
+    origin: ORIGIN,
+    body: {},
+    verifyIdToken: async (token) => claimsFor(token),
+    readGuestGrant: () => null,
+    getUserStripeCustomerId: async (uid) => {
+      assert.equal(uid, "user-3");
+      return "cus_on_account";
+    },
+    findStripeCustomerIdByEmail: async () => {
+      emailLookups += 1;
+      return "cus_by_email";
+    },
+    stripeCustomerOwnedByOtherUser: async () => false,
+    createBillingPortalUrl: async (customerId) => {
+      assert.equal(customerId, "cus_on_account");
+      return "https://billing.stripe.com/p/session_uid";
+    },
+  });
+  assert.equal(result.status, 200);
+  assert.equal(emailLookups, 0);
+});
+
+test("create portal session ignores an untrusted origin", async () => {
+  const result = await createPortalSessionResponse({
+    authorization: "Bearer token-donor",
+    portalGrant: null,
+    origin: "https://evil.example",
+    body: {},
+    siteEnv: { siteUrl: "https://www.usalef.org", vercelHosts: [] },
+    verifyIdToken: async (token) => claimsFor(token),
+    readGuestGrant: () => null,
+    getUserStripeCustomerId: async () => "cus_donor",
+    findStripeCustomerIdByEmail: unused<string | null>("findStripeCustomerIdByEmail"),
+    stripeCustomerOwnedByOtherUser: async () => false,
+    createBillingPortalUrl: async (customerId, returnUrl) => {
+      assert.equal(customerId, "cus_donor");
+      assert.equal(returnUrl, "https://www.usalef.org/profile");
+      return "https://billing.stripe.com/p/session_origin";
+    },
+  });
+  assert.equal(result.status, 200);
+});
+
 test("create portal session keeps the not found message when the donor has no customer", async () => {
   const result = await createPortalSessionResponse({
     authorization: "Bearer token-no-email",
@@ -314,6 +399,25 @@ test("link donations returns 401 when the firebase token is missing or invalid",
   assert.equal(invalid.status, 401);
   assert.deepEqual(invalid.body, { error: AUTH_INVALID });
   assert.equal(lookups, 0);
+});
+
+test("link donations returns 403 and does not search by an unverified email", async () => {
+  for (const token of ["token-unverified", "token-missing-verified-flag"]) {
+    let lookups = 0;
+    const result = await linkDonationsResponse({
+      authorization: `Bearer ${token}`,
+      body: {},
+      verifyIdToken: async (value) => claimsFor(value),
+      findAnonymousDonations: async () => {
+        lookups += 1;
+        return [];
+      },
+    });
+    assert.equal(result.status, 403);
+    assert.deepEqual(result.body, { error: AUTH_FORBIDDEN });
+    assert.equal(result.plan, null);
+    assert.equal(lookups, 0);
+  }
 });
 
 test("link donations returns 403 when the body asks for another donor", async () => {
@@ -492,6 +596,27 @@ test("checkout success attributes the session to the firebase token only", async
 
   assert.equal(result.status, 200);
   assert.deepEqual(result.body, { url: "https://checkout.stripe.com/c/pay_donor" });
+});
+
+test("checkout does not attach an unverified token email", async () => {
+  const result = await createCheckoutResponse({
+    authorization: "Bearer token-unverified",
+    origin: "https://evil.example",
+    body: { amount: 20, donationType: "one-time" },
+    siteEnv: { siteUrl: "https://www.usalef.org", vercelHosts: ["alef-preview.vercel.app"] },
+    verifyIdToken: async (token) => claimsFor(token),
+    getUserStripeCustomerId: async (uid) => {
+      assert.equal(uid, "user-3");
+      return null;
+    },
+    createSession: async (input) => {
+      assert.equal(input.email, null);
+      assert.equal(input.firebaseUserId, "user-3");
+      assert.equal(input.origin, "https://www.usalef.org");
+      return "https://checkout.stripe.com/c/pay_unverified";
+    },
+  });
+  assert.equal(result.status, 200);
 });
 
 test("checkout success for a guest does not attach a firebase user", async () => {

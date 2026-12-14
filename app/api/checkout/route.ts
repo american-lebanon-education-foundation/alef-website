@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { createCheckoutResponse, type CheckoutSessionInput } from '@/lib/createCheckout';
 import { adminAuth, db } from '@/lib/firebaseAdmin';
+import { PUBLIC_SERVER_ERROR } from '@/lib/publicError';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -76,8 +77,7 @@ export async function POST(req: Request) {
       headers: { 'Cache-Control': 'no-store' },
     });
   } catch (err: unknown) {
-    console.error(err);
-    const message = err instanceof Error ? err.message : 'Checkout failed';
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error('Checkout error:', err);
+    return NextResponse.json({ error: PUBLIC_SERVER_ERROR }, { status: 500 });
   }
 }

@@ -3,6 +3,7 @@ import Stripe from 'stripe';
 import { createPortalSessionResponse } from '@/lib/createPortalSession';
 import { adminAuth, db } from '@/lib/firebaseAdmin';
 import { portalGrantSecret, readPortalGrant } from '@/lib/portalGrant';
+import { PUBLIC_SERVER_ERROR } from '@/lib/publicError';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
       portalGrant: req.headers.get('x-portal-grant'),
       origin: req.headers.get('origin'),
       body,
-      verifyIdToken: (token) => adminAuth.verifyIdToken(token),
+      verifyIdToken: (token) => adminAuth.verifyIdToken(token, true),
       readGuestGrant: (token) => {
         const secret = portalGrantSecret();
         if (!secret) return null;
@@ -67,7 +68,6 @@ export async function POST(req: Request) {
     });
   } catch (err: unknown) {
     console.error('Portal Error:', err);
-    const message = err instanceof Error ? err.message : 'Portal session failed';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: PUBLIC_SERVER_ERROR }, { status: 500 });
   }
 }

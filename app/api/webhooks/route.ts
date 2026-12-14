@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { db } from '@/lib/firebaseAdmin';
+import { PUBLIC_SERVER_ERROR } from '@/lib/publicError';
 import * as admin from 'firebase-admin';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
@@ -17,8 +18,9 @@ export async function POST(req: Request) {
 
   try {
     event = stripe.webhooks.constructEvent(body, sig, endpointSecret);
-  } catch (err: any) {
-    return NextResponse.json({ error: `Webhook Error: ${err.message}` }, { status: 400 });
+  } catch (err: unknown) {
+    console.error('Webhook signature check failed:', err);
+    return NextResponse.json({ error: PUBLIC_SERVER_ERROR }, { status: 400 });
   }
 
   try {
@@ -33,7 +35,7 @@ export async function POST(req: Request) {
       // 2. Handle Recurring Monthly Payments
       case 'invoice.payment_succeeded': {
         const invoice = event.data.object as Stripe.Invoice;
-        if ((invoice as any).subscription && invoice.billing_reason === 'subscription_cycle') {
+        if (invoiceWithSubscription(invoice) && invoice.billing_reason === 'subscription_cycle') {
           await handleInvoicePaid(invoice);
         }
         break;
@@ -49,10 +51,23 @@ export async function POST(req: Request) {
     }
   } catch (error) {
     console.error('Webhook handler failed:', error);
-    return NextResponse.json({ error: 'Webhook handler failed' }, { status: 500 });
+    return NextResponse.json({ error: PUBLIC_SERVER_ERROR }, { status: 500 });
   }
 
   return NextResponse.json({ received: true });
+}
+
+function invoiceWithSubscription(invoice: Stripe.Invoice): string | undefined {
+  const subscription = (invoice as Stripe.Invoice & { subscription?: unknown }).subscription;
+  if (typeof subscription === 'string' && subscription) return subscription;
+  if (subscription && typeof subscription === 'object' && 'id' in subscription && typeof subscription.id === 'string') {
+    return subscription.id;
+  }
+  return undefined;
+}
+
+function invoiceSubscriptionId(invoice: Stripe.Invoice): string {
+  return invoiceWithSubscription(invoice) ?? '';
 }
 
 // --- HELPER FUNCTIONS ---
@@ -80,7 +95,7 @@ async function handleCheckoutSession(session: Stripe.Checkout.Session) {
   // Only update user profile if they were logged in
   if (firebaseUserId) {
     const userRef = db.collection('users').doc(firebaseUserId);
-    const userUpdate: any = {
+    const userUpdate: Record<string, unknown> = {
       lastDonationDate: new Date(),
       totalDonated: admin.firestore.FieldValue.increment(amount),
       ...(donationType !== 'one-time' && { subscriptionStatus: 'active' })
@@ -124,7 +139,7 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
     email: invoice.customer_email,
     stripeCustomerId: stripeCustomerId,
     stripeInvoiceId: invoice.id,
-    subscriptionId: (invoice as any).subscription as string,
+    subscriptionId: invoiceSubscriptionId(invoice),
   }, { merge: true });
 
   // Sync donor with GHL
@@ -174,7 +189,7 @@ async function syncGHLContact(email?: string | null, name?: string | null, phone
   }
 
   try {
-    const ghlBody: Record<string, any> = {
+    const ghlBody: Record<string, string> = {
       email,
       locationId: ghlLocationId,
     };

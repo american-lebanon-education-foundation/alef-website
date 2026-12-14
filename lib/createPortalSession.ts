@@ -1,4 +1,5 @@
 import { AUTH_FORBIDDEN, requirePortalCaller, type IdTokenClaims } from "./donorAuth";
+import { resolveSiteOrigin, type SiteOriginEnv } from "./siteOrigin";
 
 export const PORTAL_NOT_FOUND =
   "No subscription history found. Please make sure you entered the email used during donation.";
@@ -16,6 +17,7 @@ export async function createPortalSessionResponse(options: {
   findStripeCustomerIdByEmail: (email: string) => Promise<string | null>;
   stripeCustomerOwnedByOtherUser: (stripeCustomerId: string, uid: string) => Promise<boolean>;
   createBillingPortalUrl: (customerId: string, returnUrl: string) => Promise<string>;
+  siteEnv?: SiteOriginEnv;
 }): Promise<ApiResult> {
   const caller = await requirePortalCaller({
     authorization: options.authorization,
@@ -32,6 +34,10 @@ export async function createPortalSessionResponse(options: {
   let stripeCustomerId: string | null = null;
   if (!caller.guest) {
     stripeCustomerId = await options.getUserStripeCustomerId(caller.uid);
+  }
+
+  if (!stripeCustomerId && !caller.guest && caller.unverifiedEmail) {
+    return { status: 403, body: { error: AUTH_FORBIDDEN } };
   }
 
   if (!stripeCustomerId && caller.email) {
@@ -52,7 +58,7 @@ export async function createPortalSessionResponse(options: {
     }
   }
 
-  const returnUrl = `${options.origin}/${caller.guest ? "donate" : "profile"}`;
+  const returnUrl = `${resolveSiteOrigin(options.origin, options.siteEnv)}/${caller.guest ? "donate" : "profile"}`;
   const url = await options.createBillingPortalUrl(stripeCustomerId, returnUrl);
   return { status: 200, body: { url } };
 }

@@ -10,8 +10,15 @@ export function portalGrantSecretFrom(value: string | undefined): string | null 
   return key;
 }
 
+export function selectPortalGrantSecret(
+  dedicated: string | undefined,
+  fallback: string | undefined,
+): string | null {
+  return portalGrantSecretFrom(dedicated) ?? portalGrantSecretFrom(fallback);
+}
+
 export function portalGrantSecret(): string | null {
-  return portalGrantSecretFrom(process.env.FIREBASE_PRIVATE_KEY);
+  return selectPortalGrantSecret(process.env.PORTAL_GRANT_SECRET, process.env.FIREBASE_PRIVATE_KEY);
 }
 
 function sign(payload: string, secret: string): string {

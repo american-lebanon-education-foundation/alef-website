@@ -1,5 +1,6 @@
 import type { ApiResult } from "./createPortalSession";
 import { resolveCheckoutCaller, type IdTokenClaims } from "./donorAuth";
+import { resolveSiteOrigin, type SiteOriginEnv } from "./siteOrigin";
 
 export const MIN_DONATION_ERROR = "Minimum donation amount is $1.";
 
@@ -33,6 +34,7 @@ export async function createCheckoutResponse(options: {
   verifyIdToken: (token: string) => Promise<IdTokenClaims>;
   getUserStripeCustomerId: (uid: string) => Promise<string | null>;
   createSession: (input: CheckoutSessionInput) => Promise<string | null>;
+  siteEnv?: SiteOriginEnv;
 }): Promise<ApiResult> {
   const caller = await resolveCheckoutCaller({
     authorization: options.authorization,
@@ -63,7 +65,7 @@ export async function createCheckoutResponse(options: {
   const url = await options.createSession({
     amount,
     donationType: record.donationType,
-    origin: options.origin,
+    origin: resolveSiteOrigin(options.origin, options.siteEnv),
     firebaseUserId,
     email,
     stripeCustomerId,

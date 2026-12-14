@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { applyDonationLinkWrites } from '@/lib/applyDonationLinkWrites';
 import { adminAuth, db } from '@/lib/firebaseAdmin';
 import { linkDonationsResponse, type StoredDonation } from '@/lib/linkDonations';
+import { PUBLIC_SERVER_ERROR } from '@/lib/publicError';
 
 // The uid and email come from the verified Firebase ID token.
 
@@ -19,7 +20,7 @@ export async function POST(req: Request) {
     const result = await linkDonationsResponse({
       authorization: req.headers.get('authorization'),
       body,
-      verifyIdToken: (token) => adminAuth.verifyIdToken(token),
+      verifyIdToken: (token) => adminAuth.verifyIdToken(token, true),
       findAnonymousDonations: async (email) => {
         const anonymousDonations = await db
           .collection('donations')
@@ -52,7 +53,6 @@ export async function POST(req: Request) {
     });
   } catch (err: unknown) {
     console.error('Error linking donations:', err);
-    const message = err instanceof Error ? err.message : 'Error linking donations';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: PUBLIC_SERVER_ERROR }, { status: 500 });
   }
 }
