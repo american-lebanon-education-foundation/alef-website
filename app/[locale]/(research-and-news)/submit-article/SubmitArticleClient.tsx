@@ -18,7 +18,7 @@ import { Link } from "@/i18n/routing";
 import { featuredImageClientError, keptImageError, submissionFailureMessage } from "@/lib/articleSubmissionFormat";
 import { todayInNewYork } from "@/lib/publishedDate";
 
-export default function SubmitArticlePage() {
+export default function SubmitArticlePage({ authors = ["ALEF Team"] }: { authors?: string[] }) {
     const t = useTranslations('SubmitArticlePage');
     const [user, loading] = useAuthState(auth);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -37,11 +37,9 @@ export default function SubmitArticlePage() {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
     
-    // Guest submission state
-    const [showContactModal, setShowContactModal] = useState(false);
-    const [guestName, setGuestName] = useState("");
+    // Author & Email state (mandatory in-form fields, defaulting to ALEF Team)
+    const [guestName, setGuestName] = useState("ALEF Team");
     const [guestEmail, setGuestEmail] = useState("");
-    const [guestError, setGuestError] = useState("");
 
     // Handle input changes
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -113,30 +111,27 @@ export default function SubmitArticlePage() {
         e.preventDefault();
         if (isSubmitting) return;
 
-        if (!validateForm()) {
+        const nextErrors: Record<string, string> = {};
+        if (!guestName.trim()) {
+            nextErrors.author = "Author name is required";
+        }
+        const emailToUse = guestEmail.trim() || user?.email || "";
+        if (!emailToUse) {
+            nextErrors.email = "Email is required";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailToUse)) {
+            nextErrors.email = "Please enter a valid email address";
+        }
+
+        const formValid = validateForm();
+        if (Object.keys(nextErrors).length > 0) {
+            setErrors((prev) => ({ ...prev, ...nextErrors }));
+            return;
+        }
+        if (!formValid) {
             return;
         }
 
-        if (!user) {
-            setShowContactModal(true);
-        } else {
-            executeSubmit(user.displayName || 'Anonymous', user.email || '');
-        }
-    };
-
-    const handleGuestSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (isSubmitting) return;
-        if (!guestName.trim() || !guestEmail.trim()) {
-            setGuestError('Name and email are required');
-            return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) {
-            setGuestError('Please enter a valid email address');
-            return;
-        }
-        setShowContactModal(false);
-        executeSubmit(guestName, guestEmail);
+        executeSubmit(guestName.trim(), emailToUse);
     };
 
     const executeSubmit = async (submitterName: string, submitterEmail: string) => {
@@ -420,6 +415,61 @@ export default function SubmitArticlePage() {
                             </label>
                         </div>
 
+                        {/* Author & Email (Mandatory) */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6">
+                                <label htmlFor="authorInput" className="block font-oswald text-sm tracking-widest uppercase text-foreground/80 mb-3">
+                                    Author <span className="text-red">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="authorInput"
+                                    list="sanity-authors-list"
+                                    value={guestName}
+                                    onChange={(e) => {
+                                        setGuestName(e.target.value);
+                                        if (errors.author) setErrors(prev => ({ ...prev, author: "" }));
+                                    }}
+                                    placeholder="ALEF Team"
+                                    className="w-full px-4 py-3 bg-foreground/5 border border-foreground/20 rounded-xl font-oswald text-base text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-red transition-colors"
+                                />
+                                <datalist id="sanity-authors-list">
+                                    {authors.map((authorName) => (
+                                        <option key={authorName} value={authorName} />
+                                    ))}
+                                </datalist>
+                                {errors.author && (
+                                    <p className="mt-2 text-sm font-oswald text-red flex items-center gap-2">
+                                        <AlertCircle className="w-4 h-4" />
+                                        {errors.author}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6">
+                                <label htmlFor="emailInput" className="block font-oswald text-sm tracking-widest uppercase text-foreground/80 mb-3">
+                                    Email <span className="text-red">*</span>
+                                </label>
+                                <input
+                                    type="email"
+                                    id="emailInput"
+                                    value={guestEmail || user?.email || ""}
+                                    onChange={(e) => {
+                                        setGuestEmail(e.target.value);
+                                        if (errors.email) setErrors(prev => ({ ...prev, email: "" }));
+                                    }}
+                                    placeholder="author@example.com"
+                                    className="w-full px-4 py-3 bg-foreground/5 border border-foreground/20 rounded-xl font-oswald text-base text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-red transition-colors"
+                                />
+                                {errors.email && (
+                                    <p className="mt-2 text-sm font-oswald text-red flex items-center gap-2">
+                                        <AlertCircle className="w-4 h-4" />
+                                        {errors.email}
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+
                         {/* Submit Buttons */}
                         <div className="flex flex-col sm:flex-row gap-4 pt-4">
                             <button
@@ -506,76 +556,6 @@ export default function SubmitArticlePage() {
                     </div>
                 </div>
             </main>
-
-            {/* Guest Contact Modal */}
-            {showContactModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-background/80 backdrop-blur-sm">
-                    <div className="bg-blue/10 border border-blue/30 rounded-3xl p-8 max-w-md w-full shadow-2xl relative">
-                        <h3 className="text-3xl font-bebas text-foreground mb-2">Submit as Guest</h3>
-                        <p className="font-oswald text-foreground/60 mb-6">
-                            Please provide your name and email so we can contact you regarding your submission.
-                        </p>
-                        
-                        <form onSubmit={handleGuestSubmit} className="space-y-4">
-                            {guestError && (
-                                <div className="p-3 bg-red/10 border border-red/30 rounded-xl text-red text-sm font-oswald flex items-center gap-2">
-                                    <AlertCircle className="w-4 h-4 shrink-0" />
-                                    {guestError}
-                                </div>
-                            )}
-                            
-                            <div>
-                                <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-2">
-                                    Name <span className="text-red">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    value={guestName}
-                                    onChange={(e) => {
-                                        setGuestName(e.target.value);
-                                        setGuestError("");
-                                    }}
-                                    className="w-full bg-background border border-foreground/20 rounded-xl px-4 py-3 font-oswald text-foreground focus:outline-none focus:border-blue transition-colors"
-                                    placeholder="John Doe"
-                                />
-                            </div>
-                            
-                            <div>
-                                <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-2">
-                                    Email <span className="text-red">*</span>
-                                </label>
-                                <input
-                                    type="email"
-                                    value={guestEmail}
-                                    onChange={(e) => {
-                                        setGuestEmail(e.target.value);
-                                        setGuestError("");
-                                    }}
-                                    className="w-full bg-background border border-foreground/20 rounded-xl px-4 py-3 font-oswald text-foreground focus:outline-none focus:border-blue transition-colors"
-                                    placeholder="john@example.com"
-                                />
-                            </div>
-                            
-                            <div className="flex gap-4 pt-4">
-                                <button
-                                    type="button"
-                                    onClick={() => setShowContactModal(false)}
-                                    className="flex-1 px-4 py-3 bg-foreground/5 hover:bg-foreground/10 text-foreground font-oswald font-bold uppercase rounded-xl transition-all"
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    type="submit"
-                                    disabled={isSubmitting}
-                                    className="flex-1 px-4 py-3 bg-red hover:bg-red/90 disabled:bg-red/50 text-white font-oswald font-bold uppercase rounded-xl transition-all shadow-lg shadow-red/30"
-                                >
-                                    {isSubmitting ? "Submitting" : "Submit"}
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            )}
         </div>
     );
 }
