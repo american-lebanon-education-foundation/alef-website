@@ -5,6 +5,8 @@ import { CARD_DATA } from "@/app/[locale]/(research-and-news)/house-of-cards/car
 import { routing } from "@/i18n/routing";
 import { languageAlternates, localizedUrl } from "@/lib/seo";
 import { isHiddenFromSearch } from "@/lib/navVisibility";
+import { DIASPORA_PROFILES_ENABLED, DIASPORA_PROFILES_INDEXABLE } from "@/lib/diasporaFlag";
+import { DIASPORA_SITEMAP_QUERY } from "@/lib/diaspora";
 
 // Rebuild the sitemap at most once an hour so newly published Sanity posts
 // are listed without waiting for a redeploy.
@@ -56,6 +58,10 @@ const allStaticRoutes: { path: string; priority: number; changeFrequency?: Chang
   ...(PRIVACY_PAGE_LIVE ? [{ path: "/privacy", priority: 0.4 }] : []),
   ...(TERMS_PAGE_LIVE ? [{ path: "/terms", priority: 0.4 }] : []),
   ...(SMS_TERMS_PAGE_LIVE ? [{ path: "/sms-terms", priority: 0.4 }] : []),
+  // Diaspora stays out of the sitemap until the preview flag is on and the pages are indexable.
+  ...(DIASPORA_PROFILES_ENABLED && DIASPORA_PROFILES_INDEXABLE
+    ? [{ path: "/diaspora", priority: 0.6, changeFrequency: "weekly" as const }]
+    : []),
 ];
 
 const staticRoutes = allStaticRoutes.filter((route) => !isHiddenFromSearch(route.path));
@@ -118,5 +124,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  return [...staticItems, ...blogItems, ...cardItems];
+  let diasporaItems: MetadataRoute.Sitemap = [];
+  if (DIASPORA_PROFILES_ENABLED && DIASPORA_PROFILES_INDEXABLE) {
+    try {
+      const profiles =
+        (await client.fetch<{ slug: string; _updatedAt?: string }[]>(DIASPORA_SITEMAP_QUERY)) || [];
+      diasporaItems = profiles.flatMap((profile) =>
+        expandLocales({
+          path: `/diaspora/${profile.slug}`,
+          priority: 0.5,
+          changeFrequency: "weekly",
+          lastModified: profile._updatedAt,
+        })
+      );
+    } catch (error) {
+      console.error("Sitemap generation error fetching diaspora profiles:", error);
+    }
+  }
+
+  return [...staticItems, ...blogItems, ...cardItems, ...diasporaItems];
 }

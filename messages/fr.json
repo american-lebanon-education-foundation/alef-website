@@ -46,6 +46,7 @@
       "faq": "FAQ",
       "webinars": "Webinaires",
       "hezbollahAccountabilityAct": "Initiative de Responsabilité du Hezbollah",
+      "diaspora": "Diaspora",
       "reviewFallenAngels": "Dirigeants Assassinés"
     }
   },
@@ -3800,6 +3801,29 @@
       ]
     }
   },
+  "DiasporaPage": {
+    "title": "Diaspora",
+    "intro": "A directory of diaspora profiles. Real profiles will appear here after the list is complete and shared.",
+    "spotlightTitle": "Weekly Spotlight",
+    "spotlightSubtitle": "This week",
+    "readProfile": "Read profile",
+    "viewAll": "View all profiles",
+    "directoryTitle": "Profiles",
+    "exampleBadge": "Example Profile",
+    "exampleNote": "Example only. This is not a real person.",
+    "exampleRole": "Example Role",
+    "exampleLocation": "Example City",
+    "exampleShortBio": "This is example profile copy for the layout preview. It is not a real person.",
+    "exampleImageAlt": "Example profile placeholder",
+    "exampleLinkLabel": "Example link",
+    "exampleBio": [
+      "This longer biography is example text for the profile template. It shows how a published biography will look. No real person is described here.",
+      "Profiles will be filled in only after the list is complete and shared. Until then, this example stays in place when no published profiles exist."
+    ],
+    "backToDirectory": "Back to diaspora profiles",
+    "linksLabel": "Links",
+    "emptyDirectory": "Profiles will appear here after they are published."
+  },
   "Metadata": {
     "defaultTitle": "American Lebanon Education Foundation (ALEF)",
     "defaultDescription": "ALEF est une initiative mondiale non partisane qui plaide pour un Liban libre et souverain — exposant la corruption, combattant le Hezbollah et menant des réformes politiques.",
@@ -3831,6 +3855,10 @@
       "testimonials": {
         "title": "Témoignages et Voix — ALEF",
         "description": "Découvrez ce que les leaders communautaires, activistes et citoyens disent de l'American Lebanon Education Foundation."
+      },
+      "diaspora": {
+        "title": "Diaspora Profiles | American Lebanon Education Foundation",
+        "description": "Diaspora profile template for the American Lebanon Education Foundation. Example content only until profiles are published."
       },
       "congressional-advocacy": {
         "title": "Plaidoyer au Congrès — Mises à jour législatives",

@@ -4,6 +4,7 @@ import { Link } from "@/i18n/routing";
 import SkeletonImage from "./SkeletonImage";
 import { Mail, Phone, MapPin, Facebook, Linkedin, Instagram, Youtube } from "lucide-react";
 import { isNavItemHidden } from "@/lib/navVisibility";
+import { DIASPORA_PROFILES_ENABLED } from "@/lib/diasporaFlag";
 
 // Replaces the broken generic TikTok About page link. DRAFT FOR ZIAD'S APPROVAL: confirm this
 // is the account ALEF owns before merging. If it is not, remove the TikTok button instead.
@@ -84,6 +85,9 @@ export default function Footer() {
                             <li><NavLink href="/">{tNav('home')}</NavLink></li>
                             <li><NavLink href="/alef-profile">{tMenu('ourProfile')}</NavLink></li>
                             <li><NavLink href="/experts-corner">{tMenu('expertsCorner')}</NavLink></li>
+                            {DIASPORA_PROFILES_ENABLED ? (
+                                <li><NavLink href="/diaspora">{tMenu('diaspora')}</NavLink></li>
+                            ) : null}
                             <li><NavLink href="/congressional-advocacy">{tNav('congressional')}</NavLink></li>
                             <li><NavLink href="/contact">{tNav('contact')}</NavLink></li>
                         </ul>
