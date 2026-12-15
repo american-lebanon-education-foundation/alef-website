@@ -7,7 +7,8 @@ export const structure: StructureResolver = (S) =>
     .items([
       S.documentTypeListItem('blog').title('Blogs'),
       S.documentTypeListItem('author').title('Authors'),
+      S.documentTypeListItem('diasporaProfile').title('Diaspora Profiles'),
       ...S.documentTypeListItems().filter(
-        (item) => item.getId() && !['blog', 'author'].includes(item.getId()!),
+        (item) => item.getId() && !['blog', 'author', 'diasporaProfile'].includes(item.getId()!),
       ),
     ])

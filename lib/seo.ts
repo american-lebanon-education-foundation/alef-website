@@ -40,6 +40,7 @@ const BREADCRUMB_LABEL_KEYS: Record<string, string> = {
   "/strategic-plan": "menu.strategicPlan",
   "/congressional-advocacy": "congressional",
   "/experts-corner": "menu.expertsCorner",
+  "/diaspora": "menu.diaspora",
   "/sponsors": "menu.ourSponsors",
   "/testimonials": "menu.testimonials",
   "/blogs-and-articles": "menu.blogsAndArticles",

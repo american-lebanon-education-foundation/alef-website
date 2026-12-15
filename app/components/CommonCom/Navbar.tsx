@@ -14,6 +14,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { sendGAEvent } from '@next/third-parties/google';
 import Image from "next/image";
 import { isNavItemHidden } from "@/lib/navVisibility";
+import { DIASPORA_PROFILES_ENABLED } from "@/lib/diasporaFlag";
 
 const NavbarUserButton = dynamic(() => import("./NavbarUserButton"), {
     ssr: false,
@@ -114,6 +115,7 @@ export default function Navbar() {
                 { label: t('menu.strategicPlan'), href: "/strategic-plan" },
                 { label: t('congressional'), href: "/congressional-advocacy" },
                 { label: t('menu.expertsCorner'), href: "/experts-corner" },
+                ...(DIASPORA_PROFILES_ENABLED ? [{ label: t('menu.diaspora'), href: "/diaspora" }] : []),
                 { label: t('menu.ourSponsors'), href: "/sponsors" },
                 { label: t('menu.testimonials'), href: "/testimonials" }
             ],
