@@ -1,14 +1,18 @@
-// Set this to false to show Events and Testimonials in the menus, sitemap, and search results again.
-export const HIDE_EVENTS_AND_TESTIMONIALS = true;
+// Set this to false to show Events in the menus, sitemap, and search results.
+export const HIDE_EVENTS = false;
 
-const HIDDEN_MENU_HREFS = new Set(["/events", "/testimonials"]);
+// Set this to false to show Testimonials in the menus, sitemap, and search results.
+export const HIDE_TESTIMONIALS = true;
 
 export function isNavItemHidden(href: string): boolean {
-    return HIDE_EVENTS_AND_TESTIMONIALS && HIDDEN_MENU_HREFS.has(href);
+    if (href === "/events") return HIDE_EVENTS;
+    if (href === "/testimonials") return HIDE_TESTIMONIALS;
+    return false;
 }
 
 /** Sitemap paths for Events and Testimonials, including event detail pages. */
 export function isHiddenFromSearch(path: string): boolean {
-    if (!HIDE_EVENTS_AND_TESTIMONIALS) return false;
-    return path === "/testimonials" || path === "/events" || path.startsWith("/events/");
+    if (path === "/testimonials") return HIDE_TESTIMONIALS;
+    if (path === "/events" || path.startsWith("/events/")) return HIDE_EVENTS;
+    return false;
 }
