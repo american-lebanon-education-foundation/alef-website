@@ -317,21 +317,38 @@ export function parseGeminiTranslations(payload: unknown, expected: number): str
 
 async function geminiGenerate(config: GeminiTranslationConfig, fetchImpl: FetchLike, system: string, user: string): Promise<string> {
   const url = `${GEMINI_ENDPOINT}/${encodeURIComponent(config.model)}:generateContent`;
-  const response = await fetchTranslation(fetchImpl, url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": config.apiKey,
-    },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: "user", parts: [{ text: user }] }],
-      generationConfig: { temperature: 0, responseMimeType: "application/json" },
-    }),
-  });
-  const text = geminiResponseText(await readJson(response));
-  if (!text) throw new Error("Translation response did not match the source text.");
-  return text;
+  const delaysMs = [1500, 3000];
+  let lastError: unknown;
+
+  for (let attempt = 0; attempt <= delaysMs.length; attempt++) {
+    try {
+      const response = await fetchTranslation(fetchImpl, url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": config.apiKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts: [{ text: user }] }],
+          generationConfig: { temperature: 0, responseMimeType: "application/json" },
+        }),
+      });
+      const text = geminiResponseText(await readJson(response));
+      if (!text) throw new Error("Translation response did not match the source text.");
+      return text;
+    } catch (error) {
+      lastError = error;
+      const message = error instanceof Error ? error.message : String(error);
+      if (attempt < delaysMs.length && message.includes("(429)")) {
+        await new Promise((resolve) => setTimeout(resolve, delaysMs[attempt]));
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  throw lastError;
 }
 
 export function createGeminiProvider(config: GeminiTranslationConfig, fetchImpl: FetchLike = fetch): TranslationProvider {
