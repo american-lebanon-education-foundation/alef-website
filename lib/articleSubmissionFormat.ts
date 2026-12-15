@@ -8,6 +8,7 @@ export type ArticleBlock =
 const HEADING_PATTERN = /^(#{1,6})[ \t]+(\S(?:.*\S)?|\S)$/;
 const BULLET_PATTERN = /^[-*•][ \t]+(\S.*)$/;
 const ORDERED_PATTERN = /^(\d{1,3})[.)][ \t]+(\S.*)$/;
+const SENTENCE_END = /[.!?]["')\]]*$/;
 
 export function normalizeNewlines(value: string): string {
   return value.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
@@ -19,6 +20,14 @@ export function singleLine(value: string): string {
 
 function cleanLine(line: string): string {
   return line.replace(/^[ \t]+|[ \t]+$/g, "");
+}
+
+function endsSentence(line: string): boolean {
+  return SENTENCE_END.test(line);
+}
+
+function isStructuralLine(line: string): boolean {
+  return HEADING_PATTERN.test(line) || BULLET_PATTERN.test(line) || ORDERED_PATTERN.test(line);
 }
 
 function headingLevel(marks: string): 1 | 2 | 3 {
@@ -78,6 +87,10 @@ function parseLines(lines: string[], blocks: ArticleBlock[]) {
       }
       paragraph.push(current);
       index += 1;
+      const next = lines[index];
+      if (next !== undefined && !isStructuralLine(next) && endsSentence(current) && /^\p{Lu}/u.test(next)) {
+        break;
+      }
     }
     if (paragraph.length > 0) {
       blocks.push({ type: "paragraph", lines: paragraph });
@@ -103,7 +116,11 @@ function mergeAdjacentLists(blocks: ArticleBlock[]): ArticleBlock[] {
 }
 
 export function parseArticleBlocks(raw: string): ArticleBlock[] {
-  const normalized = normalizeNewlines(raw).trim();
+  const normalized = normalizeNewlines(raw)
+    .split("\n")
+    .map((line) => (cleanLine(line).length === 0 ? "" : line))
+    .join("\n")
+    .trim();
   if (!normalized) return [];
 
   const blocks: ArticleBlock[] = [];

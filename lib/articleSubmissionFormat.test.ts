@@ -20,6 +20,25 @@ test("splits double newlines into paragraphs and keeps single newlines as lines"
   ]);
 });
 
+test("splits a blank line that only contains spaces", () => {
+  const blocks = parseArticleBlocks("Para one\n \nPara two");
+  assert.deepEqual(blocks, [
+    { type: "paragraph", lines: ["Para one"] },
+    { type: "paragraph", lines: ["Para two"] },
+  ]);
+});
+
+test("gives each sentence separated by a single line break its own paragraph", () => {
+  const blocks = parseArticleBlocks(
+    "First paragraph ends here.\nSecond paragraph ends here.\nThird paragraph ends here.",
+  );
+  assert.deepEqual(blocks, [
+    { type: "paragraph", lines: ["First paragraph ends here."] },
+    { type: "paragraph", lines: ["Second paragraph ends here."] },
+    { type: "paragraph", lines: ["Third paragraph ends here."] },
+  ]);
+});
+
 test("builds bullet and ordered lists, including items separated by blank lines", () => {
   const blocks = parseArticleBlocks("- alpha\n- beta\n\n- gamma\n\n1. first\n2) second");
   assert.deepEqual(blocks, [
