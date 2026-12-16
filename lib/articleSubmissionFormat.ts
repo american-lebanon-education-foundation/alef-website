@@ -10,8 +10,36 @@ const BULLET_PATTERN = /^[-*•][ \t]+(\S.*)$/;
 const ORDERED_PATTERN = /^(\d{1,3})[.)][ \t]+(\S.*)$/;
 const SENTENCE_END = /[.!?]["')\]]*$/;
 
+const SMALL_WORDS = new Set([
+  "a",
+  "an",
+  "the",
+  "of",
+  "and",
+  "or",
+  "in",
+  "on",
+  "to",
+  "for",
+  "vs",
+  "with",
+  "from",
+  "by",
+  "at",
+  "as",
+  "but",
+  "nor",
+  "per",
+  "via",
+]);
+
 export function normalizeNewlines(value: string): string {
-  return value.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  return value
+    .replace(/[\u200B\u200C\u200D\u2060\uFEFF\u0000]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/\t/g, " ")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
 }
 
 export function singleLine(value: string): string {
@@ -22,18 +50,77 @@ function cleanLine(line: string): string {
   return line.replace(/^[ \t]+|[ \t]+$/g, "");
 }
 
-function endsSentence(line: string): boolean {
-  return SENTENCE_END.test(line);
-}
-
-function isStructuralLine(line: string): boolean {
-  return HEADING_PATTERN.test(line) || BULLET_PATTERN.test(line) || ORDERED_PATTERN.test(line);
-}
-
 function headingLevel(marks: string): 1 | 2 | 3 {
   if (marks.length <= 1) return 1;
   if (marks.length === 2) return 2;
   return 3;
+}
+
+function wordStem(word: string): string {
+  return word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+}
+
+function isCapitalizedWord(word: string): boolean {
+  const stem = wordStem(word);
+  if (!stem) return false;
+  const first = stem[0];
+  return first.toUpperCase() === first && first.toLowerCase() !== first;
+}
+
+function isAllCapsHeading(line: string): boolean {
+  const upper = line.match(/\p{Lu}/gu)?.length ?? 0;
+  const lower = line.match(/\p{Ll}/gu)?.length ?? 0;
+  return lower === 0 && upper >= 4;
+}
+
+function isTitleCaseHeading(line: string): boolean {
+  const words = line.split(/\s+/).filter(Boolean);
+  if (words.length < 2 || words.length > 8) return false;
+  let significantCaps = 0;
+  for (let i = 0; i < words.length; i += 1) {
+    const stem = wordStem(words[i]);
+    if (!stem) return false;
+    if (/^\d+$/.test(stem)) continue;
+    const capitalized = isCapitalizedWord(stem);
+    const small = SMALL_WORDS.has(stem.toLowerCase());
+    if ((i === 0 || i === words.length - 1) && !capitalized) return false;
+    if (!small && !capitalized) return false;
+    if (capitalized && !small) significantCaps += 1;
+  }
+  return significantCaps >= 1;
+}
+
+// Word paste often puts a heading on its own line with a single break, not a blank line.
+function looksLikePlainHeading(line: string): boolean {
+  if (line.length < 2 || line.length > 80) return false;
+  if (/[.!?]/.test(line)) return false;
+  if (/[,:;]$/.test(line)) return false;
+  if (line.split(/\s+/).filter(Boolean).length > 12) return false;
+  return isAllCapsHeading(line) || isTitleCaseHeading(line);
+}
+
+function endsSentence(line: string): boolean {
+  return SENTENCE_END.test(line);
+}
+
+function isListOrMarkdown(line: string): boolean {
+  return HEADING_PATTERN.test(line) || BULLET_PATTERN.test(line) || ORDERED_PATTERN.test(line);
+}
+
+function isBoundaryLine(line: string | undefined): boolean {
+  if (line === undefined) return true;
+  if (endsSentence(line)) return true;
+  if (isListOrMarkdown(line)) return true;
+  return looksLikePlainHeading(line);
+}
+
+function isPlainHeading(line: string, previous: string | undefined, next: string | undefined): boolean {
+  if (!looksLikePlainHeading(line)) return false;
+  if (isAllCapsHeading(line)) return true;
+  if (!isBoundaryLine(previous)) return false;
+  // A title case line followed by a lowercase continuation is a wrapped phrase.
+  if (next !== undefined && /^\p{Ll}/u.test(next)) return false;
+  return true;
 }
 
 function parseLines(lines: string[], blocks: ArticleBlock[]) {
@@ -41,6 +128,9 @@ function parseLines(lines: string[], blocks: ArticleBlock[]) {
 
   while (index < lines.length) {
     const line = lines[index];
+    const previous = index > 0 ? lines[index - 1] : undefined;
+    const next = index + 1 < lines.length ? lines[index + 1] : undefined;
+
     const heading = HEADING_PATTERN.exec(line);
     if (heading) {
       blocks.push({
@@ -75,25 +165,43 @@ function parseLines(lines: string[], blocks: ArticleBlock[]) {
       continue;
     }
 
+    if (isPlainHeading(line, previous, next)) {
+      blocks.push({
+        type: "heading",
+        level: isAllCapsHeading(line) ? 2 : 3,
+        text: line,
+      });
+      index += 1;
+      continue;
+    }
+
     const paragraph: string[] = [];
+    const start = index;
     while (index < lines.length) {
       const current = lines[index];
+      const currentPrevious = index > 0 ? lines[index - 1] : undefined;
+      const currentNext = index + 1 < lines.length ? lines[index + 1] : undefined;
       if (
-        HEADING_PATTERN.test(current) ||
-        BULLET_PATTERN.test(current) ||
-        ORDERED_PATTERN.test(current)
+        index !== start &&
+        (isListOrMarkdown(current) || isPlainHeading(current, currentPrevious, currentNext))
       ) {
         break;
       }
       paragraph.push(current);
       index += 1;
-      const next = lines[index];
-      if (next !== undefined && !isStructuralLine(next) && endsSentence(current) && /^\p{Lu}/u.test(next)) {
+      if (currentNext === undefined) break;
+      const afterNext = index + 1 < lines.length ? lines[index + 1] : undefined;
+      if (isListOrMarkdown(currentNext) || isPlainHeading(currentNext, current, afterNext)) {
+        break;
+      }
+      if (endsSentence(current) && /^\p{Lu}/u.test(currentNext)) {
         break;
       }
     }
     if (paragraph.length > 0) {
       blocks.push({ type: "paragraph", lines: paragraph });
+    } else {
+      index += 1;
     }
   }
 }
@@ -116,11 +224,7 @@ function mergeAdjacentLists(blocks: ArticleBlock[]): ArticleBlock[] {
 }
 
 export function parseArticleBlocks(raw: string): ArticleBlock[] {
-  const normalized = normalizeNewlines(raw)
-    .split("\n")
-    .map((line) => (cleanLine(line).length === 0 ? "" : line))
-    .join("\n")
-    .trim();
+  const normalized = normalizeNewlines(raw).trim();
   if (!normalized) return [];
 
   const blocks: ArticleBlock[] = [];
@@ -136,6 +240,18 @@ export function parseArticleBlocks(raw: string): ArticleBlock[] {
   return mergeAdjacentLists(blocks);
 }
 
+function blocksToPlainText(blocks: ArticleBlock[]): string {
+  return blocks
+    .map((block) => {
+      if (block.type === "heading") return block.text;
+      if (block.type === "paragraph") return block.lines.join("\n");
+      return block.items
+        .map((item, index) => (block.ordered ? `${index + 1}. ${item}` : `- ${item}`))
+        .join("\n");
+    })
+    .join("\n\n");
+}
+
 export function buildArticleSubmissionText(input: {
   name: string;
   email: string;
@@ -144,24 +260,61 @@ export function buildArticleSubmissionText(input: {
   content: string;
   showAuthorName: boolean;
   hasFeaturedImage: boolean;
+  translationNotice?: string;
+  excerptNotice?: string;
+  draftNotice?: string;
+  draftPreviewLinks?: { label: string; url: string }[];
+  reviewNote?: string;
+  previewUrl?: string;
+  approveUrl?: string;
+  rejectUrl?: string;
 }): string {
   const attribution = input.showAuthorName
     ? "Show name on website"
-    : "Anonymous / Hide name";
+    : "ALEF Team";
   const lines = [
     "New Article Submission",
     "",
     `From: ${singleLine(input.name)} (${singleLine(input.email)})`,
     `Author Attribution: ${attribution}`,
+  ];
+  if (input.translationNotice) {
+    lines.push("", "Translation:", input.translationNotice);
+  }
+  if (input.excerptNotice) {
+    lines.push("", input.excerptNotice);
+  }
+  if (input.draftNotice) {
+    lines.push("", input.draftNotice);
+  }
+  if (input.reviewNote) {
+    lines.push("", input.reviewNote);
+  }
+  if (input.previewUrl) {
+    lines.push("", `Preview Draft: ${singleLine(input.previewUrl)}`);
+  }
+  if (input.approveUrl) {
+    lines.push(`Approve and Publish: ${singleLine(input.approveUrl)}`);
+  }
+  if (input.rejectUrl) {
+    lines.push(`Reject Submission: ${singleLine(input.rejectUrl)}`);
+  }
+  if (input.draftPreviewLinks && input.draftPreviewLinks.length > 0) {
+    lines.push("", "Open the unpublished draft:");
+    for (const link of input.draftPreviewLinks) {
+      lines.push(`${singleLine(link.label)}: ${singleLine(link.url)}`);
+    }
+  }
+  lines.push(
     "",
     singleLine(input.title),
     "",
     "Excerpt:",
-    normalizeNewlines(input.excerpt).trim(),
+    blocksToPlainText(parseArticleBlocks(input.excerpt)),
     "",
     "Content:",
-    normalizeNewlines(input.content).trim(),
-  ];
+    blocksToPlainText(parseArticleBlocks(input.content)),
+  );
   if (input.hasFeaturedImage) {
     lines.push("", "Featured image: included inline.");
   }
@@ -200,23 +353,6 @@ function extensionFor(contentType: string): string {
   }
 }
 
-function contentTypeFromName(name: string): string | null {
-  const lower = name.toLowerCase();
-  if (lower.endsWith(".png")) return "image/png";
-  if (lower.endsWith(".gif")) return "image/gif";
-  if (lower.endsWith(".webp")) return "image/webp";
-  if (lower.endsWith(".svg")) return "image/svg+xml";
-  if (lower.endsWith(".bmp")) return "image/bmp";
-  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
-  return null;
-}
-
-function resolveContentType(file: SubmissionImageInput): string {
-  const declared = file.type.split(";")[0]?.trim().toLowerCase() ?? "";
-  if (declared.startsWith("image/")) return declared;
-  return contentTypeFromName(file.name) ?? (declared || "application/octet-stream");
-}
-
 function safeImageFilename(name: string, contentType: string): string {
   const base = name.split(/[/\\]/).pop() ?? "";
   const cleaned = base.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^[.-]+|[.-]+$/g, "");
@@ -226,16 +362,93 @@ function safeImageFilename(name: string, contentType: string): string {
   return `featured-image.${extensionFor(contentType)}`;
 }
 
+export const MAX_FEATURED_IMAGE_BYTES = 4 * 1024 * 1024;
+
+const BROWSER_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+
+export function featuredImageClientError(file: { type: string; size: number } | null | undefined): string | null {
+  if (!file) return null;
+  if (!BROWSER_IMAGE_TYPES.has(file.type)) return "Use a JPEG, PNG, WEBP, or GIF image.";
+  if (file.size > MAX_FEATURED_IMAGE_BYTES) return "Image must be 4 MB or smaller.";
+  return null;
+}
+
+export function keptImageError(
+  currentError: string | undefined,
+  file: { type: string; size: number } | null,
+): string | null {
+  const fromFile = featuredImageClientError(file);
+  if (fromFile) return fromFile;
+  if (file) return null;
+  const message = currentError?.trim();
+  return message || null;
+}
+
+export type AllowedImageType = "image/jpeg" | "image/png" | "image/webp" | "image/gif";
+
+export type ImageValidation =
+  | { ok: true; contentType: AllowedImageType }
+  | { ok: false; status: 400 | 413; error: string };
+
+export function detectImageType(bytes: Buffer): AllowedImageType | null {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return "image/png";
+  }
+  if (bytes.length >= 6) {
+    const gif = bytes.toString("ascii", 0, 6);
+    if (gif === "GIF87a" || gif === "GIF89a") return "image/gif";
+  }
+  if (bytes.length >= 12 && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP") {
+    return "image/webp";
+  }
+  return null;
+}
+
+export function validateSubmissionImage(file: SubmissionImageInput): ImageValidation {
+  if (file.bytes.length === 0) {
+    return { ok: false, status: 400, error: "The featured image is empty." };
+  }
+  if (file.bytes.length > MAX_FEATURED_IMAGE_BYTES) {
+    return { ok: false, status: 413, error: "Image must be 4 MB or smaller." };
+  }
+  const detected = detectImageType(file.bytes);
+  if (!detected) {
+    return { ok: false, status: 400, error: "Use a JPEG, PNG, WEBP, or GIF image." };
+  }
+  return { ok: true, contentType: detected };
+}
+
+export function submissionFailureMessage(status: number, raw: string): string {
+  if (status === 413) return "Image must be 4 MB or smaller.";
+  try {
+    const parsed = JSON.parse(raw) as { error?: unknown };
+    if (parsed && typeof parsed.error === "string" && parsed.error.trim()) return parsed.error.trim();
+  } catch {
+    // Platform responses such as a plain text payload limit are not JSON.
+  }
+  return "The article could not be submitted. Please try again.";
+}
+
 export function buildSubmissionImageAttachment(
   file: SubmissionImageInput,
 ): SubmissionImageAttachment | null {
-  if (file.bytes.length === 0) return null;
-  const contentType = resolveContentType(file);
-  const inline = contentType.startsWith("image/");
+  const verdict = validateSubmissionImage(file);
+  if (!verdict.ok) return null;
   return {
-    filename: safeImageFilename(file.name, contentType),
+    filename: safeImageFilename(file.name, verdict.contentType),
     content: file.bytes.toString("base64"),
-    contentType,
-    ...(inline ? { contentId: FEATURED_IMAGE_CONTENT_ID } : {}),
+    contentType: verdict.contentType,
+    contentId: FEATURED_IMAGE_CONTENT_ID,
   };
 }

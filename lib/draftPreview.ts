@@ -41,9 +41,53 @@ export function parseDraftLocale(value: string | null): DraftLocale | null {
   return null;
 }
 
+export const DRAFT_LOCALE_LABELS: Record<DraftLocale, string> = {
+  en: "English",
+  ar: "Arabic",
+  es: "Spanish",
+  fr: "French",
+};
+
 export function articlePath(locale: DraftLocale, slug: string): string {
   if (locale === "en") return `/blogs-and-articles/${slug}`;
   return `/${locale}/blogs-and-articles/${slug}`;
+}
+
+export function resolveSiteBaseUrl(env: Record<string, string | undefined>): string | null {
+  const raw = env.NEXT_PUBLIC_SITE_URL?.trim() || env.SITE_URL?.trim() || "";
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
+export function buildDraftPreviewUrl(input: {
+  siteBaseUrl: string;
+  secret: string;
+  slug: string;
+  locale?: DraftLocale;
+}): string | null {
+  const secret = input.secret.trim();
+  const locale = input.locale ?? "en";
+  if (!secret || !isSafeSlug(input.slug)) return null;
+  if (!(DRAFT_LOCALES as readonly string[]).includes(locale)) return null;
+  let origin: string;
+  try {
+    const base = new URL(input.siteBaseUrl);
+    if (base.protocol !== "https:" && base.protocol !== "http:") return null;
+    origin = base.origin;
+  } catch {
+    return null;
+  }
+  const url = new URL("/api/draft-mode/enable", origin);
+  url.searchParams.set("secret", secret);
+  url.searchParams.set("slug", input.slug);
+  url.searchParams.set("locale", locale);
+  return url.toString();
 }
 
 export function exitPreviewPath(locale: string, slug: string): string {

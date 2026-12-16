@@ -1592,7 +1592,7 @@
       "contentLabel": "Contenido del Artículo",
       "contentPlaceholder": "Escribe tu artículo aquí... (Mínimo 500 caracteres)",
       "imageLabel": "Imagen Destacada",
-      "imageHelp": "Sube una imagen de alta calidad (JPG, PNG, WebP - Máx 5MB)",
+      "imageHelp": "Sube una imagen de alta calidad (JPG, PNG, WebP o GIF). Máximo 4 MB.",
       "imageButton": "Elegir Imagen",
       "imageSelected": "Imagen Seleccionada",
       "changeImage": "Cambiar Imagen",
@@ -1609,7 +1609,7 @@
       "tagsLabel": "Etiquetas (Opcional)",
       "tagsPlaceholder": "Añadir etiquetas pertinentes (separadas por comas)",
       "showAuthorLabel": "Mostrar mi nombre como autor",
-      "showAuthorHelp": "Si está marcado, tu nombre se mostrará con el artículo. De lo contrario, se publicará como 'Anónimo'.",
+      "showAuthorHelp": "Si está marcado, tu nombre se mostrará con el artículo. De lo contrario, se publicará como 'ALEF Team'.",
       "submitButton": "Enviar para Revisión",
       "submitting": "Enviando...",
       "cancel": "Cancelar"

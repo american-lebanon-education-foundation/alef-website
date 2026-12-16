@@ -2,7 +2,7 @@
 
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/lib/firebase";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import {
@@ -15,8 +15,22 @@ import {
     BookOpen
 } from "lucide-react";
 import { Link } from "@/i18n/routing";
+import { featuredImageClientError, keptImageError, submissionFailureMessage } from "@/lib/articleSubmissionFormat";
+import { todayInNewYork } from "@/lib/publishedDate";
 
-export default function SubmitArticlePage() {
+export interface AuthorOption {
+    name: string;
+    image?: string;
+}
+
+const SUBMISSION_STEPS = [
+    "Uploading featured image...",
+    "Generating summary & translating into Arabic, Spanish, and French...",
+    "Saving formatted draft in Sanity...",
+    "Sending review email...",
+];
+
+export default function SubmitArticlePage({ authors = [{ name: "ALEF Team", image: "/home/logo.webp" }] }: { authors?: AuthorOption[] }) {
     const t = useTranslations('SubmitArticlePage');
     const [user, loading] = useAuthState(auth);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -26,6 +40,7 @@ export default function SubmitArticlePage() {
         title: "",
         excerpt: "",
         content: "",
+        publishedAt: todayInNewYork(),
         showAuthorName: true
     });
     const [selectedImage, setSelectedImage] = useState<File | null>(null);
@@ -34,11 +49,29 @@ export default function SubmitArticlePage() {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
     
-    // Guest submission state
-    const [showContactModal, setShowContactModal] = useState(false);
-    const [guestName, setGuestName] = useState("");
+    // Author & Email state (mandatory in-form fields, defaulting to ALEF Team)
+    const [guestName, setGuestName] = useState("ALEF Team");
     const [guestEmail, setGuestEmail] = useState("");
-    const [guestError, setGuestError] = useState("");
+    const [showAuthorDropdown, setShowAuthorDropdown] = useState(false);
+    const [submittingStep, setSubmittingStep] = useState(0);
+
+    useEffect(() => {
+        if (!isSubmitting) {
+            setSubmittingStep(0);
+            return;
+        }
+        const interval = setInterval(() => {
+            setSubmittingStep((prev) => (prev + 1 < SUBMISSION_STEPS.length ? prev + 1 : prev));
+        }, 3200);
+        return () => clearInterval(interval);
+    }, [isSubmitting]);
+
+    const filteredAuthors = authors.filter((a) =>
+        a.name.toLowerCase().includes(guestName.trim().toLowerCase())
+    );
+    const selectedAuthorObj = authors.find(
+        (a) => a.name.toLowerCase() === guestName.trim().toLowerCase()
+    );
 
     // Handle input changes
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -54,18 +87,24 @@ export default function SubmitArticlePage() {
     };
 
     // Handle image selection
+    const rejectImage = (message: string) => {
+        setSelectedImage(null);
+        setImagePreview("");
+        if (fileInputRef.current) fileInputRef.current.value = "";
+        setErrors(prev => ({ ...prev, image: message }));
+    };
+
     const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-        if (file) {
-            // Validate file size (5MB max)
-            if (file.size > 5 * 1024 * 1024) {
-                setErrors(prev => ({ ...prev, image: "Image must be less than 5MB" }));
-                return;
-            }
-            setSelectedImage(file);
-            setImagePreview(URL.createObjectURL(file));
-            setErrors(prev => ({ ...prev, image: "" }));
+        if (!file) return;
+        const problem = featuredImageClientError(file);
+        if (problem) {
+            rejectImage(problem);
+            return;
         }
+        setSelectedImage(file);
+        setImagePreview(URL.createObjectURL(file));
+        setErrors(prev => ({ ...prev, image: "" }));
     };
 
     // Validate form
@@ -78,10 +117,12 @@ export default function SubmitArticlePage() {
             newErrors.title = t('validation.titleTooShort');
         }
 
-        if (!formData.excerpt.trim()) {
-            newErrors.excerpt = t('validation.excerptRequired');
-        } else if (formData.excerpt.length < 150) {
-            newErrors.excerpt = t('validation.excerptTooShort');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(formData.publishedAt)) {
+            newErrors.publishedAt = "Choose a publish date.";
+        }
+
+        if (formData.excerpt.length > 2000) {
+            newErrors.excerpt = "The excerpt is too long.";
         }
 
         if (!formData.content.trim()) {
@@ -90,9 +131,8 @@ export default function SubmitArticlePage() {
             newErrors.content = t('validation.contentTooShort');
         }
 
-        if (!selectedImage) {
-            newErrors.image = t('validation.imageRequired');
-        }
+        const imageError = keptImageError(errors.image, selectedImage);
+        if (imageError) newErrors.image = imageError;
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -101,33 +141,38 @@ export default function SubmitArticlePage() {
     // Handle initial form submission
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (isSubmitting) return;
 
-        if (!validateForm()) {
+        const nextErrors: Record<string, string> = {};
+        if (!guestName.trim()) {
+            nextErrors.author = "Author name is required";
+        }
+        const emailToUse = guestEmail.trim() || user?.email || "";
+        if (!emailToUse) {
+            nextErrors.email = "Email is required";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailToUse)) {
+            nextErrors.email = "Please enter a valid email address";
+        }
+
+        const formValid = validateForm();
+        if (Object.keys(nextErrors).length > 0) {
+            setErrors((prev) => ({ ...prev, ...nextErrors }));
+            return;
+        }
+        if (!formValid) {
             return;
         }
 
-        if (!user) {
-            setShowContactModal(true);
-        } else {
-            executeSubmit(user.displayName || 'Anonymous', user.email || '');
-        }
-    };
-
-    const handleGuestSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!guestName.trim() || !guestEmail.trim()) {
-            setGuestError('Name and email are required');
-            return;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) {
-            setGuestError('Please enter a valid email address');
-            return;
-        }
-        setShowContactModal(false);
-        executeSubmit(guestName, guestEmail);
+        executeSubmit(guestName.trim(), emailToUse);
     };
 
     const executeSubmit = async (submitterName: string, submitterEmail: string) => {
+        const imageError = keptImageError(errors.image, selectedImage);
+        if (imageError) {
+            setErrors(prev => ({ ...prev, image: imageError }));
+            return;
+        }
+
         setIsSubmitting(true);
         setErrors({});
 
@@ -136,10 +181,11 @@ export default function SubmitArticlePage() {
             formDataToSend.append('title', formData.title);
             formDataToSend.append('excerpt', formData.excerpt);
             formDataToSend.append('content', formData.content);
+            formDataToSend.append('publishedAt', formData.publishedAt);
             formDataToSend.append('showAuthorName', String(formData.showAuthorName));
             formDataToSend.append('name', submitterName);
             formDataToSend.append('email', submitterEmail);
-            if (selectedImage) {
+            if (selectedImage && !featuredImageClientError(selectedImage)) {
                 formDataToSend.append('image', selectedImage);
             }
 
@@ -148,10 +194,9 @@ export default function SubmitArticlePage() {
                 body: formDataToSend,
             });
 
-            const result = await response.json();
-
+            const raw = await response.text();
             if (!response.ok) {
-                throw new Error(result.error || 'Failed to submit article');
+                throw new Error(submissionFailureMessage(response.status, raw));
             }
 
             setIsSubmitted(true);
@@ -242,6 +287,7 @@ export default function SubmitArticlePage() {
                                 type="text"
                                 name="title"
                                 value={formData.title}
+                                maxLength={200}
                                 onChange={handleChange}
                                 placeholder={t('form.titlePlaceholder')}
                                 className={`w-full bg-blue/10 border ${errors.title ? 'border-red' : 'border-foreground/20'} rounded-xl px-4 py-3 font-oswald text-foreground placeholder:text-foreground/40 focus:outline-none focus:border-blue transition-colors`}
@@ -254,14 +300,39 @@ export default function SubmitArticlePage() {
                             )}
                         </div>
 
+                        {/* Publish date */}
+                        <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6 hover:border-blue/30 transition-colors">
+                            <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-3">
+                                Publish date
+                            </label>
+                            <input
+                                type="date"
+                                name="publishedAt"
+                                value={formData.publishedAt}
+                                onChange={handleChange}
+                                className={`w-full bg-blue/10 border ${errors.publishedAt ? 'border-red' : 'border-foreground/20'} rounded-xl px-4 py-3 font-oswald text-foreground focus:outline-none focus:border-blue transition-colors`}
+                            />
+                            {errors.publishedAt ? (
+                                <p className="mt-2 text-sm text-red font-oswald flex items-center gap-2">
+                                    <AlertCircle className="w-4 h-4" />
+                                    {errors.publishedAt}
+                                </p>
+                            ) : (
+                                <p className="mt-2 text-xs text-foreground/40 font-oswald">
+                                    Shown on the article. Defaults to today in New York.
+                                </p>
+                            )}
+                        </div>
+
                         {/* Excerpt */}
                         <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6 hover:border-blue/30 transition-colors">
                             <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-3">
-                                {t('form.excerptLabel')} <span className="text-red">*</span>
+                                {t('form.excerptLabel')}
                             </label>
                             <textarea
                                 name="excerpt"
                                 value={formData.excerpt}
+                                maxLength={2000}
                                 onChange={handleChange}
                                 placeholder={t('form.excerptPlaceholder')}
                                 rows={3}
@@ -275,7 +346,7 @@ export default function SubmitArticlePage() {
                                     </p>
                                 ) : (
                                     <p className="text-xs text-foreground/40 font-oswald">
-                                        {formData.excerpt.length} / 300 characters
+                                        Optional. A short summary is prepared when this is left blank. {formData.excerpt.length} / 2000
                                     </p>
                                 )}
                             </div>
@@ -289,6 +360,7 @@ export default function SubmitArticlePage() {
                             <textarea
                                 name="content"
                                 value={formData.content}
+                                maxLength={100000}
                                 onChange={handleChange}
                                 placeholder={t('form.contentPlaceholder')}
                                 rows={12}
@@ -311,12 +383,12 @@ export default function SubmitArticlePage() {
                         {/* Image Upload */}
                         <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6 hover:border-blue/30 transition-colors">
                             <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-3">
-                                {t('form.imageLabel')} <span className="text-red">*</span>
+                                {t('form.imageLabel')}
                             </label>
                             <input
                                 ref={fileInputRef}
                                 type="file"
-                                accept="image/*"
+                                accept="image/jpeg,image/png,image/webp,image/gif"
                                 onChange={handleImageChange}
                                 className="hidden"
                             />
@@ -326,6 +398,8 @@ export default function SubmitArticlePage() {
                             >
                                 {imagePreview ? (
                                     <div className="space-y-4">
+                                        {/* Local preview of a file the browser has not uploaded yet. */}
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img
                                             src={imagePreview}
                                             alt="Preview"
@@ -373,6 +447,98 @@ export default function SubmitArticlePage() {
                             </label>
                         </div>
 
+                        {/* Author & Email (Mandatory) */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-20">
+                            <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6 relative">
+                                <label htmlFor="authorInput" className="block font-oswald text-sm tracking-widest uppercase text-foreground/80 mb-3">
+                                    Author <span className="text-red">*</span>
+                                </label>
+                                <div className="relative flex items-center">
+                                    {selectedAuthorObj?.image && (
+                                        <img
+                                            src={selectedAuthorObj.image}
+                                            alt={selectedAuthorObj.name}
+                                            className="w-7 h-7 rounded-full object-cover bg-white border border-foreground/20 absolute left-3 pointer-events-none"
+                                        />
+                                    )}
+                                    <input
+                                        type="text"
+                                        id="authorInput"
+                                        autoComplete="off"
+                                        value={guestName}
+                                        onFocus={() => setShowAuthorDropdown(true)}
+                                        onBlur={() => setTimeout(() => setShowAuthorDropdown(false), 180)}
+                                        onChange={(e) => {
+                                            setGuestName(e.target.value);
+                                            setShowAuthorDropdown(true);
+                                            if (errors.author) setErrors(prev => ({ ...prev, author: "" }));
+                                        }}
+                                        placeholder="ALEF Team"
+                                        className={`w-full py-3 pr-4 bg-foreground/5 border border-foreground/20 rounded-xl font-oswald text-base text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-red transition-colors ${selectedAuthorObj?.image ? "pl-12" : "pl-4"}`}
+                                    />
+                                </div>
+                                {showAuthorDropdown && filteredAuthors.length > 0 && (
+                                    <div className="absolute left-6 right-6 top-[calc(100%-12px)] z-50 max-h-60 overflow-y-auto bg-background border border-foreground/20 rounded-xl shadow-2xl divide-y divide-foreground/10">
+                                        {filteredAuthors.map((author) => (
+                                            <button
+                                                key={author.name}
+                                                type="button"
+                                                onMouseDown={(e) => {
+                                                    e.preventDefault();
+                                                    setGuestName(author.name);
+                                                    setShowAuthorDropdown(false);
+                                                    if (errors.author) setErrors(prev => ({ ...prev, author: "" }));
+                                                }}
+                                                className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-foreground/10 transition-colors cursor-pointer"
+                                            >
+                                                {author.image ? (
+                                                    <img
+                                                        src={author.image}
+                                                        alt={author.name}
+                                                        className="w-8 h-8 rounded-full object-cover bg-white border border-foreground/15 shrink-0"
+                                                    />
+                                                ) : (
+                                                    <div className="w-8 h-8 rounded-full bg-foreground/10 flex items-center justify-center text-xs font-bebas text-foreground/60 shrink-0">
+                                                        {author.name.charAt(0).toUpperCase()}
+                                                    </div>
+                                                )}
+                                                <span className="font-oswald text-sm text-foreground">{author.name}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                                {errors.author && (
+                                    <p className="mt-2 text-sm font-oswald text-red flex items-center gap-2">
+                                        <AlertCircle className="w-4 h-4" />
+                                        {errors.author}
+                                    </p>
+                                )}
+                            </div>
+
+                            <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6">
+                                <label htmlFor="emailInput" className="block font-oswald text-sm tracking-widest uppercase text-foreground/80 mb-3">
+                                    Email <span className="text-red">*</span>
+                                </label>
+                                <input
+                                    type="email"
+                                    id="emailInput"
+                                    value={guestEmail || user?.email || ""}
+                                    onChange={(e) => {
+                                        setGuestEmail(e.target.value);
+                                        if (errors.email) setErrors(prev => ({ ...prev, email: "" }));
+                                    }}
+                                    placeholder="author@example.com"
+                                    className="w-full px-4 py-3 bg-foreground/5 border border-foreground/20 rounded-xl font-oswald text-base text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-red transition-colors"
+                                />
+                                {errors.email && (
+                                    <p className="mt-2 text-sm font-oswald text-red flex items-center gap-2">
+                                        <AlertCircle className="w-4 h-4" />
+                                        {errors.email}
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+
                         {/* Submit Buttons */}
                         <div className="flex flex-col sm:flex-row gap-4 pt-4">
                             <button
@@ -382,8 +548,8 @@ export default function SubmitArticlePage() {
                             >
                                 {isSubmitting ? (
                                     <>
-                                        <Loader2 className="w-5 h-5 animate-spin" />
-                                        {t('form.submitting')}
+                                        <Loader2 className="w-5 h-5 animate-spin shrink-0" />
+                                        <span>{SUBMISSION_STEPS[submittingStep]}</span>
                                     </>
                                 ) : (
                                     <>
@@ -459,75 +625,6 @@ export default function SubmitArticlePage() {
                     </div>
                 </div>
             </main>
-
-            {/* Guest Contact Modal */}
-            {showContactModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-background/80 backdrop-blur-sm">
-                    <div className="bg-blue/10 border border-blue/30 rounded-3xl p-8 max-w-md w-full shadow-2xl relative">
-                        <h3 className="text-3xl font-bebas text-foreground mb-2">Submit as Guest</h3>
-                        <p className="font-oswald text-foreground/60 mb-6">
-                            Please provide your name and email so we can contact you regarding your submission.
-                        </p>
-                        
-                        <form onSubmit={handleGuestSubmit} className="space-y-4">
-                            {guestError && (
-                                <div className="p-3 bg-red/10 border border-red/30 rounded-xl text-red text-sm font-oswald flex items-center gap-2">
-                                    <AlertCircle className="w-4 h-4 shrink-0" />
-                                    {guestError}
-                                </div>
-                            )}
-                            
-                            <div>
-                                <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-2">
-                                    Name <span className="text-red">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    value={guestName}
-                                    onChange={(e) => {
-                                        setGuestName(e.target.value);
-                                        setGuestError("");
-                                    }}
-                                    className="w-full bg-background border border-foreground/20 rounded-xl px-4 py-3 font-oswald text-foreground focus:outline-none focus:border-blue transition-colors"
-                                    placeholder="John Doe"
-                                />
-                            </div>
-                            
-                            <div>
-                                <label className="block font-oswald text-sm text-foreground/80 uppercase tracking-wider mb-2">
-                                    Email <span className="text-red">*</span>
-                                </label>
-                                <input
-                                    type="email"
-                                    value={guestEmail}
-                                    onChange={(e) => {
-                                        setGuestEmail(e.target.value);
-                                        setGuestError("");
-                                    }}
-                                    className="w-full bg-background border border-foreground/20 rounded-xl px-4 py-3 font-oswald text-foreground focus:outline-none focus:border-blue transition-colors"
-                                    placeholder="john@example.com"
-                                />
-                            </div>
-                            
-                            <div className="flex gap-4 pt-4">
-                                <button
-                                    type="button"
-                                    onClick={() => setShowContactModal(false)}
-                                    className="flex-1 px-4 py-3 bg-foreground/5 hover:bg-foreground/10 text-foreground font-oswald font-bold uppercase rounded-xl transition-all"
-                                >
-                                    Cancel
-                                </button>
-                                <button
-                                    type="submit"
-                                    className="flex-1 px-4 py-3 bg-red hover:bg-red/90 text-white font-oswald font-bold uppercase rounded-xl transition-all shadow-lg shadow-red/30"
-                                >
-                                    Submit
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            )}
         </div>
     );
 }
