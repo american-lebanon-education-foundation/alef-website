@@ -1,5 +1,5 @@
 // Set this to false to show Events and Testimonials in the menus, sitemap, and search results again.
-export const HIDE_EVENTS_AND_TESTIMONIALS = false;
+export const HIDE_EVENTS_AND_TESTIMONIALS = true;
 
 const HIDDEN_MENU_HREFS = new Set(["/events", "/testimonials"]);
 
