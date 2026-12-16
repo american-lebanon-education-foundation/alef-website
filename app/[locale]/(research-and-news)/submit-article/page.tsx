@@ -4,6 +4,7 @@ import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
+import { isExcludedSubmitArticleAuthor } from "@/lib/submitArticleAuthors";
 import SubmitArticleClient, { AuthorOption } from "./SubmitArticleClient";
 
 const PAGE_PATH = "/submit-article";
@@ -22,11 +23,12 @@ export default async function SubmitArticlePage({ params }: PageProps) {
 
   let authors: AuthorOption[] = [{ name: "ALEF Team", image: "/home/logo.webp" }];
   try {
-    const authorsRaw = await client.fetch<{ name?: string; image?: unknown }[]>(
-      `*[_type == "author" && defined(name.en)] | order(order asc, name.en asc) { "name": name.en, image }`
+    const authorsRaw = await client.fetch<{ name?: string; slug?: string; image?: unknown }[]>(
+      `*[_type == "author" && defined(name.en)] | order(order asc, name.en asc) { "name": name.en, "slug": slug.current, image }`
     );
     const seen = new Set<string>(["alef team"]);
     for (const a of authorsRaw) {
+      if (isExcludedSubmitArticleAuthor({ name: a.name, slug: a.slug })) continue;
       const name = a.name?.trim();
       if (!name || seen.has(name.toLowerCase())) continue;
       seen.add(name.toLowerCase());
