@@ -3,7 +3,8 @@ import { setRequestLocale } from "next-intl/server";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import { client } from "@/sanity/lib/client";
-import SubmitArticleClient from "./SubmitArticleClient";
+import { urlFor } from "@/sanity/lib/image";
+import SubmitArticleClient, { AuthorOption } from "./SubmitArticleClient";
 
 const PAGE_PATH = "/submit-article";
 
@@ -19,13 +20,19 @@ export default async function SubmitArticlePage({ params }: PageProps) {
   setRequestLocale(locale);
   const breadcrumbs = await buildBreadcrumbs(locale, PAGE_PATH);
 
-  let authorNames: string[] = ["ALEF Team"];
+  let authors: AuthorOption[] = [{ name: "ALEF Team", image: "/home/logo.webp" }];
   try {
-    const authorsRaw = await client.fetch<{ name?: string }[]>(
-      `*[_type == "author" && defined(name.en)] | order(order asc, name.en asc) { "name": name.en }`
+    const authorsRaw = await client.fetch<{ name?: string; image?: unknown }[]>(
+      `*[_type == "author" && defined(name.en)] | order(order asc, name.en asc) { "name": name.en, image }`
     );
-    const names = authorsRaw.map((a) => a.name?.trim()).filter(Boolean) as string[];
-    authorNames = Array.from(new Set(["ALEF Team", ...names]));
+    const seen = new Set<string>(["alef team"]);
+    for (const a of authorsRaw) {
+      const name = a.name?.trim();
+      if (!name || seen.has(name.toLowerCase())) continue;
+      seen.add(name.toLowerCase());
+      const imageUrl = a.image ? urlFor(a.image).width(80).height(80).url() : undefined;
+      authors.push({ name, image: imageUrl });
+    }
   } catch {
     // Fallback to ALEF Team if Sanity read fails
   }
@@ -33,7 +40,7 @@ export default async function SubmitArticlePage({ params }: PageProps) {
   return (
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
-      <SubmitArticleClient authors={authorNames} />
+      <SubmitArticleClient authors={authors} />
     </>
   );
 }

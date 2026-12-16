@@ -2,7 +2,7 @@
 
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/lib/firebase";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import {
@@ -18,7 +18,19 @@ import { Link } from "@/i18n/routing";
 import { featuredImageClientError, keptImageError, submissionFailureMessage } from "@/lib/articleSubmissionFormat";
 import { todayInNewYork } from "@/lib/publishedDate";
 
-export default function SubmitArticlePage({ authors = ["ALEF Team"] }: { authors?: string[] }) {
+export interface AuthorOption {
+    name: string;
+    image?: string;
+}
+
+const SUBMISSION_STEPS = [
+    "Uploading featured image...",
+    "Generating summary & translating into Arabic, Spanish, and French...",
+    "Saving formatted draft in Sanity...",
+    "Sending review email...",
+];
+
+export default function SubmitArticlePage({ authors = [{ name: "ALEF Team", image: "/home/logo.webp" }] }: { authors?: AuthorOption[] }) {
     const t = useTranslations('SubmitArticlePage');
     const [user, loading] = useAuthState(auth);
     const fileInputRef = useRef<HTMLInputElement>(null);
@@ -40,6 +52,26 @@ export default function SubmitArticlePage({ authors = ["ALEF Team"] }: { authors
     // Author & Email state (mandatory in-form fields, defaulting to ALEF Team)
     const [guestName, setGuestName] = useState("ALEF Team");
     const [guestEmail, setGuestEmail] = useState("");
+    const [showAuthorDropdown, setShowAuthorDropdown] = useState(false);
+    const [submittingStep, setSubmittingStep] = useState(0);
+
+    useEffect(() => {
+        if (!isSubmitting) {
+            setSubmittingStep(0);
+            return;
+        }
+        const interval = setInterval(() => {
+            setSubmittingStep((prev) => (prev + 1 < SUBMISSION_STEPS.length ? prev + 1 : prev));
+        }, 3200);
+        return () => clearInterval(interval);
+    }, [isSubmitting]);
+
+    const filteredAuthors = authors.filter((a) =>
+        a.name.toLowerCase().includes(guestName.trim().toLowerCase())
+    );
+    const selectedAuthorObj = authors.find(
+        (a) => a.name.toLowerCase() === guestName.trim().toLowerCase()
+    );
 
     // Handle input changes
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -416,28 +448,65 @@ export default function SubmitArticlePage({ authors = ["ALEF Team"] }: { authors
                         </div>
 
                         {/* Author & Email (Mandatory) */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-20">
+                            <div className="bg-foreground/5 backdrop-blur-sm border border-foreground/10 rounded-2xl p-6 relative">
                                 <label htmlFor="authorInput" className="block font-oswald text-sm tracking-widest uppercase text-foreground/80 mb-3">
                                     Author <span className="text-red">*</span>
                                 </label>
-                                <input
-                                    type="text"
-                                    id="authorInput"
-                                    list="sanity-authors-list"
-                                    value={guestName}
-                                    onChange={(e) => {
-                                        setGuestName(e.target.value);
-                                        if (errors.author) setErrors(prev => ({ ...prev, author: "" }));
-                                    }}
-                                    placeholder="ALEF Team"
-                                    className="w-full px-4 py-3 bg-foreground/5 border border-foreground/20 rounded-xl font-oswald text-base text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-red transition-colors"
-                                />
-                                <datalist id="sanity-authors-list">
-                                    {authors.map((authorName) => (
-                                        <option key={authorName} value={authorName} />
-                                    ))}
-                                </datalist>
+                                <div className="relative flex items-center">
+                                    {selectedAuthorObj?.image && (
+                                        <img
+                                            src={selectedAuthorObj.image}
+                                            alt={selectedAuthorObj.name}
+                                            className="w-7 h-7 rounded-full object-cover bg-white border border-foreground/20 absolute left-3 pointer-events-none"
+                                        />
+                                    )}
+                                    <input
+                                        type="text"
+                                        id="authorInput"
+                                        autoComplete="off"
+                                        value={guestName}
+                                        onFocus={() => setShowAuthorDropdown(true)}
+                                        onBlur={() => setTimeout(() => setShowAuthorDropdown(false), 180)}
+                                        onChange={(e) => {
+                                            setGuestName(e.target.value);
+                                            setShowAuthorDropdown(true);
+                                            if (errors.author) setErrors(prev => ({ ...prev, author: "" }));
+                                        }}
+                                        placeholder="ALEF Team"
+                                        className={`w-full py-3 pr-4 bg-foreground/5 border border-foreground/20 rounded-xl font-oswald text-base text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-red transition-colors ${selectedAuthorObj?.image ? "pl-12" : "pl-4"}`}
+                                    />
+                                </div>
+                                {showAuthorDropdown && filteredAuthors.length > 0 && (
+                                    <div className="absolute left-6 right-6 top-[calc(100%-12px)] z-50 max-h-60 overflow-y-auto bg-background border border-foreground/20 rounded-xl shadow-2xl divide-y divide-foreground/10">
+                                        {filteredAuthors.map((author) => (
+                                            <button
+                                                key={author.name}
+                                                type="button"
+                                                onMouseDown={(e) => {
+                                                    e.preventDefault();
+                                                    setGuestName(author.name);
+                                                    setShowAuthorDropdown(false);
+                                                    if (errors.author) setErrors(prev => ({ ...prev, author: "" }));
+                                                }}
+                                                className="w-full flex items-center gap-3 px-4 py-2.5 text-left hover:bg-foreground/10 transition-colors cursor-pointer"
+                                            >
+                                                {author.image ? (
+                                                    <img
+                                                        src={author.image}
+                                                        alt={author.name}
+                                                        className="w-8 h-8 rounded-full object-cover bg-white border border-foreground/15 shrink-0"
+                                                    />
+                                                ) : (
+                                                    <div className="w-8 h-8 rounded-full bg-foreground/10 flex items-center justify-center text-xs font-bebas text-foreground/60 shrink-0">
+                                                        {author.name.charAt(0).toUpperCase()}
+                                                    </div>
+                                                )}
+                                                <span className="font-oswald text-sm text-foreground">{author.name}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
                                 {errors.author && (
                                     <p className="mt-2 text-sm font-oswald text-red flex items-center gap-2">
                                         <AlertCircle className="w-4 h-4" />
@@ -479,8 +548,8 @@ export default function SubmitArticlePage({ authors = ["ALEF Team"] }: { authors
                             >
                                 {isSubmitting ? (
                                     <>
-                                        <Loader2 className="w-5 h-5 animate-spin" />
-                                        {t('form.submitting')}
+                                        <Loader2 className="w-5 h-5 animate-spin shrink-0" />
+                                        <span>{SUBMISSION_STEPS[submittingStep]}</span>
                                     </>
                                 ) : (
                                     <>
