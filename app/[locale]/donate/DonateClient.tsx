@@ -61,13 +61,17 @@ export default function DonatePage() {
         });
 
         try {
+            const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+            if (user) {
+                headers.Authorization = `Bearer ${await user.getIdToken()}`;
+            }
+
             const response = await fetch('/api/checkout', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers,
                 body: JSON.stringify({
                     amount: amount,
                     donationType: donationType,
-                    ...(user && { userId: user.uid, userEmail: user.email })
                 }),
             });
 
@@ -170,11 +174,13 @@ export default function DonatePage() {
 
             const data = await res.json();
 
-            if (data.verified) {
-                // Code verified — now open the portal
+            if (data.verified && typeof data.portalGrant === 'string' && data.portalGrant) {
+                // Code verified. Open the portal.
                 setPortalStep('verified');
                 sendGAEvent('event', 'portal_verification_success');
-                await handleOpenPortal();
+                await handleOpenPortal(data.portalGrant);
+            } else if (data.verified) {
+                setPortalError(t('portal.genericError'));
             } else {
                 setPortalError(data.error || t('portal.invalidCode'));
                 sendGAEvent('event', 'portal_verification_failure', { error: data.error });
@@ -188,14 +194,17 @@ export default function DonatePage() {
     };
 
     // Step 3: Open the portal (only after verification)
-    const handleOpenPortal = async () => {
+    const handleOpenPortal = async (portalGrant: string) => {
         setPortalLoading(true);
 
         try {
             const res = await fetch('/api/create-portal-session', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: portalEmail, verified: true }),
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Portal-Grant': portalGrant,
+                },
+                body: JSON.stringify({}),
             });
 
             const data = await res.json();

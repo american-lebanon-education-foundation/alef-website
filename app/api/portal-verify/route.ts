@@ -1,84 +1,47 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import Stripe from 'stripe';
+import * as admin from 'firebase-admin';
+import { db } from '@/lib/firebaseAdmin';
+import { createPortalGrant, portalGrantSecret } from '@/lib/portalGrant';
+import {
+    decidePortalSend,
+    decidePortalVerify,
+    generatePortalCode,
+    portalVerificationDocId,
+    readCodeRecord,
+    type CodeRecord,
+    type PortalDecision,
+} from '@/lib/portalVerification';
+import { PUBLIC_SERVER_ERROR } from '@/lib/publicError';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
-// In-memory store for verification codes
-// In production, consider using Redis or a database
-const verificationCodes = new Map<string, {
-    code: string;
-    expiresAt: number;
-    attempts: number;
-    lastSentAt: number;
-}>();
-
-// Clean up expired codes every 10 minutes
-setInterval(() => {
-    const now = Date.now();
-    for (const [key, value] of verificationCodes.entries()) {
-        if (now > value.expiresAt) {
-            verificationCodes.delete(key);
-        }
-    }
-}, 10 * 60 * 1000);
-
-function generateCode(): string {
-    return Math.floor(100000 + Math.random() * 900000).toString();
+function storedCodeRecord(record: CodeRecord) {
+    return {
+        codeHash: record.codeHash,
+        attempts: record.attempts,
+        lastSentAt: record.lastSentAt,
+        expiresAt: admin.firestore.Timestamp.fromMillis(record.expiresAt),
+        lockedUntil: typeof record.lockedUntil === 'number'
+            ? admin.firestore.Timestamp.fromMillis(record.lockedUntil)
+            : null,
+    };
 }
 
-export async function POST(req: Request) {
-    try {
-        const { email, code, action } = await req.json();
+async function donorHasStripeCustomer(email: string): Promise<boolean> {
+    const customers = await stripe.customers.list({ email, limit: 1 });
+    return customers.data.length > 0;
+}
 
-        if (!email || !email.includes('@')) {
-            return NextResponse.json({ error: 'Valid email is required' }, { status: 400 });
-        }
-
-        const normalizedEmail = email.toLowerCase().trim();
-
-        // ==================== SEND CODE ====================
-        if (action === 'send') {
-            // 1. First verify this email exists as a Stripe customer
-            const customers = await stripe.customers.list({
-                email: normalizedEmail,
-                limit: 1,
-            });
-
-            if (customers.data.length === 0) {
-                return NextResponse.json(
-                    { error: 'No donation history found for this email.', errorType: 'not_found' },
-                    { status: 404 }
-                );
-            }
-
-            // 2. Rate limiting: max 3 codes per email in 15 minutes
-            const existing = verificationCodes.get(normalizedEmail);
-            if (existing && Date.now() - existing.lastSentAt < 60000) {
-                return NextResponse.json(
-                    { error: 'Please wait at least 1 minute before requesting a new code.' },
-                    { status: 429 }
-                );
-            }
-
-            // 3. Generate and store the code (expires in 10 minutes)
-            const verificationCode = generateCode();
-            verificationCodes.set(normalizedEmail, {
-                code: verificationCode,
-                expiresAt: Date.now() + 10 * 60 * 1000, // 10 min
-                attempts: 0,
-                lastSentAt: Date.now(),
-            });
-
-            // 4. Send the code via email
-            const fromEmail = process.env.RESEND_FROM_EMAIL || 'ALEF <noreply@usalef.org>';
-
-            await resend.emails.send({
-                from: fromEmail,
-                to: normalizedEmail,
-                subject: 'Your ALEF Verification Code',
-                html: `
+async function sendCodeEmail(email: string, verificationCode: string): Promise<void> {
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'ALEF <noreply@usalef.org>';
+    await resend.emails.send({
+        from: fromEmail,
+        to: email,
+        subject: 'Your ALEF Verification Code',
+        html: `
           <div style="font-family: 'Arial', sans-serif; max-width: 480px; margin: 0 auto; padding: 40px 20px;">
             <div style="text-align: center; margin-bottom: 30px;">
               <h1 style="font-size: 24px; color: #1a1a1a; margin: 0;">ALEF</h1>
@@ -96,62 +59,69 @@ export async function POST(req: Request) {
             </p>
           </div>
         `,
-            });
+    });
+}
 
-            return NextResponse.json({ success: true, message: 'Verification code sent.' });
+export async function POST(req: Request) {
+    try {
+        const body = await req.json().catch(() => null);
+        const record = body && typeof body === 'object' && !Array.isArray(body)
+            ? body as Record<string, unknown>
+            : {};
+        const email = typeof record.email === 'string' ? record.email : '';
+        const action = record.action;
+        const code = typeof record.code === 'string' ? record.code : '';
+
+        if (!email.includes('@')) {
+            return NextResponse.json({ error: 'Valid email is required' }, { status: 400 });
         }
 
-        // ==================== VERIFY CODE ====================
-        if (action === 'verify') {
-            if (!code) {
-                return NextResponse.json({ error: 'Verification code is required.' }, { status: 400 });
-            }
-
-            const stored = verificationCodes.get(normalizedEmail);
-
-            if (!stored) {
-                return NextResponse.json(
-                    { error: 'No verification code found. Please request a new one.' },
-                    { status: 400 }
-                );
-            }
-
-            // Check expiry
-            if (Date.now() > stored.expiresAt) {
-                verificationCodes.delete(normalizedEmail);
-                return NextResponse.json(
-                    { error: 'Code has expired. Please request a new one.' },
-                    { status: 400 }
-                );
-            }
-
-            // Check max attempts (prevent brute force)
-            if (stored.attempts >= 5) {
-                verificationCodes.delete(normalizedEmail);
-                return NextResponse.json(
-                    { error: 'Too many failed attempts. Please request a new code.' },
-                    { status: 429 }
-                );
-            }
-
-            // Verify the code
-            if (stored.code !== code.trim()) {
-                stored.attempts += 1;
-                return NextResponse.json(
-                    { error: 'Invalid code. Please try again.' },
-                    { status: 400 }
-                );
-            }
-
-            // Code is valid - clean up and return success
-            verificationCodes.delete(normalizedEmail);
-            return NextResponse.json({ verified: true });
+        const normalizedEmail = email.toLowerCase().trim();
+        if (action !== 'send' && action !== 'verify') {
+            return NextResponse.json({ error: 'Invalid action.' }, { status: 400 });
         }
 
-        return NextResponse.json({ error: 'Invalid action.' }, { status: 400 });
+        const secret = portalGrantSecret();
+        if (!secret) {
+            console.error('Portal grant secret is not configured');
+            return NextResponse.json({ error: PUBLIC_SERVER_ERROR }, { status: 500 });
+        }
 
-    } catch (err: any) {
+        const donor = action === 'send' ? await donorHasStripeCustomer(normalizedEmail) : false;
+        const nextCode = generatePortalCode();
+        const ref = db.collection('portalVerificationCodes').doc(portalVerificationDocId(normalizedEmail));
+        const decision: PortalDecision = await db.runTransaction(async (tx) => {
+            const snap = await tx.get(ref);
+            const existing = snap.exists ? readCodeRecord(snap.data()) : null;
+            const now = Date.now();
+            const next = action === 'send'
+                ? decidePortalSend({ now, isDonor: donor, existing, secret, nextCode })
+                : decidePortalVerify({ now, existing, secret, submittedCode: code });
+            if (next.remove) tx.delete(ref);
+            else if (next.write) tx.set(ref, storedCodeRecord(next.write));
+            return next;
+        });
+
+        if (decision.deliverCode) {
+            await sendCodeEmail(normalizedEmail, decision.deliverCode);
+        }
+
+        if (decision.status === 200 && action === 'verify') {
+            return NextResponse.json(
+                {
+                    verified: true,
+                    portalGrant: createPortalGrant(normalizedEmail, secret),
+                },
+                { headers: { 'Cache-Control': 'no-store' } },
+            );
+        }
+
+        return NextResponse.json(decision.body, {
+            status: decision.status,
+            headers: { 'Cache-Control': 'no-store' },
+        });
+    } catch (err: unknown) {
         console.error('Portal verify error:', err);
-        return NextResponse.json({ error: err.message }, { status: 500 });
+        return NextResponse.json({ error: PUBLIC_SERVER_ERROR }, { status: 500 });
     }
 }

@@ -1,76 +1,58 @@
 import { NextResponse } from 'next/server';
-import { db } from '@/lib/firebaseAdmin';
-import * as admin from 'firebase-admin';
+import { applyDonationLinkWrites } from '@/lib/applyDonationLinkWrites';
+import { adminAuth, db } from '@/lib/firebaseAdmin';
+import { linkDonationsResponse, type StoredDonation } from '@/lib/linkDonations';
+import { PUBLIC_SERVER_ERROR } from '@/lib/publicError';
+
+// The uid and email come from the verified Firebase ID token.
+
+async function readBody(req: Request): Promise<unknown> {
+  try {
+    return await req.json();
+  } catch {
+    return {};
+  }
+}
 
 export async function POST(req: Request) {
-    try {
-        const { userId, userEmail } = await req.json();
-
-        if (!userId || !userEmail) {
-            return NextResponse.json({ error: 'Missing userId or email' }, { status: 400 });
-        }
-
-        // Find all anonymous donations with this email
+  try {
+    const body = await readBody(req);
+    const result = await linkDonationsResponse({
+      authorization: req.headers.get('authorization'),
+      body,
+      verifyIdToken: (token) => adminAuth.verifyIdToken(token, true),
+      findAnonymousDonations: async (email) => {
         const anonymousDonations = await db
-            .collection('donations')
-            .where('email', '==', userEmail)
-            .where('userId', '==', 'anonymous')
-            .get();
+          .collection('donations')
+          .where('email', '==', email)
+          .where('userId', '==', 'anonymous')
+          .get();
 
-        if (anonymousDonations.empty) {
-            return NextResponse.json({ linked: 0 });
-        }
+        return anonymousDonations.docs.map((doc) => {
+          const data = doc.data();
+          const date = data.date as StoredDonation['date'];
+          return {
+            id: doc.id,
+            amount: typeof data.amount === 'number' ? data.amount : undefined,
+            date: date && typeof date.toDate === 'function' ? date : undefined,
+            donationType: typeof data.donationType === 'string' ? data.donationType : undefined,
+            stripeSessionId: typeof data.stripeSessionId === 'string' ? data.stripeSessionId : undefined,
+            stripeCustomerId: typeof data.stripeCustomerId === 'string' ? data.stripeCustomerId : undefined,
+          };
+        });
+      },
+    });
 
-        const batch = db.batch();
-        const userRef = db.collection('users').doc(userId);
-        let totalAmount = 0;
-        let latestDate = new Date(0);
-
-        for (const doc of anonymousDonations.docs) {
-            const donation = doc.data();
-
-            // Update the donation record to link it to this user
-            batch.update(doc.ref, { userId: userId });
-
-            // Add to user's payment_history sub-collection
-            batch.set(
-                userRef.collection('payment_history').doc(doc.id),
-                {
-                    amount: donation.amount,
-                    date: donation.date?.toDate?.() || new Date(),
-                    type: donation.donationType || 'one-time',
-                    stripePaymentId: donation.stripeSessionId || doc.id,
-                },
-                { merge: true }
-            );
-
-            totalAmount += donation.amount || 0;
-            const donationDate = donation.date?.toDate?.() || new Date();
-            if (donationDate > latestDate) {
-                latestDate = donationDate;
-            }
-
-            // If this donation has a stripeCustomerId, link it to the user
-            if (donation.stripeCustomerId) {
-                batch.set(userRef, { stripeCustomerId: donation.stripeCustomerId }, { merge: true });
-            }
-        }
-
-        // Update user's total donation amount
-        batch.set(
-            userRef,
-            {
-                totalDonated: admin.firestore.FieldValue.increment(totalAmount),
-                lastDonationDate: latestDate,
-            },
-            { merge: true }
-        );
-
-        await batch.commit();
-
-        return NextResponse.json({ linked: anonymousDonations.size });
-    } catch (err: any) {
-        console.error('Error linking donations:', err);
-        return NextResponse.json({ error: err.message }, { status: 500 });
+    if (result.plan) {
+      await applyDonationLinkWrites(result.plan);
     }
+
+    return NextResponse.json(result.body, {
+      status: result.status,
+      headers: { 'Cache-Control': 'no-store' },
+    });
+  } catch (err: unknown) {
+    console.error('Error linking donations:', err);
+    return NextResponse.json({ error: PUBLIC_SERVER_ERROR }, { status: 500 });
+  }
 }
