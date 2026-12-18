@@ -1139,8 +1139,7 @@
       "validAmount": "Please enter a valid amount",
       "selectTier": "Please select a tier or enter an amount.",
       "paymentError": "Payment Error: ",
-      "connectError": "Could not connect to payment server.",
-      "loginRequired": "You must be logged in to donate. Would you like to log in now?"
+      "connectError": "Could not connect to payment server."
     },
     "trust": {
       "status": "Registered 501(c)(3) nonprofit",

@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import DonateClient from "./DonateClient";
+import DafWidgetSlot from "./DafWidgetSlot";
 
 const PAGE_PATH = "/donate";
 
@@ -21,6 +22,7 @@ export default async function DonatePage({ params }: PageProps) {
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
       <DonateClient />
+      <DafWidgetSlot />
     </>
   );
 }
