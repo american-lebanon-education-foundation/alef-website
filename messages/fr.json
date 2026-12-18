@@ -1139,8 +1139,7 @@
       "validAmount": "Veuillez entrer un montant valide",
       "selectTier": "Veuillez sélectionner un niveau ou entrer un montant.",
       "paymentError": "Erreur de Paiement : ",
-      "connectError": "Impossible de se connecter au serveur de paiement.",
-      "loginRequired": "Vous devez être connecté pour faire un don. Voulez-vous vous connecter maintenant ?"
+      "connectError": "Impossible de se connecter au serveur de paiement."
     },
     "trust": {
       "status": "Organisme sans but lucratif enregistré 501(c)(3)",

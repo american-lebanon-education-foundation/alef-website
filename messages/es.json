@@ -1133,8 +1133,7 @@
       "validAmount": "Por favor ingrese una cantidad válida",
       "selectTier": "Por favor seleccione un nivel o ingrese una cantidad.",
       "paymentError": "Error de Pago: ",
-      "connectError": "No se pudo conectar al servidor de pagos.",
-      "loginRequired": "Debes iniciar sesión para donar. ¿Quieres iniciar sesión ahora?"
+      "connectError": "No se pudo conectar al servidor de pagos."
     },
     "trust": {
       "status": "Organización sin fines de lucro registrada 501(c)(3)",

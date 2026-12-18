@@ -22,7 +22,7 @@ export default async function SuccessPage({ params }: PageProps) {
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
       <Suspense fallback={null}>
-        <SuccessClient />
+        <SuccessClient showStagedCopy={process.env.MONTHLY_DEFAULT_ENABLED === "true"} />
       </Suspense>
     </>
   );
