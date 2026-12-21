@@ -271,7 +271,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
 
                 {/* Metadata Row */}
-                <div className="flex flex-wrap items-center gap-y-6 gap-x-12 py-8 border-y border-foreground/60 mb-16">
+                <div className={`flex flex-wrap items-center gap-y-6 gap-x-12 py-8 border-y border-foreground/60 ${isDraft ? "mb-16" : "mb-0"}`}>
                     {/* Author */}
                     <div className="flex items-center gap-4">
                         {post.author?.image ? (
@@ -321,6 +321,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     </div>
                 </div>
 
+                {isDraft ? null : (
+                    <div className="pt-8 pb-8 md:pt-10 md:pb-10 text-start">
+                        <ShareEmbed
+                            path={`/blogs-and-articles/${slug}`}
+                            title={post.title}
+                            description={post.excerpt || post.title}
+                            imageUrl={post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined}
+                            embedPath={`/embed/article/${slug}`}
+                            divided={false}
+                        />
+                    </div>
+                )}
+
                 {/* Main Hero Image */}
                 {
                     post.mainImage && (
@@ -349,18 +362,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         )}
                     </ArticleProgressClient>
                 </article>
-
-                {isDraft ? null : (
-                    <div className="mb-16">
-                        <ShareEmbed
-                            path={`/blogs-and-articles/${slug}`}
-                            title={post.title}
-                            description={post.excerpt || post.title}
-                            imageUrl={post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined}
-                            embedPath={`/embed/article/${slug}`}
-                        />
-                    </div>
-                )}
 
                 {/* Bottom Navigation */}
                 <div className="border-t border-foreground/60 pt-16 pb-32 flex flex-col items-center">

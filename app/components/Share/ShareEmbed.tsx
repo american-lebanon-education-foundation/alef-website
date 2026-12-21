@@ -32,6 +32,7 @@ export type ShareEmbedProps = {
   embedPath?: string;
   variant?: "full" | "compact" | "inline";
   tone?: "default" | "onDark";
+  divided?: boolean;
 };
 
 async function copyText(value: string): Promise<boolean> {
@@ -91,6 +92,7 @@ export default function ShareEmbed({
   embedPath,
   variant = "full",
   tone = "default",
+  divided = true,
 }: ShareEmbedProps) {
   const locale = useLocale();
   const t = useTranslations("ShareEmbed");
@@ -261,7 +263,9 @@ export default function ShareEmbed({
     <section
       className={
         variant === "full"
-          ? `w-full border-t ${onDark ? "border-white/20" : "border-foreground/20"} pt-10`
+          ? divided
+            ? `w-full border-t ${onDark ? "border-white/20" : "border-foreground/20"} pt-10`
+            : "w-full"
           : "w-full"
       }
       aria-labelledby={variant === "full" ? headingId : undefined}
