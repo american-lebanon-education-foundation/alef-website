@@ -4,6 +4,7 @@ import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import { HIDE_EVENTS_AND_TESTIMONIALS } from "@/lib/navVisibility";
 import EventsClient from "./EventsClient";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 const PAGE_PATH = "/events";
 
@@ -24,6 +25,7 @@ export default async function EventsPage({ params }: PageProps) {
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
       <EventsClient />
+      <ShareEmbedSection locale={locale} path={PAGE_PATH} />
     </>
   );
 }

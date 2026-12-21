@@ -9,7 +9,7 @@ export default async function PodcastsPage() {
     const query = `*[_type == "podcast"] | order(publishedAt desc) {
         _id,
         "title": coalesce(title[$locale], title.en, title),
-        slug,
+        "slug": slug.current,
         videoUrl,
         publishedAt
     }`;

@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import BookRecommendationsClient from "./BookRecommendationsClient";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 const PAGE_PATH = "/book-recommendations";
 
@@ -21,6 +22,7 @@ export default async function BookRecommendationsPage({ params }: PageProps) {
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
       <BookRecommendationsClient />
+      <ShareEmbedSection locale={locale} path={PAGE_PATH} />
     </>
   );
 }

@@ -51,6 +51,7 @@ export const BLOG_POST_QUERY = `
       slug,
       publishedAt,
       authorName,
+      "excerpt": coalesce(excerpt[$locale], excerpt.en, excerpt),
       mainImage,
       author->{
         "name": coalesce(name[$locale], name.en, name),

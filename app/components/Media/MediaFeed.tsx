@@ -17,6 +17,8 @@ export interface MediaItem {
     mainImage?: SanityImageSource;
     platform?: string;
     transcriptUrl?: string;
+    slug?: string | { current?: string };
+    description?: string;
 }
 
 interface MediaFeedProps {
@@ -142,10 +144,14 @@ export default function MediaFeed({ items, type }: MediaFeedProps) {
                 {paginatedItems.length > 0 ? (
                     paginatedItems.map((item) => {
                         const itemNumber = itemNumberMap.get(item._id);
+                        const slug = typeof item.slug === "string" ? item.slug : item.slug?.current;
                         return (
-                            <div key={item._id} className={type === 'short' ? 'w-full flex justify-center' : 'w-full'}>
+                            <div key={item._id} id={slug || item._id} className={type === 'short' ? 'w-full flex justify-center' : 'w-full'}>
                                 <VideoCard
                                     title={highlightText(item.title, searchQuery)}
+                                    shareTitle={item.title}
+                                    shareDescription={item.description}
+                                    shareSlug={slug}
                                     videoUrl={item.videoUrl}
                                     thumbnail={item.thumbnail || item.mainImage}
                                     publishedAt={item.publishedAt}

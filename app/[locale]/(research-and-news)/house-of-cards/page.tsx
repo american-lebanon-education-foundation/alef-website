@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import HouseOfCardsClient from "./HouseOfCardsClient";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 const PAGE_PATH = "/house-of-cards";
 
@@ -21,6 +22,7 @@ export default async function HouseOfCardsPage({ params }: PageProps) {
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
       <HouseOfCardsClient />
+      <ShareEmbedSection locale={locale} path={PAGE_PATH} />
     </>
   );
 }

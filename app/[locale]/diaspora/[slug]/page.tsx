@@ -6,7 +6,8 @@ import DiasporaBio from "@/app/components/Diaspora/DiasporaBio";
 import { Link } from "@/i18n/routing";
 import { getDiasporaProfile } from "@/lib/diaspora";
 import { DIASPORA_PROFILES_ENABLED, diasporaRobots } from "@/lib/diasporaFlag";
-import { languageAlternates, localizedUrl, SITE_NAME } from "@/lib/seo";
+import { absoluteAssetUrl, languageAlternates, localizedUrl, openGraphImages, SITE_NAME } from "@/lib/seo";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 export const revalidate = 60;
 
@@ -43,9 +44,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "profile",
       url: canonical,
       siteName: SITE_NAME,
-      images: profile.isExample
-        ? undefined
-        : [{ url: profile.imageSrc, alt: profile.imageAlt || name }],
+      images: openGraphImages(profile.isExample ? undefined : profile.imageSrc, profile.imageAlt || name),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${name} | ALEF`,
+      description,
+      images: [absoluteAssetUrl(profile.isExample ? undefined : profile.imageSrc)],
     },
   };
 }
@@ -136,6 +141,17 @@ export default async function DiasporaProfilePage({ params }: PageProps) {
             <DiasporaBio value={profile.bio} />
           )}
         </article>
+
+        <div className="mb-16">
+          <ShareEmbedSection
+            locale={locale}
+            path={`/diaspora/${profile.slug}`}
+            title={name}
+            description={shortBio}
+            imageUrl={profile.imageSrc}
+            padded={false}
+          />
+        </div>
 
         <div className="border-t border-foreground/60 pt-16 pb-32 flex flex-col items-center">
           <Link
