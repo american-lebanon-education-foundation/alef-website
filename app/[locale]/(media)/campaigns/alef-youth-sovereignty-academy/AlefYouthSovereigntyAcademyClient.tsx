@@ -1,32 +1,12 @@
 "use client";
 
-import { useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Share2, Check } from "lucide-react";
+import ShareEmbed from "@/app/components/Share/ShareEmbed";
 
 export default function AlefYouthSovereigntyAcademyPage() {
   const t = useTranslations("CampaignsPage.academy");
-  const [copied, setCopied] = useState(false);
-
-  const handleShare = useCallback(() => {
-    if (typeof window !== "undefined") {
-      const shareUrl = window.location.href;
-      if (navigator.share) {
-        navigator.share({
-          title: "ALEF Youth Sovereignty Academy",
-          text: "Support ALEF's newest project: The ALEF Youth Sovereignty Academy.",
-          url: shareUrl,
-        }).catch(() => {});
-      } else {
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 2500);
-        });
-      }
-    }
-  }, []);
 
   return (
     <main className="min-h-screen bg-background pt-32 pb-24 px-4 sm:px-6 md:px-12 flex flex-col items-center">
@@ -198,27 +178,6 @@ export default function AlefYouthSovereigntyAcademyPage() {
                 <div className="absolute top-0 -left-full w-full h-full bg-linear-to-r from-transparent via-white/30 to-transparent skew-x-[-20deg] group-hover:left-[150%] transition-all duration-700 ease-in-out z-0" />
               </Link>
 
-              {/* Secondary Button: Curtain Slide-Up Animation */}
-              <button
-                type="button"
-                onClick={handleShare}
-                className="group relative overflow-hidden border border-white/70 hover:border-white text-white font-bebas text-lg px-5 py-2.5 tracking-wider uppercase rounded-none transition-colors duration-300 cursor-pointer inline-flex items-center gap-2 bg-transparent isolate"
-              >
-                <span className="relative z-10 flex items-center gap-2 group-hover:text-blue transition-colors duration-300">
-                  {copied ? (
-                    <>
-                      <Check className="w-4 h-4 text-green-400 group-hover:text-blue" />
-                      <span>{t("copied")}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Share2 className="w-4 h-4" />
-                      <span>{t("shareBtn")}</span>
-                    </>
-                  )}
-                </span>
-                <div className="absolute inset-0 bg-white transform scale-y-0 origin-top group-hover:scale-y-100 group-hover:origin-bottom transition-transform duration-300 ease-out -z-10" />
-              </button>
             </div>
 
           </div>
@@ -226,6 +185,15 @@ export default function AlefYouthSovereigntyAcademyPage() {
         </div>
 
       </article>
+
+      {/* Upgraded from the original campaign Share button so platform links, copy, and embed stay usable. */}
+      <div className="w-full max-w-4xl mt-10">
+        <ShareEmbed
+          path="/campaigns/alef-youth-sovereignty-academy"
+          title="ALEF Youth Sovereignty Academy"
+          description="Support ALEF's newest project: The ALEF Youth Sovereignty Academy."
+        />
+      </div>
 
       {/* ── BACK TO CAMPAIGNS BUTTON (Matching Events Page Button Style & Animation) ── */}
       <div className="flex justify-center mt-12 relative z-10 w-full">

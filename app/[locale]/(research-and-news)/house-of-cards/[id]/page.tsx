@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
-import { buildBreadcrumbs, languageAlternates, localizedUrl, SITE_NAME } from "@/lib/seo";
+import { absoluteAssetUrl, buildBreadcrumbs, languageAlternates, localizedUrl, openGraphImages, SITE_NAME } from "@/lib/seo";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 // Prerender every dossier in every locale (the locale comes from the parent layout).
 export function generateStaticParams() {
@@ -27,7 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const pagePath = `/house-of-cards/${id}`;
     const canonical = localizedUrl(locale, pagePath);
 
-    const title = `${name} — ${role} | House of Cards`;
+    const title = `${name}: ${role} | House of Cards`;
+    const imageUrl = absoluteAssetUrl(cardRef.image);
     const description = summary || `Read the dossier of ${name} (${role}) in the House of Cards database.`;
 
     return {
@@ -43,20 +45,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
             siteName: SITE_NAME,
             title,
             description,
-            images: [
-                {
-                    url: cardRef.image,
-                    width: 800,
-                    height: 1067,
-                    alt: name,
-                }
-            ]
+            images: openGraphImages(imageUrl, name),
         },
         twitter: {
             card: 'summary_large_image',
             title,
             description,
-            images: [cardRef.image]
+            images: [imageUrl]
         }
     };
 }
@@ -76,6 +71,14 @@ export default async function CardDetailsPage({ params }: { params: Promise<{ id
         <>
             <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
             <CardDetailsClient params={params} />
+            <ShareEmbedSection
+                locale={locale}
+                path={`/house-of-cards/${id}`}
+                title={t(`cards.${id}.name`)}
+                description={t(`cards.${id}.summary`)}
+                imageUrl={CARD_DATA.find((card) => card.id === id)?.image}
+                embedPath={`/embed/card/${id}`}
+            />
         </>
     );
 }

@@ -4233,5 +4233,30 @@
     "successMessage": "Vous avez rejoint le mouvement avec succès. Surveillez votre boîte de réception pour des mises à jour exclusives.",
     "successClose": "Continuer sur le site",
     "errorGeneric": "Échec de la connexion. Veuillez réessayer."
+  },
+  "ShareEmbed": {
+    "kicker": "Partager",
+    "heading": "Partager et intégrer",
+    "intro": "Partagez cette page, copiez le lien canonique, ou collez le code d'intégration sur un site partenaire.",
+    "share": "Partager",
+    "nativeShare": "Partager via l'appareil",
+    "copyUrl": "Copier l'URL",
+    "copied": "Copié !",
+    "embed": "Intégrer",
+    "embedTitle": "Intégrer ce contenu",
+    "iframeTab": "Iframe",
+    "cardTab": "Carte HTML",
+    "copyCode": "Copier le code",
+    "close": "Fermer",
+    "iframeHelp": "Collez cet iframe dans un blog ou un article.",
+    "cardHelp": "Collez cette carte HTML dans une newsletter ou un site partenaire qui retire les iframes.",
+    "openPage": "Lire sur usalef.org",
+    "x": "X",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "reddit": "Reddit",
+    "email": "E-mail"
   }
 }

@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { buildPageMetadata } from "@/lib/seo";
 import { DIASPORA_PROFILES_ENABLED, diasporaRobots } from "@/lib/diasporaFlag";
 import DiasporaIndex from "./DiasporaIndex";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 export const revalidate = 60;
 
@@ -24,5 +25,10 @@ export default async function DiasporaPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   if (!DIASPORA_PROFILES_ENABLED) notFound();
-  return <DiasporaIndex />;
+  return (
+    <>
+      <DiasporaIndex />
+      <ShareEmbedSection locale={locale} path={PAGE_PATH} />
+    </>
+  );
 }
