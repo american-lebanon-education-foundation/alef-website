@@ -1680,6 +1680,10 @@
       "diamonds": "Diamantes",
       "clubs": "Tréboles"
     },
+    "status": {
+      "deceased": "Fallecido",
+      "apprehended": "Detenido"
+    },
     "detail": {
       "returnToArchive": "Regresar al Archivo",
       "endOfDossier": "Fin del Expediente",

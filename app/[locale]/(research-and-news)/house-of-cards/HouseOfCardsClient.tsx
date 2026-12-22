@@ -16,6 +16,38 @@ import { CARD_DATA } from "./card-data";
 
 const BACK_IMAGE = "/home/card-back.webp";
 
+function CardStatusX({ label }: { label: string }) {
+    return (
+        <div
+            className="absolute inset-0 z-10 pointer-events-none"
+            style={{
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
+            }}
+        >
+            <svg
+                viewBox="0 0 100 144"
+                className="h-full w-full"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+            >
+                <g
+                    fill="none"
+                    stroke="#C8102E"
+                    strokeWidth="11"
+                    strokeLinecap="square"
+                    style={{ filter: "drop-shadow(0 1px 1.5px rgba(0,0,0,0.85))" }}
+                >
+                    <line x1="16" y1="20" x2="84" y2="124" />
+                    <line x1="84" y1="20" x2="16" y2="124" />
+                </g>
+            </svg>
+            <span className="sr-only">{label}</span>
+        </div>
+    );
+}
+
 export default function HouseOfCardsPage() {
     const t = useTranslations("HouseOfCardsPage");
     const mission = useTranslations("ChairmanMessage");
@@ -47,6 +79,7 @@ export default function HouseOfCardsPage() {
                 status: t(`${tKey}.tag`),
                 stamp: t(`${tKey}.stamp`),
                 suit: suit,
+                figureStatus: dataRef.status,
                 revealed: false
             };
         });
@@ -211,6 +244,11 @@ export default function HouseOfCardsPage() {
                                         fill
                                         className="object-cover opacity-90"
                                     />
+                                    {card.figureStatus ? (
+                                        <CardStatusX
+                                            label={`${card.name}: ${t(`status.${card.figureStatus}`)}`}
+                                        />
+                                    ) : null}
                                 </div>
 
                                 {/* Back (Revealed Image) */}

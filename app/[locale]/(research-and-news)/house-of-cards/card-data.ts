@@ -1,4 +1,25 @@
-export const CARD_DATA = [
+export type HouseCardStatus = "deceased" | "apprehended";
+
+export type HouseCardSection = {
+    title: string;
+    content: string[];
+};
+
+export type HouseCard = {
+    id: string;
+    name: string;
+    tag: string;
+    role: string;
+    image: string;
+    suit: string;
+    rank: string;
+    summary: string;
+    quote: string;
+    sections: HouseCardSection[];
+    status?: HouseCardStatus;
+};
+
+export const CARD_DATA: HouseCard[] = [
     // --- ACE ---
     {
         id: "michel-aoun",
@@ -169,6 +190,7 @@ export const CARD_DATA = [
         image: "/houseOfCards/kingOfDiamonds.webp",
         suit: "Diamonds",
         rank: "King",
+        status: "apprehended",
         summary: "Lebanon's most notorious financial defendant. Former Central Bank Governor of Lebanon (1993-2023). The 'mastermind' banker praised as a wizard, unmasked as the architect of Lebanon's collapse. Built a network for elite embezzlement, laundering, and regime survival. Salameh's legacy is a bankrupt nation, shattered currency, and unchecked corruption with global footprints.",
         quote: "Salameh ran Lebanon's finances for 30 years, then dodged prosecution while evidence mounted.",
         sections: [
@@ -985,6 +1007,7 @@ export const CARD_DATA = [
         image: "/houseOfCards/fiveOfClubs.webp",
         suit: "Clubs",
         rank: "5",
+        status: "apprehended",
         summary: "A long-serving security chief who operated in the shadows during critical periods of instability. His tenure saw the rise of extremist groups and complex security challenges. Like many in the security apparatus, he maintained the delicate balance between state duties and sectarian red lines.",
         quote: "Intelligence is knowing what to ignore.",
         sections: [
@@ -1014,6 +1037,7 @@ export const CARD_DATA = [
         image: "/houseOfCards/fourOfSpades.webp",
         suit: "Spades",
         rank: "4",
+        status: "apprehended",
         summary: "Succeeded Edmond Fadel as intelligence chief. His appointment was a subject of fierce political tug-of-war, highlighting how even sensitive security posts are divvied up like spoils of war. He continued the policy of 'security by consensus' rather than strict law enforcement.",
         quote: "Security is a negotiated settlement.",
         sections: [
@@ -1125,6 +1149,7 @@ export const CARD_DATA = [
         image: "/houseOfCards/threeOfDiamonds.webp",
         suit: "Diamonds",
         rank: "3",
+        status: "apprehended",
         summary: "The man who was everywhere. As General Security chief, he acted as a diplomat, hostage negotiator, and politician. Despite his 'clean' image, he was charged in the Port Blast investigation but refused to appear, shielded by the Ministry of Interior.",
         quote: "I am the bridge between all contradictions.",
         sections: [
@@ -1235,6 +1260,7 @@ export const CARD_DATA = [
         image: "/houseOfCards/twoOfHearts.webp",
         suit: "Hearts",
         rank: "2",
+        status: "apprehended",
         summary: "The former Army Commander who was indicted for illicit enrichment. Investigators found millions of dollars in his bank accounts that could not be explained by his official salary. He symbolizes the corruption that even reached the military, the country's most trusted institution.",
         quote: "The uniform did not protect the integrity.",
         sections: [
@@ -1262,6 +1288,7 @@ export const CARD_DATA = [
         image: "/houseOfCards/twoOfClubs.webp",
         suit: "Clubs",
         rank: "2",
+        status: "deceased",
         summary: "The lone wolf terrorist who attacked Tripoli in 2019. A former ISIS member who had been detained and released, his rampage exposed the failures of the judicial and rehabilitation systems. He represents the violent blowback of the state's security failures.",
         quote: "The system creates its own monsters.",
         sections: [

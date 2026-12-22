@@ -1685,6 +1685,10 @@
       "diamonds": "Diamonds",
       "clubs": "Clubs"
     },
+    "status": {
+      "deceased": "Deceased",
+      "apprehended": "In custody"
+    },
     "detail": {
       "returnToArchive": "Return to Archive",
       "endOfDossier": "End of Dossier",

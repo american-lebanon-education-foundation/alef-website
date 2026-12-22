@@ -1686,6 +1686,10 @@
       "diamonds": "Carreaux",
       "clubs": "Trèfles"
     },
+    "status": {
+      "deceased": "Décédé",
+      "apprehended": "En détention"
+    },
     "detail": {
       "returnToArchive": "Retour à l'archive",
       "endOfDossier": "Fin du Dossier",
