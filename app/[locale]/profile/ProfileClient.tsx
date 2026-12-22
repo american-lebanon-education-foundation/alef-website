@@ -45,7 +45,7 @@ import { useTranslations } from "next-intl";
 interface DonationHistoryItem {
     id: string;
     amount: number;
-    date: any; // Firestore Timestamp
+    date: { toDate?: () => Date } | Date | string | number | null;
     type: string;
 }
 
@@ -179,44 +179,60 @@ export default function ProfilePage() {
         };
     }, [showTierInfo]);
 
-    // Fetch User Data & History
+    // Link anonymous donations before reading payment history or totalDonated.
     useEffect(() => {
+        if (!user) return;
+        let cancelled = false;
+
         const fetchUserData = async () => {
-            if (user) {
-                try {
-                    // 1. Get User Profile Data (Stripe ID + Total Donated)
-                    const userDocRef = doc(db, "users", user.uid);
-                    const userDocSnap = await getDoc(userDocRef);
+            setDataLoading(true);
+            try {
+                const token = await user.getIdToken();
+                if (cancelled) return;
+                await fetch("/api/link-donations", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                    body: JSON.stringify({}),
+                });
+            } catch (error) {
+                console.error("Error linking donations:", error);
+            }
+            if (cancelled) return;
 
-                    if (userDocSnap.exists()) {
-                        const data = userDocSnap.data();
-                        setIsDonor(!!data.stripeCustomerId);
-                        // Fetch the totalDonated field updated by your webhook
-                        setTotalDonated(data.totalDonated || 0);
-                    }
+            try {
+                const userDocRef = doc(db, "users", user.uid);
+                const historyRef = collection(db, "users", user.uid, "payment_history");
+                const historyQuery = query(historyRef, orderBy("date", "desc"));
+                const [userDocSnap, historySnap] = await Promise.all([
+                    getDoc(userDocRef),
+                    getDocs(historyQuery),
+                ]);
+                if (cancelled) return;
 
-                    // 2. Get Donation History Subcollection
-                    // Queries the 'payment_history' subcollection we set up in the webhook
-                    const historyRef = collection(db, "users", user.uid, "payment_history");
-                    const q = query(historyRef, orderBy("date", "desc"));
-                    const historySnap = await getDocs(q);
+                const data = userDocSnap.exists() ? userDocSnap.data() : null;
+                setIsDonor(!!data?.stripeCustomerId);
+                setTotalDonated(typeof data?.totalDonated === "number" ? data.totalDonated : 0);
 
-                    const historyData = historySnap.docs.map(doc => ({
-                        id: doc.id,
-                        ...doc.data()
-                    })) as DonationHistoryItem[];
+                const historyData = historySnap.docs.map(entry => ({
+                    id: entry.id,
+                    ...entry.data()
+                })) as DonationHistoryItem[];
 
-                    setDonationHistory(historyData);
-
-                } catch (error) {
-                    console.error("Error fetching profile data:", error);
-                } finally {
-                    setDataLoading(false);
-                }
+                setDonationHistory(historyData);
+            } catch (error) {
+                console.error("Error fetching profile data:", error);
+            } finally {
+                if (!cancelled) setDataLoading(false);
             }
         };
 
-        if (user) fetchUserData();
+        fetchUserData();
+        return () => {
+            cancelled = true;
+        };
     }, [user]);
 
     const handleLogout = async () => {
@@ -255,10 +271,17 @@ export default function ProfilePage() {
     };
 
     // Helper to format Firestore Timestamps
-    const formatDate = (timestamp: any) => {
+    const formatDate = (timestamp: DonationHistoryItem["date"]) => {
         if (!timestamp) return 'N/A';
         // Handle Firestore Timestamp vs standard Date
-        const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+        let date: Date;
+        if (typeof timestamp === "string" || typeof timestamp === "number" || timestamp instanceof Date) {
+            date = new Date(timestamp);
+        } else if (typeof timestamp.toDate === "function") {
+            date = timestamp.toDate();
+        } else {
+            return 'N/A';
+        }
         return new Intl.DateTimeFormat('en-US', {
             year: 'numeric',
             month: 'long',
