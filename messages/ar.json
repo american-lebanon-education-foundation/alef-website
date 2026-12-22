@@ -1686,6 +1686,10 @@
       "diamonds": "ديناري",
       "clubs": "سباتي"
     },
+    "status": {
+      "deceased": "متوفى",
+      "apprehended": "قيد الاحتجاز"
+    },
     "detail": {
       "returnToArchive": "العودة للأرشيف",
       "endOfDossier": "نهاية الملف",
