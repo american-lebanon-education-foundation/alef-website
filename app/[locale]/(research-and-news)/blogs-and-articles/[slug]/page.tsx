@@ -8,7 +8,8 @@ import { PortableText, PortableTextComponents } from '@portabletext/react';
 import ArticleProgressClient from './ArticleProgressClient';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import BreadcrumbJsonLd from '@/app/components/SEO/BreadcrumbJsonLd';
-import { buildBreadcrumbs, languageAlternates, localizedUrl, SITE_NAME } from '@/lib/seo';
+import { absoluteAssetUrl, buildBreadcrumbs, languageAlternates, localizedUrl, openGraphImages, SITE_NAME } from '@/lib/seo';
+import ShareEmbed from '@/app/components/Share/ShareEmbed';
 import { Metadata } from 'next';
 import { ReactNode } from 'react';
 import Image from 'next/image';
@@ -64,7 +65,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const canonical = localizedUrl(locale, pagePath);
     const title = post.seoTitle ? `${post.seoTitle} | ALEF` : `${post.title} | ALEF`;
     const description = post.seoDescription || post.excerpt || `Read the latest analysis from American Lebanon Education Foundation regarding: ${post.title}`;
-    const imageUrl = post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined;
+    const imageUrl = post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : absoluteAssetUrl();
     const keywords = Array.isArray(post.keywords) && post.keywords.length > 0 
         ? post.keywords 
         : (post.category ? [post.category, "Lebanon policy research", "Lebanon political analysis", "USALEF"] : undefined);
@@ -83,13 +84,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             type: 'article',
             url: canonical,
             siteName: SITE_NAME,
-            images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: post.mainImage?.alt || post.title }] : undefined,
+            images: openGraphImages(imageUrl, post.mainImage?.alt || post.title),
         },
         twitter: {
             card: 'summary_large_image',
             title,
             description,
-            images: imageUrl ? [imageUrl] : undefined,
+            images: [absoluteAssetUrl(imageUrl)],
         },
         ...(isDraft ? { robots: { index: false, follow: false } } : {}),
     };
@@ -270,7 +271,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
 
                 {/* Metadata Row */}
-                <div className="flex flex-wrap items-center gap-y-6 gap-x-12 py-8 border-y border-foreground/60 mb-16">
+                <div className={`flex flex-wrap items-center gap-y-6 gap-x-12 py-8 border-y border-foreground/60 ${isDraft ? "mb-16" : "mb-0"}`}>
                     {/* Author */}
                     <div className="flex items-center gap-4">
                         {post.author?.image ? (
@@ -319,6 +320,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         </div>
                     </div>
                 </div>
+
+                {isDraft ? null : (
+                    <div className="pt-8 pb-8 md:pt-10 md:pb-10 text-start">
+                        <ShareEmbed
+                            path={`/blogs-and-articles/${slug}`}
+                            title={post.title}
+                            description={post.excerpt || post.title}
+                            imageUrl={post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined}
+                            embedPath={`/embed/article/${slug}`}
+                            divided={false}
+                        />
+                    </div>
+                )}
 
                 {/* Main Hero Image */}
                 {

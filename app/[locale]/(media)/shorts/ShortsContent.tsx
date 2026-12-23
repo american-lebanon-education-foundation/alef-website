@@ -9,6 +9,7 @@ export default async function ShortsPage() {
     const query = `*[_type == "short"] | order(publishedAt desc) {
         _id,
         "title": coalesce(title[$locale], title.en, title),
+        "slug": slug.current,
         videoUrl,
         platform,
         thumbnail,

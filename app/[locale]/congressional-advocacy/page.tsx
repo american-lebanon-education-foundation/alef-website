@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import CongressionalAdvocacyClient from "./CongressionalAdvocacyClient";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 const PAGE_PATH = "/congressional-advocacy";
 
@@ -21,6 +22,7 @@ export default async function CongressionalAdvocacyPage({ params }: PageProps) {
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
       <CongressionalAdvocacyClient />
+      <ShareEmbedSection locale={locale} path={PAGE_PATH} />
     </>
   );
 }

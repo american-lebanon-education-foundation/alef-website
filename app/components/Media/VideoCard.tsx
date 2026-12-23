@@ -13,6 +13,7 @@ const getAspectRatio = (type: "video" | "short" | "podcast" | "webinar") => {
 };
 
 import SkeletonImage, { Skeleton } from "../CommonCom/SkeletonImage";
+import ShareEmbed from "../Share/ShareEmbed";
 
 // ... (keep your existing getEmbedUrl function here) ...
 const getEmbedUrl = (url: string, platform?: string) => {
@@ -41,6 +42,9 @@ const getEmbedUrl = (url: string, platform?: string) => {
 
 interface VideoCardProps {
     title: string | React.ReactNode;
+    shareTitle?: string;
+    shareDescription?: string;
+    shareSlug?: string;
     videoUrl: string;
     thumbnail?: SanityImageSource;
     publishedAt: string;
@@ -50,7 +54,14 @@ interface VideoCardProps {
     itemIndex?: number;
 }
 
-export default function VideoCard({ title, videoUrl, thumbnail, publishedAt, platform, type, transcriptUrl, itemIndex }: VideoCardProps) {
+const LISTING_PATH: Record<VideoCardProps["type"], string> = {
+    video: "/videos",
+    short: "/shorts",
+    podcast: "/podcasts",
+    webinar: "/webinars",
+};
+
+export default function VideoCard({ title, shareTitle, shareDescription, shareSlug, videoUrl, thumbnail, publishedAt, platform, type, transcriptUrl, itemIndex }: VideoCardProps) {
     const locale = useLocale();
     const [isPlaying, setIsPlaying] = useState(false);
     const [isIframeLoading, setIsIframeLoading] = useState(true);
@@ -161,6 +172,19 @@ export default function VideoCard({ title, videoUrl, thumbnail, publishedAt, pla
                         </button>
                     </a>
                 )}
+                {shareSlug ? (
+                    <div className="mt-5">
+                        <ShareEmbed
+                            variant="compact"
+                            tone="onDark"
+                            path={LISTING_PATH[type]}
+                            hash={shareSlug}
+                            title={shareTitle || (typeof title === "string" ? title : type)}
+                            description={shareDescription}
+                            embedPath={`/embed/${type}/${shareSlug}`}
+                        />
+                    </div>
+                ) : null}
             </div>
         </div>
     );

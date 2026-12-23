@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import ArchivesClient from "./ArchivesClient";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 const PAGE_PATH = "/archives";
 
@@ -21,6 +22,7 @@ export default async function ArchivesPage({ params }: PageProps) {
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
       <ArchivesClient />
+      <ShareEmbedSection locale={locale} path={PAGE_PATH} />
     </>
   );
 }

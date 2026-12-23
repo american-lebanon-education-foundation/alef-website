@@ -1413,8 +1413,8 @@
         },
         {
           "name": "Mike Rogers",
-          "state": "MI",
-          "desc": "Serves on the Senate Foreign Relations Committee",
+          "state": "AL",
+          "desc": "Chairman of the House Armed Services Committee",
           "img": "Mike Rogers.jpg",
           "contact": "https://mikerogers.house.gov/contact"
         },
@@ -1684,6 +1684,10 @@
       "hearts": "Hearts",
       "diamonds": "Diamonds",
       "clubs": "Clubs"
+    },
+    "status": {
+      "deceased": "Deceased",
+      "apprehended": "In custody"
     },
     "detail": {
       "returnToArchive": "Return to Archive",
@@ -4274,6 +4278,30 @@
     "successMessage": "You have successfully joined the movement. Keep an eye on your inbox for exclusive updates.",
     "successClose": "Continue to Site",
     "errorGeneric": "Failed to connect. Please try again."
+  },
+  "ShareEmbed": {
+    "kicker": "Share",
+    "heading": "Share and embed",
+    "intro": "Share this page, copy the canonical link, or paste embed code on a partner site.",
+    "share": "Share",
+    "nativeShare": "Share via device",
+    "copyUrl": "Copy URL",
+    "copied": "Copied!",
+    "embed": "Embed",
+    "embedTitle": "Embed this content",
+    "iframeTab": "Iframe embed",
+    "cardTab": "HTML preview card",
+    "copyCode": "Copy code",
+    "close": "Close",
+    "iframeHelp": "Paste this iframe into a blog or article.",
+    "cardHelp": "Paste this HTML card into a newsletter or partner site that strips iframes.",
+    "openPage": "Read on usalef.org",
+    "x": "X",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "reddit": "Reddit",
+    "email": "Email"
   }
 }
-

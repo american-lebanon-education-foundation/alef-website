@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import GatheringForNewLebanonClient from "./GatheringForNewLebanonClient";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 const PAGE_PATH = "/events/gathering-for-a-new-lebanon";
 
@@ -21,6 +22,7 @@ export default async function GatheringForNewLebanonPage({ params }: PageProps) 
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
       <GatheringForNewLebanonClient />
+      <ShareEmbedSection locale={locale} path={PAGE_PATH} />
     </>
   );
 }

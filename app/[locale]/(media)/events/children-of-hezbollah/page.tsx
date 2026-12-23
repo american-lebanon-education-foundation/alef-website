@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import BreadcrumbJsonLd from "@/app/components/SEO/BreadcrumbJsonLd";
 import { buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import ChildrenOfHezbollahEventClient from "./ChildrenOfHezbollahEventClient";
+import ShareEmbedSection from "@/app/components/Share/ShareEmbedSection";
 
 const PAGE_PATH = "/events/children-of-hezbollah";
 
@@ -21,6 +22,7 @@ export default async function ChildrenOfHezbollahEventPage({ params }: PageProps
     <>
       <BreadcrumbJsonLd locale={locale} items={breadcrumbs} />
       <ChildrenOfHezbollahEventClient />
+      <ShareEmbedSection locale={locale} path={PAGE_PATH} />
     </>
   );
 }

@@ -1407,8 +1407,8 @@
         },
         {
           "name": "Mike Rogers",
-          "state": "MI",
-          "desc": "Sirve en el Comité de Relaciones Exteriores del Senado",
+          "state": "AL",
+          "desc": "Presidente del Comité de Servicios Armados de la Cámara",
           "img": "Mike Rogers.jpg",
           "contact": "https://mikerogers.house.gov/contact"
         },
@@ -1679,6 +1679,10 @@
       "hearts": "Corazones",
       "diamonds": "Diamantes",
       "clubs": "Tréboles"
+    },
+    "status": {
+      "deceased": "Fallecido",
+      "apprehended": "Detenido"
     },
     "detail": {
       "returnToArchive": "Regresar al Archivo",
@@ -4218,5 +4222,30 @@
     "successMessage": "Te has unido al movimiento con éxito. Mantente atento a tu bandeja de entrada para actualizaciones exclusivas.",
     "successClose": "Continuar al sitio",
     "errorGeneric": "Error al conectar. Por favor intenta de nuevo."
+  },
+  "ShareEmbed": {
+    "kicker": "Compartir",
+    "heading": "Compartir e insertar",
+    "intro": "Comparte esta página, copia el enlace canónico o pega el código de inserción en un sitio asociado.",
+    "share": "Compartir",
+    "nativeShare": "Compartir en el dispositivo",
+    "copyUrl": "Copiar URL",
+    "copied": "¡Copiado!",
+    "embed": "Insertar",
+    "embedTitle": "Insertar este contenido",
+    "iframeTab": "Iframe",
+    "cardTab": "Tarjeta HTML",
+    "copyCode": "Copiar código",
+    "close": "Cerrar",
+    "iframeHelp": "Pega este iframe en un blog o artículo.",
+    "cardHelp": "Pega esta tarjeta HTML en un boletín o sitio asociado que elimina iframes.",
+    "openPage": "Leer en usalef.org",
+    "x": "X",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "reddit": "Reddit",
+    "email": "Correo"
   }
 }
