@@ -11,7 +11,7 @@ const items = [
     { href: '/submit-podcast', icon: Mic,         label: 'Submit Podcast', angleDeg: 0   },
 ];
 
-const RADIUS = 115; // px — distance from center of main button
+const RADIUS = 115; // px: distance from center of main button
 
 function getArcPosition(angleDeg: number) {
     const rad = (angleDeg * Math.PI) / 180;
@@ -101,7 +101,7 @@ export default function UploadFAB() {
                         </div>
                     </button>
 
-                    {/* Tooltip on main FAB — only when closed */}
+                    {/* Tooltip on main FAB: only when closed */}
                     {!open && (
                         <span className="
                             absolute left-full ml-3 top-1/2 -translate-y-1/2

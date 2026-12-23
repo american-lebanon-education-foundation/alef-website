@@ -884,7 +884,7 @@ export const CARD_DATA: HouseCard[] = [
             {
                 title: "LIRIFICATION",
                 content: [
-                    "A vocal proponent of 'Lirification'—forcing depositors to withdraw dollars in worthless local currency.",
+                    "A vocal proponent of 'Lirification', forcing depositors to withdraw dollars in worthless local currency.",
                     "Known for his aggressive media appearances attacking anyone who criticizes the banks."
                 ]
             }
@@ -1318,7 +1318,7 @@ export const CARD_DATA: HouseCard[] = [
         image: "/houseOfCards/joker-1.webp",
         suit: "Joker",
         rank: "Joker",
-        summary: "The wildcard that trumps all plans. It represents the unpredictability of living in a failed state—hyperinflation, sudden blackouts, stray bullets, and the total absence of a safety net. It is the daily reality of the Lebanese citizen.",
+        summary: "The wildcard that trumps all plans. It represents the unpredictability of living in a failed state: hyperinflation, sudden blackouts, stray bullets, and the total absence of a safety net. It is the daily reality of the Lebanese citizen.",
         quote: "Expect the worst, and it will still surprise you.",
         sections: [
             {

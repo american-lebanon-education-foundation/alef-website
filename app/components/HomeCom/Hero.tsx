@@ -78,7 +78,7 @@ export default function Hero() {
         }
     };
 
-    // Lock body scroll when modal is open — use class toggle to avoid forced reflow
+    // Lock body scroll when modal is open: use class toggle to avoid forced reflow
     useEffect(() => {
         if (isModalOpen) {
             document.body.classList.add('overflow-hidden');

@@ -26,7 +26,7 @@ export default function DonatePage() {
     const [user] = useAuthState(auth);
     const router = useRouter();
 
-    // Portal state — multi-step verification
+    // Portal state: multi-step verification
     const [portalEmail, setPortalEmail] = useState('');
     const [portalLoading, setPortalLoading] = useState(false);
     const [portalError, setPortalError] = useState('');
@@ -171,7 +171,7 @@ export default function DonatePage() {
             const data = await res.json();
 
             if (data.verified) {
-                // Code verified — now open the portal
+                // Code verified: now open the portal
                 setPortalStep('verified');
                 sendGAEvent('event', 'portal_verification_success');
                 await handleOpenPortal();

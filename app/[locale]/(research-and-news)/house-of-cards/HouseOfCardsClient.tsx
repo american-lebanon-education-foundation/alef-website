@@ -311,7 +311,7 @@ export default function HouseOfCardsPage() {
                 <div className="hidden pointer-events-none opacity-0 h-0 overflow-hidden" aria-hidden="true">
                     {(CARD_DATA || []).map((card) => (
                         <Link key={card.id} href={`/house-of-cards/${card.id}`}>
-                            {card.name} — {card.role}
+                            {card.name}: {card.role}
                         </Link>
                     ))}
                 </div>
