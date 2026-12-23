@@ -52,8 +52,15 @@ export default function SubmitArticlePage({ authors = [{ name: "ALEF Team", imag
     // Author & Email state (mandatory in-form fields, defaulting to ALEF Team)
     const [guestName, setGuestName] = useState("ALEF Team");
     const [guestEmail, setGuestEmail] = useState("");
+    const [emailTouched, setEmailTouched] = useState(false);
     const [showAuthorDropdown, setShowAuthorDropdown] = useState(false);
     const [submittingStep, setSubmittingStep] = useState(0);
+
+    useEffect(() => {
+        if (!emailTouched && !guestEmail && user?.email) {
+            setGuestEmail(user.email);
+        }
+    }, [user?.email, emailTouched, guestEmail]);
 
     useEffect(() => {
         if (!isSubmitting) {
@@ -522,8 +529,9 @@ export default function SubmitArticlePage({ authors = [{ name: "ALEF Team", imag
                                 <input
                                     type="email"
                                     id="emailInput"
-                                    value={guestEmail || user?.email || ""}
+                                    value={guestEmail}
                                     onChange={(e) => {
+                                        setEmailTouched(true);
                                         setGuestEmail(e.target.value);
                                         if (errors.email) setErrors(prev => ({ ...prev, email: "" }));
                                     }}
