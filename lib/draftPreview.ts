@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 
-export const DRAFT_LOCALES = ["en", "ar", "es", "fr"] as const;
+export const DRAFT_LOCALES = ["en", "ar", "es", "fr", "pt"] as const;
 export type DraftLocale = (typeof DRAFT_LOCALES)[number];
 
 const SLUG_PATTERN = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/;
@@ -46,6 +46,7 @@ export const DRAFT_LOCALE_LABELS: Record<DraftLocale, string> = {
   ar: "Arabic",
   es: "Spanish",
   fr: "French",
+  pt: "Portuguese",
 };
 
 export function articlePath(locale: DraftLocale, slug: string): string {

@@ -44,6 +44,7 @@ test("defaults locale to en and rejects unknown locales", () => {
   assert.equal(parseDraftLocale("ar"), "ar");
   assert.equal(parseDraftLocale("es"), "es");
   assert.equal(parseDraftLocale("fr"), "fr");
+  assert.equal(parseDraftLocale("pt"), "pt");
   assert.equal(parseDraftLocale("EN"), null);
   assert.equal(parseDraftLocale("de"), null);
   assert.equal(parseDraftLocale("../en"), null);
@@ -52,6 +53,7 @@ test("defaults locale to en and rejects unknown locales", () => {
 test("builds the public article path", () => {
   assert.equal(articlePath("en", "my-draft"), "/blogs-and-articles/my-draft");
   assert.equal(articlePath("fr", "my-draft"), "/fr/blogs-and-articles/my-draft");
+  assert.equal(articlePath("pt", "my-draft"), "/pt/blogs-and-articles/my-draft");
 });
 
 test("builds a draft preview url only for a safe slug and http origin", () => {

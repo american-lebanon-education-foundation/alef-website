@@ -88,14 +88,14 @@ test("resolveTranslationConfig stays empty until a provider key is set", () => {
   assert.equal(stillOpenAi?.provider, "openai");
 });
 
-test("preserves block structure across arabic, spanish, and french", async () => {
+test("preserves block structure across arabic, spanish, french, and portuguese", async () => {
   const result = await translateArticle(
     { title: "Lebanon Recovery", excerpt: "A short summary", blocks: BLOCKS },
     { provider: prefixProvider(), logger: () => undefined },
   );
   assert.equal(result.status, "translated");
-  assert.match(result.notice, /Auto translated into Arabic \(AR\), Spanish \(ES\), and French \(FR\)/);
-  for (const locale of ["ar", "es", "fr"] as const) {
+  assert.match(result.notice, /Auto translated into Arabic \(AR\), Spanish \(ES\), French \(FR\), and Portuguese \(PT\)/);
+  for (const locale of ["ar", "es", "fr", "pt"] as const) {
     const fields = result.locales[locale];
     assert.ok(fields);
     assert.equal(fields.title, `${locale}:Lebanon Recovery`);
@@ -209,7 +209,7 @@ test("chunks long articles and keeps every string", async () => {
     },
     { provider, logger: () => undefined },
   );
-  assert.deepEqual(calls, [30, 1, 30, 1, 30, 1]);
+  assert.deepEqual(calls, [30, 1, 30, 1, 30, 1, 30, 1]);
   assert.equal(result.locales.es?.title, "es:Long note");
   assert.equal(result.locales.fr?.blocks[0]?.type, "paragraph");
   if (result.locales.fr?.blocks[0]?.type === "paragraph") {
@@ -281,6 +281,7 @@ test("deepl provider sends the target language and preserves order", async () =>
   assert.equal(result.locales.ar?.title, "AR:Lebanon Recovery");
   assert.equal(result.locales.es?.title, "ES:Lebanon Recovery");
   assert.equal(result.locales.fr, undefined);
+  assert.equal(result.locales.pt?.title, "PT-BR:Lebanon Recovery");
   assert.equal(calls[0]?.url, "https://api.deepl.com/v2/translate");
   assert.equal(calls[0]?.authorization, "DeepL-Auth-Key test-deepl-key");
   assert.deepEqual(calls.slice(0, 2).map((call) => call.body.target_lang), ["AR", "ES"]);

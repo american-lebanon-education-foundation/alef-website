@@ -1,4 +1,4 @@
-export const BLOG_LOCALES = ["en", "ar", "es", "fr"] as const;
+export const BLOG_LOCALES = ["en", "ar", "es", "fr", "pt"] as const;
 
 export const BLOG_INDEX_TAG = "blog";
 

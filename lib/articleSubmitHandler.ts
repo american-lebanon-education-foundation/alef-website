@@ -25,6 +25,7 @@ import {
   type ExcerptSource,
 } from "./articleTranslation";
 import {
+  DRAFT_LOCALES,
   DRAFT_LOCALE_LABELS,
   type DraftLocale,
   buildDraftPreviewUrl,
@@ -88,7 +89,7 @@ function previewLinks(
   const siteBaseUrl = resolveSiteBaseUrl(env);
   const secret = env.DRAFT_PREVIEW_SECRET ?? "";
   if (!siteBaseUrl || !draftPreviewConfigured(secret, env.SANITY_API_READ_TOKEN)) return [];
-  const locales: DraftLocale[] = ["en", ...translated.filter((locale): locale is DraftLocale => locale === "ar" || locale === "es" || locale === "fr")];
+  const locales: DraftLocale[] = ["en", ...translated.filter((locale): locale is DraftLocale => (DRAFT_LOCALES as readonly string[]).includes(locale) && locale !== "en")];
   return locales.flatMap((locale) => {
     const url = buildDraftPreviewUrl({ siteBaseUrl, secret, slug, locale });
     if (!url) return [];

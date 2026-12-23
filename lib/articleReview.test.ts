@@ -132,6 +132,7 @@ test("POST approve publishes in one transaction and can fill missing translation
   assert.equal(title.ar, "ar:Lebanon Recovery");
   assert.equal(title.es, "es:Lebanon Recovery");
   assert.equal(title.fr, "fr:Lebanon Recovery");
+  assert.equal(title.pt, "pt:Lebanon Recovery");
   assert.deepEqual(revalidated, ["lebanon-recovery"]);
 
   const again = await reviewPost(
@@ -152,7 +153,7 @@ test("POST approve publishes in one transaction and can fill missing translation
 test("publish refreshes the article and the blog index for every locale", () => {
   const slug = "lebanon-recovery";
   const paths = publishedBlogPaths(slug);
-  for (const locale of ["en", "ar", "es", "fr"]) {
+  for (const locale of ["en", "ar", "es", "fr", "pt"]) {
     assert.equal(paths.includes(`/${locale}/blogs-and-articles`), true);
     assert.equal(paths.includes(`/${locale}/blogs-and-articles/${slug}`), true);
   }

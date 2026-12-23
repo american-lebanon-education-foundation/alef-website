@@ -2,7 +2,7 @@ import { PRIVACY_POLICY, TERMS_OF_USE, type LegalDocument } from "./legalContent
 import { PRIVACY_POLICY_AR, PRIVACY_POLICY_ES, PRIVACY_POLICY_FR } from "./privacyTranslations";
 import { TERMS_OF_USE_AR, TERMS_OF_USE_ES, TERMS_OF_USE_FR } from "./termsTranslations";
 
-// English, and any locale without a translation, uses the approved English text.
+// English, and any locale without a translation (including Portuguese), uses the approved English text.
 const PRIVACY_BY_LOCALE: Record<string, LegalDocument> = {
     ar: PRIVACY_POLICY_AR,
     es: PRIVACY_POLICY_ES,
