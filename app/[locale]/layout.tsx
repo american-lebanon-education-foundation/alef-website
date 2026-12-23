@@ -114,7 +114,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={dir}>
       <head>
-        {/* Critical resource hints — must be first */}
+        {/* Critical resource hints must be first */}
         <link rel="preload" as="image" href="/home/hero-poster.webp" type="image/webp" fetchPriority="high" />
         <script
           type="application/ld+json"
@@ -126,7 +126,7 @@ export default async function LocaleLayout({
               "alternateName": ["USALEF", "ALEF"],
               "url": "https://www.usalef.org",
               "logo": "https://www.usalef.org/home/logo.png",
-              "description": "ALEF is a global, non-partisan initiative advocating for a free, sovereign Lebanon — exposing corruption, combating Hezbollah, and driving policy reform.",
+              "description": "ALEF is a global, non-partisan initiative advocating for a free, sovereign Lebanon: exposing corruption, combating Hezbollah, and driving policy reform.",
               "knowsAbout": [
                 "Lebanon sovereignty and political reform",
                 "Lebanon government transparency and accountability",
@@ -199,7 +199,7 @@ export default async function LocaleLayout({
             <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
           )}
 
-          {/* GoHighLevel Chat Widget — deferred to prevent TBT main-thread blocking */}
+          {/* GoHighLevel Chat Widget deferred to prevent TBT main-thread blocking */}
           <DeferredChatWidget />
 
         </NextIntlClientProvider>

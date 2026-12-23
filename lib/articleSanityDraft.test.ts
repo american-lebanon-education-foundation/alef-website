@@ -294,8 +294,10 @@ test("stores only the locales that were actually translated", async () => {
   assert.equal(title.ar, "ar title");
   assert.equal(Object.hasOwn(title, "es"), false);
   assert.equal(Object.hasOwn(title, "fr"), false);
+  assert.equal(Object.hasOwn(title, "pt"), false);
   assert.equal(Object.hasOwn(body, "es"), false);
   assert.equal(Object.hasOwn(body, "fr"), false);
+  assert.equal(Object.hasOwn(body, "pt"), false);
   assert.ok(body.ar);
 });
 

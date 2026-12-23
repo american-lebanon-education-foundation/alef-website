@@ -56,7 +56,7 @@ test("renders formatted word paste, translation status, and draft preview links"
       showAuthorName: true,
       featuredImageCid: "featured-image",
       translationNotice:
-        "Auto translated into Arabic (AR), Spanish (ES), and French (FR). A native speaker should review each language before publishing.",
+        "Auto translated into Arabic (AR), Spanish (ES), French (FR), and Portuguese (PT). A native speaker should review each language before publishing.",
       draftNotice: "Unpublished Sanity draft (lebanon-recovery-agenda). Publishing stays manual.",
       draftPreviewLinks: [
         {
@@ -87,7 +87,7 @@ test("renders formatted word paste, translation status, and draft preview links"
   assert.match(html, /<h3[\s\S]*?What Comes Next[\s\S]*?<\/h3>/);
   assert.match(html, /<ul[\s\S]*?<li[\s\S]*?Publish the loss sharing plan/);
   assert.match(html, /<ol[\s\S]*?<li[\s\S]*?Restore a minimum number of supply hours\./);
-  assert.match(html, /Auto translated into Arabic \(AR\), Spanish \(ES\), and French \(FR\)/);
+  assert.match(html, /Auto translated into Arabic \(AR\), Spanish \(ES\), French \(FR\), and Portuguese \(PT\)/);
   assert.match(html, /fff8e1/i);
   assert.match(html, /Unpublished Sanity draft \(lebanon-recovery-agenda\)/);
   assert.match(html, /Publishing stays manual\./);
@@ -132,7 +132,7 @@ test("renders preview, approve, and reject buttons", async () => {
         previewUrl: "https://www.usalef.org/api/draft-mode/enable?secret=preview-secret&slug=lebanon-recovery&locale=en",
         approveUrl: "https://www.usalef.org/api/submit-article/review?token=approve-token",
         rejectUrl: "https://www.usalef.org/api/submit-article/review?token=reject-token",
-        note: "Approve and Publish opens a confirmation page first, so email scanners cannot publish or delete the draft. Confirming publishes the formatted English, Arabic, Spanish, and French article directly. No manual formatting is required.",
+        note: "Approve and Publish opens a confirmation page first, so email scanners cannot publish or delete the draft. Confirming publishes the formatted English, Arabic, Spanish, French, and Portuguese article directly. No manual formatting is required.",
       },
     }),
   );

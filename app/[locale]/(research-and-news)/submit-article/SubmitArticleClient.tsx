@@ -25,7 +25,7 @@ export interface AuthorOption {
 
 const SUBMISSION_STEPS = [
     "Uploading featured image...",
-    "Generating summary & translating into Arabic, Spanish, and French...",
+    "Generating summary & translating into Arabic, Spanish, French, and Portuguese...",
     "Saving formatted draft in Sanity...",
     "Sending review email...",
 ];

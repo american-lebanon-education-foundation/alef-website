@@ -18,7 +18,7 @@ import {
 import { resolveSiteBaseUrl } from "./draftPreview";
 
 export const REVIEW_EMAIL_NOTE =
-  "Approve and Publish opens a confirmation page first, so email scanners cannot publish or delete the draft. Confirming publishes the formatted English, Arabic, Spanish, and French article directly. No manual formatting is required.";
+  "Approve and Publish opens a confirmation page first, so email scanners cannot publish or delete the draft. Confirming publishes the formatted English, Arabic, Spanish, French, and Portuguese article directly. No manual formatting is required.";
 
 export type SanityMutation =
   | { type: "createOrReplace"; document: Record<string, unknown> }
@@ -128,7 +128,7 @@ function confirmPage(input: { title: string; slug: string; action: ApprovalActio
   const approve = input.action === "approve";
   const heading = approve ? "Approve and publish" : "Reject submission";
   const detail = approve
-    ? "This publishes the formatted English, Arabic, Spanish, and French article. Email scanners cannot complete this step."
+    ? "This publishes the formatted English, Arabic, Spanish, French, and Portuguese article. Email scanners cannot complete this step."
     : "This deletes the unpublished draft. Nothing will be published.";
   const label = approve ? "Approve & Publish to usalef.org" : "Reject & Delete Draft";
   const color = approve ? "#1b5e20" : "#d32f2f";
@@ -493,7 +493,7 @@ export async function reviewPost(request: Request, deps: ReviewDeps): Promise<Re
   deps.revalidate?.(slug);
   return html(200, resultPage({
     heading: "Article published",
-    message: "The formatted article is now published in English, Arabic, Spanish, and French.",
+    message: "The formatted article is now published in English, Arabic, Spanish, French, and Portuguese.",
     link: articleUrl(deps.env, slug),
     linkLabel: "Open the published article",
   }));

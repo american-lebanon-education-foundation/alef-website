@@ -17,6 +17,7 @@ interface Author {
     category?: 'officer' | 'director' | 'advisor' | 'developmentDirector' | 'blogAuthor';
     position?: LocalizedField;
     description?: LocalizedField;
+    bio?: LocalizedField;
     image?: SanityImageSource;
 }
 
@@ -42,7 +43,7 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
         if (!val) return "";
         if (typeof val === 'string') return val;
         // Prioritize current locale, then fallback to English or others
-        return val[locale] || val.en || val.ar || val.fr || val.es || "";
+        return val[locale] || val.en || val.ar || val.fr || val.es || val.pt || "";
     }, [locale]);
 
     const filteredActivists = useMemo(() => {
@@ -50,10 +51,12 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
             const name = getString(a.name);
             const position = getString(a.position);
             const description = getString(a.description);
+            const bio = getString(a.bio);
 
             const matchesSearch = name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 position.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                description.toLowerCase().includes(searchQuery.toLowerCase());
+                description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                bio.toLowerCase().includes(searchQuery.toLowerCase());
             return matchesSearch;
         });
     }, [initialActivists, searchQuery, getString]);
@@ -147,6 +150,11 @@ export default function ExpertsFeed({ initialActivists }: ExpertsFeedProps) {
                                 {officer.position && (
                                     <p className="font-oswald text-white/70 text-sm tracking-wide uppercase">
                                         {highlightText(getString(officer.position), searchQuery)}
+                                    </p>
+                                )}
+                                {getString(officer.bio) && (
+                                    <p className="font-oswald text-white/80 text-sm leading-relaxed mt-3">
+                                        {highlightText(getString(officer.bio), searchQuery)}
                                     </p>
                                 )}
                             </div>

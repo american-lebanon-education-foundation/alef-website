@@ -143,6 +143,8 @@ test("English privacy and terms objects are the published text", () => {
     assert.equal(termsOfUseForLocale("en"), TERMS_OF_USE);
     assert.equal(privacyPolicyForLocale("de"), PRIVACY_POLICY);
     assert.equal(termsOfUseForLocale("de"), TERMS_OF_USE);
+    assert.equal(privacyPolicyForLocale("pt"), PRIVACY_POLICY);
+    assert.equal(termsOfUseForLocale("pt"), TERMS_OF_USE);
 });
 
 test("privacy translations keep the English structure and fixed text", () => {

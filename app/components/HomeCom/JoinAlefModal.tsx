@@ -53,7 +53,7 @@ export default function JoinAlefModal() {
     }
 
     // 3. Do not show if user navigated to the homepage from another page (only show on homepage entry/refresh)
-    const cleanInitial = (initialLoadedPath || "").replace(/^\/(en|fr|ar|es)(\/|$)/, "/");
+    const cleanInitial = (initialLoadedPath || "").replace(/^\/(en|fr|ar|es|pt)(\/|$)/, "/");
     if (cleanInitial !== "/" && cleanInitial !== "") {
       return;
     }

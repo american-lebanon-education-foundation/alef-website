@@ -1,20 +1,21 @@
 import { singleLine, type ArticleBlock } from "./articleSubmissionFormat";
 
-export const TARGET_LOCALES = ["ar", "es", "fr"] as const;
+export const TARGET_LOCALES = ["ar", "es", "fr", "pt"] as const;
 export type TargetLocale = (typeof TARGET_LOCALES)[number];
 
 const LOCALE_LANGUAGE: Record<TargetLocale, { name: string; deepl: string; label: string }> = {
   ar: { name: "Arabic", deepl: "AR", label: "Arabic (AR)" },
   es: { name: "Spanish", deepl: "ES", label: "Spanish (ES)" },
   fr: { name: "French", deepl: "FR", label: "French (FR)" },
+  pt: { name: "Portuguese", deepl: "PT-BR", label: "Portuguese (PT)" },
 };
 
 const UNCONFIGURED_NOTICE =
   "Translation is not configured. This submission is English only.";
 const FAILED_NOTICE =
-  "Translation did not complete. This submission is English only, and no text was added for Arabic, Spanish, or French.";
+  "Translation did not complete. This submission is English only, and no text was added for Arabic, Spanish, French, or Portuguese.";
 const EMPTY_NOTICE =
-  "There is no text to translate. Arabic, Spanish, and French were left empty.";
+  "There is no text to translate. Arabic, Spanish, French, and Portuguese were left empty.";
 
 const TRANSLATION_CHUNK = 30;
 

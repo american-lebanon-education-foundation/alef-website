@@ -76,7 +76,7 @@ export default function Navbar() {
     }, { scope: navRef });
 
 
-    // Lock body scroll when mobile menu is open — use class toggle to avoid forced reflow
+    // Lock body scroll when mobile menu is open. Use class toggle to avoid forced reflow
     useEffect(() => {
         if (isMenuOpen) {
             document.body.classList.add('overflow-hidden');
@@ -166,7 +166,8 @@ export default function Navbar() {
         { name: "English", code: "en" },
         { name: "French", code: "fr" },
         { name: "Arabic", code: "ar" },
-        { name: "Spanish", code: "es" }
+        { name: "Spanish", code: "es" },
+        { name: "Portuguese", code: "pt" }
     ];
 
     return (
@@ -415,12 +416,12 @@ export default function Navbar() {
                                 {/* Language */}
                                 <div className="flex flex-col gap-2">
                                     <span className="text-foreground/70 font-oswald uppercase tracking-widest text-sm">{t('language')}</span>
-                                    <div className="flex flex-nowrap gap-1.5">
+                                    <div className="flex flex-wrap gap-1.5">
                                         {languages.map((lang) => (
                                             <button
                                                 key={lang.code}
                                                 onClick={() => { handleLanguageChange(lang.code); setIsMenuOpen(false); }}
-                                                className={`flex-1 px-2 py-2 text-xs font-oswald tracking-wider uppercase transition-colors border cursor-pointer ${
+                                                className={`min-w-[3.25rem] flex-1 px-2 py-2 text-xs font-oswald tracking-wider uppercase transition-colors border cursor-pointer ${
                                                     locale === lang.code
                                                         ? 'bg-red text-white border-red'
                                                         : 'text-foreground/70 border-foreground/20 hover:text-foreground hover:border-foreground/50'
