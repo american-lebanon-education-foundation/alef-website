@@ -22,7 +22,7 @@ export const FAQS: FAQItem[] = [
     },
     {
         question: "What steps should be taken to broaden and enforce sanctions against Hezbollah?",
-        answer: "Sanctions should target the entire ecosystem aiding Hezbollah—including political, security, diplomatic, and media establishments. High-level pressure must be placed on the Lebanese government to dismantle Hezbollah’s military and security infrastructure and its ability to intimidate internal opponents."
+        answer: "Sanctions should target the entire ecosystem aiding Hezbollah, including political, security, diplomatic, and media establishments. High-level pressure must be placed on the Lebanese government to dismantle Hezbollah’s military and security infrastructure and its ability to intimidate internal opponents."
     },
     {
         question: "How can U.S. agencies coordinate to address governance and security challenges in Lebanon?",

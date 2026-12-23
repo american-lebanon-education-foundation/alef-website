@@ -3,7 +3,7 @@ import Hero from "@/app/components/HomeCom/Hero";
 import MissionBlock from "@/app/components/HomeCom/MissionBlock";
 import { DIASPORA_PROFILES_ENABLED } from "@/lib/diasporaFlag";
 import dynamic from "next/dynamic";
-// Below-fold sections — loaded lazily after initial paint to minimize main-thread blocking (TBT)
+// Below-fold sections: loaded lazily after initial paint to minimize main-thread blocking (TBT)
 const PresidentialLetter = dynamic(() => import("@/app/components/HomeCom/PresidentialLetter"));
 const ChairmanMessage = dynamic(() => import("@/app/components/HomeCom/ChairmanMessage"));
 const WhoWeAre = dynamic(() => import("@/app/components/HomeCom/WhoWeAre"));
