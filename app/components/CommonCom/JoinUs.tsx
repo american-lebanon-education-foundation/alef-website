@@ -6,7 +6,7 @@ import AnimatedTitle from "./AnimatedTitle";
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { Link } from '@/i18n/routing';
-import { sendGAEvent } from '@next/third-parties/google';
+import { LEAD_FORM, trackGenerateLead } from '@/lib/analytics';
 import 'react-phone-number-input/style.css';
 
 const PhoneInput = dynamic(() => import('react-phone-number-input'), {
@@ -41,10 +41,7 @@ export default function JoinUs() {
                 if (typeof window !== 'undefined') {
                     localStorage.setItem('alef_already_member', 'true');
                 }
-                sendGAEvent('event', 'generate_lead', {
-                    event_category: 'engagement',
-                    event_label: 'join_us_form',
-                });
+                trackGenerateLead(LEAD_FORM.joinAlef);
                 setFormData({ firstName: '', lastName: '', email: '', phone: '' });
             } else {
                 setStatus('error');

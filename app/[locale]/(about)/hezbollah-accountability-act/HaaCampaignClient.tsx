@@ -6,6 +6,7 @@ import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { sendGAEvent } from "@next/third-parties/google";
+import { LEAD_FORM, trackGenerateLead, trackZeffyCheckout } from "@/lib/analytics";
 import { 
   ShieldAlert, 
   Users, 
@@ -21,6 +22,12 @@ import {
   DollarSign, 
   Check
 } from "lucide-react";
+
+const ZEFFY_DONATION_URL = "https://www.zeffy.com/en-US/donation-form/support-the-hezbollah-accountability-act";
+
+function startZeffyDonation(value?: number) {
+  trackZeffyCheckout(value === undefined ? undefined : { value });
+}
 
 export default function HaaCampaignPage() {
   const t = useTranslations("HaaCampaignPage");
@@ -134,6 +141,7 @@ export default function HaaCampaignPage() {
           event_category: "campaign",
           event_label: "hezbollah_accountability_act_petition",
         });
+        trackGenerateLead(LEAD_FORM.petition);
         setFormData({ firstName: "", lastName: "", email: "", phone: "" });
       } else {
         setFormStatus("error");
@@ -285,9 +293,10 @@ export default function HaaCampaignPage() {
 
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <a 
-              href="https://www.zeffy.com/en-US/donation-form/support-the-hezbollah-accountability-act"
+              href={ZEFFY_DONATION_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => startZeffyDonation()}
               className="group relative overflow-hidden bg-red hover:bg-[#b0151b] text-white px-8 py-4 font-bold tracking-wider transition-all font-oswald uppercase hover:shadow-[0_0_20px_rgba(227,27,35,0.3)] text-sm cursor-pointer border border-transparent isolate"
             >
               <span className="relative z-10 tracking-wider">{t("ctaFund")}</span>
@@ -728,9 +737,10 @@ export default function HaaCampaignPage() {
               </div>
 
               <a 
-                href="https://www.zeffy.com/en-US/donation-form/support-the-hezbollah-accountability-act"
+                href={ZEFFY_DONATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => startZeffyDonation(100)}
                 className="mt-8 block text-center bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold py-3.5 uppercase tracking-widest font-oswald text-xs transition-colors"
               >
                 {t("donate.tiers.contribute", { amount: "$100" })}
@@ -760,9 +770,10 @@ export default function HaaCampaignPage() {
               </div>
 
               <a 
-                href="https://www.zeffy.com/en-US/donation-form/support-the-hezbollah-accountability-act"
+                href={ZEFFY_DONATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => startZeffyDonation(500)}
                 className="mt-8 block text-center bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold py-3.5 uppercase tracking-widest font-oswald text-xs transition-colors"
               >
                 {t("donate.tiers.contribute", { amount: "$500" })}
@@ -797,9 +808,10 @@ export default function HaaCampaignPage() {
               </div>
 
               <a 
-                href="https://www.zeffy.com/en-US/donation-form/support-the-hezbollah-accountability-act"
+                href={ZEFFY_DONATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => startZeffyDonation(2500)}
                 className="mt-8 block text-center bg-red hover:bg-[#b0151b] text-white font-bold py-4 uppercase tracking-widest font-oswald text-xs transition-all hover:scale-[1.02] shadow-lg shadow-red-950/30"
               >
                 {t("donate.tiers.becomeGuardian")}
@@ -863,9 +875,10 @@ export default function HaaCampaignPage() {
 
           <div className="flex flex-wrap justify-center gap-4 pt-4">
             <a 
-              href="https://www.zeffy.com/en-US/donation-form/support-the-hezbollah-accountability-act"
+              href={ZEFFY_DONATION_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => startZeffyDonation()}
               className="group relative overflow-hidden bg-red hover:bg-[#b0151b] text-white px-8 py-4 font-bold tracking-wider transition-all font-oswald uppercase hover:shadow-[0_0_20px_rgba(227,27,35,0.3)] text-sm cursor-pointer border border-transparent isolate"
             >
               <span className="relative z-10 tracking-wider">{t("ctaFund")}</span>
@@ -920,9 +933,10 @@ export default function HaaCampaignPage() {
         <div className="shrink-0 w-full md:w-auto">
           {hasSigned ? (
             <a 
-              href="https://www.zeffy.com/en-US/donation-form/support-the-hezbollah-accountability-act"
+              href={ZEFFY_DONATION_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => startZeffyDonation()}
               className="w-full md:w-auto block text-center bg-red hover:bg-[#b0151b] text-white px-6 py-2.5 font-bold tracking-wider font-oswald uppercase text-xs cursor-pointer"
             >
               {t("petition.sticky.cta")}
