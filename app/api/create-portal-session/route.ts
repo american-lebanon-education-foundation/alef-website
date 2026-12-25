@@ -1,71 +1,58 @@
-import { NextResponse } from 'next/server';
-import Stripe from 'stripe';
-import { db } from '@/lib/firebaseAdmin';
+import { NextResponse } from "next/server";
+import Stripe from "stripe";
+import { adminAuth, db } from "@/lib/firebaseAdmin";
+import { createPortalSessionFromRequest } from "@/lib/createPortalSession";
+import { portalGrantSecret } from "@/lib/portalGrantToken";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function POST(req: Request) {
   try {
-    const { userId, email, verified } = await req.json();
-
-    // Must have either userId (authenticated) or email (guest)
-    if (!userId && !email) {
-      return NextResponse.json({ error: "Authentication or email required" }, { status: 401 });
+    let body: unknown = {};
+    try {
+      body = await req.json();
+    } catch {
+      body = {};
     }
 
-    // For guest users (email-based), require verification
-    if (!userId && email && !verified) {
-      return NextResponse.json({ error: "Email verification required." }, { status: 403 });
-    }
-
-    let stripeCustomerId: string | null = null;
-
-    if (userId) {
-      // --- Authenticated User: Look up Stripe Customer ID from Firebase ---
-      const userDoc = await db.collection('users').doc(userId).get();
-      const userData = userDoc.data();
-
-      if (userData?.stripeCustomerId) {
-        stripeCustomerId = userData.stripeCustomerId;
-      }
-    }
-
-    if (!stripeCustomerId && email) {
-      // --- Guest User: Look up Stripe Customer by email ---
-      const customers = await stripe.customers.list({
-        email: email.toLowerCase().trim(),
-        limit: 1,
-      });
-
-      if (customers.data.length > 0) {
-        stripeCustomerId = customers.data[0].id;
-      }
-    }
-
-    if (!stripeCustomerId) {
-      return NextResponse.json(
-        { error: "No subscription history found. Please make sure you entered the email used during donation." },
-        { status: 404 }
-      );
-    }
-
-    // Create the Portal Session
-    const returnUrl = userId
-      ? `${req.headers.get('origin')}/profile`
-      : `${req.headers.get('origin')}/donate`;
-
-    const session = await stripe.billingPortal.sessions.create({
-      customer: stripeCustomerId,
-      return_url: returnUrl,
-      ...(process.env.STRIPE_PORTAL_CONFIG_ID && {
-        configuration: process.env.STRIPE_PORTAL_CONFIG_ID,
-      }),
+    const result = await createPortalSessionFromRequest({
+      authorization: req.headers.get("authorization"),
+      body,
+      origin: req.headers.get("origin"),
+      verifyIdToken: (token) => adminAuth.verifyIdToken(token),
+      grantSecret: portalGrantSecret(),
+      getUserStripeCustomerId: async (uid) => {
+        const userDoc = await db.collection("users").doc(uid).get();
+        const stripeCustomerId = userDoc.data()?.stripeCustomerId;
+        return typeof stripeCustomerId === "string" && stripeCustomerId
+          ? stripeCustomerId
+          : null;
+      },
+      findStripeCustomerIdByEmail: async (email) => {
+        const customers = await stripe.customers.list({
+          email,
+          limit: 1,
+        });
+        return customers.data[0]?.id ?? null;
+      },
+      createPortalUrl: async (customerId, returnUrl) => {
+        const session = await stripe.billingPortal.sessions.create({
+          customer: customerId,
+          return_url: returnUrl,
+          ...(process.env.STRIPE_PORTAL_CONFIG_ID && {
+            configuration: process.env.STRIPE_PORTAL_CONFIG_ID,
+          }),
+        });
+        return session.url;
+      },
     });
 
-    return NextResponse.json({ url: session.url });
-
-  } catch (err: any) {
+    return NextResponse.json(result.body, {
+      status: result.status,
+      headers: { "Cache-Control": "no-store" },
+    });
+  } catch (err: unknown) {
     console.error("Portal Error:", err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json({ error: "Unable to open the billing portal." }, { status: 500 });
   }
 }

@@ -255,10 +255,18 @@ export default function ProfilePage() {
 
         setPortalLoading(true);
         try {
+            if (!user) {
+                setShowNoSubscriptionMsg(true);
+                return;
+            }
+            const idToken = await user.getIdToken();
             const res = await fetch('/api/create-portal-session', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ userId: user?.uid }),
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${idToken}`,
+                },
+                body: JSON.stringify({}),
             });
 
             const data = await res.json();
