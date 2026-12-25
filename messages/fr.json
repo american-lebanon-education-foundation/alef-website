@@ -20,7 +20,8 @@
       "en": "Anglais",
       "fr": "Français",
       "ar": "Arabe",
-      "es": "Espagnol"
+      "es": "Espagnol",
+      "pt": "Portugais"
     },
     "menu": {
       "ourProfile": "Notre Profil",
@@ -30,7 +31,7 @@
       "ourSponsors": "Nos Sponsors",
       "testimonials": "Témoignages",
       "inTheNews": "Dans l'Actualité",
-      "blogsAndArticles": "Blogs & Articles",
+      "blogsAndArticles": "Blogs et articles",
       "houseOfCorruption": "Maison de la Corruption",
       "houseOfCards": "Château de Cartes",
       "archives": "Archives",
@@ -46,6 +47,7 @@
       "faq": "FAQ",
       "webinars": "Webinaires",
       "hezbollahAccountabilityAct": "Initiative de Responsabilité du Hezbollah",
+      "diaspora": "Diaspora",
       "reviewFallenAngels": "Dirigeants Assassinés"
     }
   },
@@ -671,7 +673,7 @@
       "title": "Pourquoi Maintenant ?",
       "opportunity": {
         "title": "OPPORTUNITÉ",
-        "headline": "L'inquiétude bipartisane à Washington grandit—nous devons saisir cette fenêtre.",
+        "headline": "L'inquiétude bipartisane à Washington grandit, nous devons saisir cette fenêtre.",
         "desc": "L'administration américaine actuelle est notre meilleur allié.",
         "reviewDesc": "Nous avons une opportunité unique et bipartite de promouvoir des politiques et des initiatives éducatives en faveur d'un Liban libre et stable."
       },
@@ -1278,7 +1280,7 @@
           "state": "FL",
           "desc": "Opposant déclaré à l'Iran et à son mandataire terroriste, le Hezbollah.",
           "img": "Rick Scott.jpg",
-          "contact": "https://rickscott.senate.gov/contact_rick"
+          "contact": "https://www.rickscott.senate.gov/contact"
         },
         {
           "name": "Ted Cruz",
@@ -1412,8 +1414,8 @@
         },
         {
           "name": "Mike Rogers",
-          "state": "MI",
-          "desc": "Siège au comité des relations étrangères du Sénat",
+          "state": "AL",
+          "desc": "Président de la commission des services armés de la Chambre",
           "img": "Mike Rogers.jpg",
           "contact": "https://mikerogers.house.gov/contact"
         },
@@ -1597,7 +1599,7 @@
       "contentLabel": "Contenu de l'article",
       "contentPlaceholder": "Écrivez votre article ici... (Minimum 500 caractères)",
       "imageLabel": "Image à la une",
-      "imageHelp": "Téléchargez une image de haute qualité (JPG, PNG, WebP - Max 5Mo)",
+      "imageHelp": "Téléchargez une image de haute qualité (JPG, PNG, WebP ou GIF). Maximum 4 Mo.",
       "imageButton": "Choisir une image",
       "imageSelected": "Image sélectionnée",
       "changeImage": "Changer l'image",
@@ -1614,7 +1616,7 @@
       "tagsLabel": "Tags (Optionnel)",
       "tagsPlaceholder": "Ajouter des tags pertinents (séparés par des virgules)",
       "showAuthorLabel": "Afficher mon nom en tant qu'auteur",
-      "showAuthorHelp": "Si coché, votre nom sera affiché avec l'article. Sinon, il sera publié sous le nom 'Anonyme'.",
+      "showAuthorHelp": "Si coché, votre nom sera affiché avec l'article. Sinon, il sera publié sous le nom 'ALEF Team'.",
       "submitButton": "Soumettre pour Révision",
       "submitting": "Soumission...",
       "cancel": "Annuler"
@@ -1684,6 +1686,10 @@
       "hearts": "Cœurs",
       "diamonds": "Carreaux",
       "clubs": "Trèfles"
+    },
+    "status": {
+      "deceased": "Décédé",
+      "apprehended": "En détention"
     },
     "detail": {
       "returnToArchive": "Retour à l'archive",
@@ -1775,148 +1781,148 @@
       },
       "nabih-berri": {
         "name": "Nabih Berri",
-        "tag": "THE UNTOUCHABLE",
-        "stamp": "UNTOUCHABLE",
-        "role": "Speaker of Parliament",
-        "summary": "The longest-serving parliament speaker in the world, holding the gavel since 1992. A master of political maneuvering, Berri controls the legislative agenda and leads the Amal Movement. He is accused of turning the parliament into a fortress for the corrupt elite, orchestrating the paralysis of state institutions, and using the 'Council of the South' as a patronage mill.",
-        "quote": "I am the master of the game; nothing passes without my signature.",
+        "tag": "L'INTOUCHABLE",
+        "stamp": "INTOUCHABLE",
+        "role": "Président du Parlement",
+        "summary": "Le président de parlement le plus longtemps en fonction au monde, avec le maillet depuis 1992. Maître de la manoeuvre politique, Berri contrôle l'ordre du jour législatif et dirige le Mouvement Amal. Il est accusé d'avoir transformé le parlement en forteresse de l'élite corrompue, d'avoir orchestré la paralysie des institutions de l'État et d'avoir utilisé le Conseil du Sud comme une machine de clientélisme.",
+        "quote": "Je suis le maître du jeu; rien ne passe sans ma signature.",
         "sections": [
           {
-            "title": "PARLIAMENTARY DICTATORSHIP",
+            "title": "DICTATURE PARLEMENTAIRE",
             "content": [
-              "Has successfully blocked every major reform bill in the last decade, including capital controls and forensic audits.",
-              "Uses his power to shut down parliament sessions whenever his political interests are threatened."
+              "Il a bloqué tous les grands projets de réforme de la dernière décennie, y compris les contrôles de capitaux et les audits judiciaires.",
+              "Il utilise son pouvoir pour interrompre les séances du parlement dès que ses intérêts politiques sont menacés."
             ]
           },
           {
-            "title": "COUNCIL OF THE SOUTH CORRUPTION",
+            "title": "CORRUPTION AU CONSEIL DU SUD",
             "content": [
-              "Accused of treating the state-funded Council of the South as a private bank for the Amal Movement.",
-              "Billions of dollars in infrastructure projects awarded to loyalists with little to show on the ground."
+              "Il est accusé de traiter le Conseil du Sud, financé par l'État, comme une banque privée du Mouvement Amal.",
+              "Des milliards de dollars de projets d'infrastructure ont été attribués à des fidèles, avec très peu de résultats sur le terrain."
             ]
           },
           {
-            "title": "BLOCKING JUSTICE",
+            "title": "BLOCAGE DE LA JUSTICE",
             "content": [
-              "Instrumental in protecting MPs and ministers from being questioned in the Beirut Port explosion investigation.",
-              "His 'security police' in parliament were filmed attacking protesters during the 2019 revolution."
+              "Il a joué un rôle décisif pour protéger des députés et des ministres d'un interrogatoire dans l'enquête sur l'explosion du port de Beyrouth.",
+              "Sa police de sécurité au parlement a été filmée en train d'attaquer des manifestants pendant la révolution de 2019."
             ]
           }
         ]
       },
       "hassan-nasrallah": {
         "name": "Hassan Nasrallah",
-        "tag": "THE ARCHITECT OF THE PARALLEL STATE",
-        "stamp": "ARCHITECT",
-        "role": "Late Hezbollah Leader",
-        "summary": "For over three decades, he built a 'state within a state,' commanding a militia more powerful than the Lebanese Army. His allegiance to Iran dragged Lebanon into regional conflicts, economic isolation, and devastating wars. He established a parallel economy and security apparatus that hollowed out Lebanon's sovereignty and institutions.",
-        "quote": "We have our own money, our own arms, and our own decisions.",
+        "tag": "L'ARCHITECTE DE L'ÉTAT PARALLÈLE",
+        "stamp": "ARCHITECTE",
+        "role": "Ancien chef du Hezbollah",
+        "summary": "Pendant plus de trois décennies, il a bâti un État dans l'État et commandé une milice plus puissante que l'armée libanaise. Son allégeance à l'Iran a entraîné le Liban dans des conflits régionaux, l'isolement économique et des guerres dévastatrices. Il a établi une économie et un appareil de sécurité parallèles qui ont vidé la souveraineté et les institutions du Liban.",
+        "quote": "Nous avons notre propre argent, nos propres armes et nos propres décisions.",
         "sections": [
           {
-            "title": "STATE CAPTURE",
+            "title": "CAPTURE DE L'ÉTAT",
             "content": [
-              "Systematically eroded the authority of the Lebanese state, creating a parallel communication network, banking system (Al-Qard Al-Hassan), and army.",
-              "Used the 'resistance' narrative to justify holding onto illegal weapons in violation of UN resolutions."
+              "Il a systématiquement érodé l'autorité de l'État libanais, en créant un réseau de communication parallèle, un système bancaire (Al-Qard Al-Hassan) et une armée.",
+              "Il a utilisé le récit de la résistance pour justifier la détention d'armes illégales, en violation des résolutions de l'ONU."
             ]
           },
           {
-            "title": "REGIONAL WARS",
+            "title": "GUERRES RÉGIONALES",
             "content": [
-              "Unilaterally dragged Lebanon into the Syrian Civil War and conflicts with Israel, isolating the country from the Arab world and the West.",
-              "Transformed Lebanon into a forward operating base for the Iranian Revolutionary Guard."
+              "Il a unilatéralement entraîné le Liban dans la guerre civile syrienne et dans des conflits avec Israël, isolant le pays du monde arabe et de l'Occident.",
+              "Il a transformé le Liban en base d'opérations avancée des Gardiens de la révolution iraniens."
             ]
           },
           {
-            "title": "ASSASSINATIONS & TERROR",
+            "title": "ASSASSINATS ET TERREUR",
             "content": [
-              "Implicated by international tribunals in the assassination of Prime Minister Rafic Hariri.",
-              "His organization is designated as a terrorist entity by the US, EU, GCC, and others."
+              "Des tribunaux internationaux l'ont impliqué dans l'assassinat du Premier ministre Rafic Hariri.",
+              "Son organisation est désignée comme entité terroriste par les États-Unis, l'UE, le CCG et d'autres."
             ]
           }
         ]
       },
       "riad-salameh": {
-        "name": "Riad Salameh",
-        "tag": "EMBEZZLEMENT & GLOBAL IMPUNITY",
-        "stamp": "SCHEMER",
-        "role": "Former Central Bank Governor of Lebanon",
-        "summary": "Lebanon's most notorious financial defendant. Former Central Bank Governor of Lebanon (1993-2023). The 'mastermind' banker praised as a wizard, unmasked as the architect of Lebanon's collapse. Built a network for elite embezzlement, laundering, and regime survival. Salameh's legacy is a bankrupt nation, shattered currency, and unchecked corruption with global footprints.",
-        "quote": "Salameh ran Lebanon's finances for 30 years, then dodged prosecution while evidence mounted.",
+        "name": "Riad Salamé",
+        "tag": "DÉTOURNEMENT ET IMPUNITÉ MONDIALE",
+        "stamp": "COMPLOTEUR",
+        "role": "Ancien gouverneur de la Banque du Liban",
+        "summary": "Le prévenu financier le plus notoire du Liban. Ancien gouverneur de la Banque du Liban (1993-2023). Le banquier présenté comme un magicien a été démasqué comme l'architecte de l'effondrement libanais. Il a bâti un réseau pour le détournement de l'élite, le blanchiment et la survie du régime. L'héritage de Salamé est une nation en faillite, une monnaie brisée et une corruption sans contrôle aux ramifications mondiales.",
+        "quote": "Salamé a dirigé les finances du Liban pendant 30 ans, puis a échappé aux poursuites alors que les preuves s'accumulaient.",
         "sections": [
           {
-            "title": "THE ARCHITECT OF FINANCIAL FRAUD AND RUIN",
+            "title": "L'ARCHITECTE DE LA FRAUDE FINANCIÈRE ET DE LA RUINE",
             "content": [
-              "Embezzled $330M+ in public funds (2002-2015) via his brother's firm, Forry Associates, hiding proceeds through shell companies and European real estate.",
-              "Arrested in September 2024 on $42M embezzlement charges, bail cut from $53M to $14M.",
-              "Posted $14M bail in Sept 2025 despite frozen assets.",
-              "Ran a Ponzi scheme to prop up Lebanon's pound; $70 billion in losses."
+              "Il a détourné plus de 330 millions de dollars de fonds publics (2002-2015) via la société de son frère, Forry Associates, en dissimulant le produit par des sociétés écrans et de l'immobilier européen.",
+              "Arrêté en septembre 2024 pour détournement de 42 millions de dollars, la caution est passée de 53 à 14 millions.",
+              "Il a versé une caution de 14 millions de dollars en septembre 2025 malgré des avoirs gelés.",
+              "Il a dirigé un système de Ponzi pour soutenir la livre libanaise, avec 70 milliards de dollars de pertes."
             ]
           },
           {
-            "title": "HEZBOLLAH & POLITICAL ENABLERS",
+            "title": "HEZBOLLAH ET RELAIS POLITIQUES",
             "content": [
-              "Allowed Hezbollah's cash networks to thrive, turning a blind eye to illegal dollar flows and sanctioned exchange houses.",
-              "Accused of enabling systemic corruption with political allies, especially Hariri, ignoring bankruptcy warnings for decades."
+              "Il a laissé prospérer les réseaux d'argent liquide du Hezbollah et a fermé les yeux sur les flux illégaux de dollars et les bureaux de change sanctionnés.",
+              "Il est accusé d'avoir permis une corruption systémique avec des alliés politiques, surtout Hariri, en ignorant pendant des décennies les alertes de faillite."
             ]
           },
           {
-            "title": "SALAMEH'S CIRCLE OF IMPUNITY",
+            "title": "LE CERCLE D'IMPUNITÉ DE SALAMÉ",
             "content": [
-              "Raja Salameh (Brother): Sanctioned and indicted in Paris for $330M embezzlement and laundering scams.",
-              "Nady Salameh (Son): Sanctioned, properties frozen.",
-              "Marianne Hoayek (Assistant): Sanctioned for aiding corruption deals and funneling offshore commissions.",
-              "Anna Kosakova (Associate): Sanctioned for laundering Salameh's real estate empire."
+              "Raja Salamé (frère): sanctionné et mis en examen à Paris pour détournement et blanchiment de 330 millions de dollars.",
+              "Nady Salamé (fils): sanctionné, biens gelés.",
+              "Marianne Hoayek (assistante): sanctionnée pour avoir aidé des accords de corruption et acheminé des commissions offshore.",
+              "Anna Kosakova (associée): sanctionnée pour avoir blanchi l'empire immobilier de Salamé."
             ]
           },
           {
-            "title": "INTERNATIONAL INVESTIGATIONS, GLOBAL FALLOUT",
+            "title": "ENQUÊTES INTERNATIONALES ET RETOMBÉES MONDIALES",
             "content": [
-              "Under probe in Switzerland, France, Germany, and Luxembourg for laundering $300M+ with $100M moved through EU banks, unchecked.",
-              "French and German arrest warrants issued.",
-              "Sanctioned by U.S., UK, and Canada since August 2023; Interpol red notice active."
+              "Il fait l'objet d'enquêtes en Suisse, en France, en Allemagne et au Luxembourg pour le blanchiment de plus de 300 millions de dollars, dont 100 millions transitant par des banques de l'UE sans contrôle.",
+              "Des mandats d'arrêt français et allemands ont été émis.",
+              "Sanctionné par les États-Unis, le Royaume-Uni et le Canada depuis août 2023; une notice rouge d'Interpol est active."
             ]
           }
         ]
       },
       "walid-jumblatt": {
-        "name": "Walid Jumblatt",
-        "tag": "BRIBERY & BETRAYAL",
-        "stamp": "CHAMELEON",
-        "role": "Druze Leader",
-        "summary": "Former Head of Progressive Socialist Party (1977-2023). Accused of smuggling $500M abroad during Lebanon's crisis, while hypocritically condemning others' capital flight. Controls Druze areas through patronage and vote-buying, with wealth from family estates and telecoms tied to feudal networks.",
-        "quote": "Master of sectarian patronage and silent deals.",
+        "name": "Walid Joumblatt",
+        "tag": "CORRUPTION ET TRAHISON",
+        "stamp": "CAMÉLÉON",
+        "role": "Chef druze",
+        "summary": "Ancien chef du Parti socialiste progressiste (1977-2023). Il est accusé d'avoir sorti 500 millions de dollars à l'étranger pendant la crise libanaise, tout en condamnant hypocritement la fuite des capitaux des autres. Il contrôle les zones druzes par le clientélisme et l'achat de votes, avec une fortune issue des domaines familiaux et des télécoms liées à des réseaux féodaux.",
+        "quote": "Maître du clientélisme confessionnel et des accords silencieux.",
         "sections": [
           {
-            "title": "THE KINGMAKER WHO SWITCHES SIDES",
+            "title": "LE FAISEUR DE ROIS QUI CHANGE DE CAMP",
             "content": [
-              "Supported Hezbollah's armed 'resistance,' now flips to calling for their disarmament.",
-              "Peddles deals with Syria, Turkey, and Gulf states - whoever pays to keep his Druze fiefdom safe.",
-              "Denies Lebanese claim to Shebaa Farms, sacrificing national sovereignty for geopolitical gain.",
-              "Accused of smuggling $500M during Lebanon's crisis."
+              "Il a soutenu la résistance armée du Hezbollah et appelle désormais à son désarmement.",
+              "Il négocie avec la Syrie, la Turquie et les États du Golfe, avec quiconque paie pour protéger son fief druze.",
+              "Il nie la revendication libanaise sur les fermes de Chebaa et sacrifie la souveraineté nationale pour un gain géopolitique.",
+              "Il est accusé d'avoir sorti 500 millions de dollars pendant la crise libanaise."
             ]
           },
           {
-            "title": "INNER CIRCLE",
+            "title": "CERCLE INTIME",
             "content": [
-              "Taymour Jumblatt: Born to rule; inherits power, wealth, and a legacy of misused funds.",
-              "PSP loyalists: Masters of vote-buying, public contract abuse, and sectarian favoritism.",
-              "Party allies: Linked to cover-ups and corruption probes; influence protected by family ties.",
-              "Hezbollah & Berri: Deals built on silence, mutual protection, and deflecting blame for Lebanon's collapse."
+              "Taymour Joumblatt: né pour régner; il hérite du pouvoir, de la richesse et d'un héritage de fonds mal utilisés.",
+              "Fidèles du PSP: maîtres de l'achat de votes, de l'abus des marchés publics et du favoritisme confessionnel.",
+              "Alliés du parti: liés à des dissimulations et à des enquêtes pour corruption; leur influence est protégée par des liens familiaux.",
+              "Hezbollah et Berri: des accords fondés sur le silence, la protection mutuelle et le rejet de la responsabilité de l'effondrement du Liban."
             ]
           },
           {
-            "title": "THE PROTECTED WARLORD",
+            "title": "LE SEIGNEUR DE GUERRE PROTÉGÉ",
             "content": [
-              "Linked to brutal 1980s civil war massacres, yet immune from justice under amnesty laws.",
-              "Resigned as party head but pulls strings behind the scenes.",
-              "Shapes Lebanon's broken sectarian politics to stay in power."
+              "Lié à de brutaux massacres de la guerre civile des années 1980, mais à l'abri de la justice grâce aux lois d'amnistie.",
+              "Il a démissionné de la tête du parti, mais tire les ficelles en coulisses.",
+              "Il façonne la politique confessionnelle brisée du Liban pour rester au pouvoir."
             ]
           },
           {
-            "title": "THE DIVIDED STATE",
+            "title": "L'ÉTAT DIVISÉ",
             "content": [
-              "Druze lands torn by bitter rivalries with Arslan, Wahab, and Syrian Druze factions.",
-              "Jumblatt manipulates these divisions to maintain grip on power, alienating many Druze."
+              "Les terres druzes sont déchirées par des rivalités amères avec Arslan, Wahab et des factions druzes syriennes.",
+              "Joumblatt manipule ces divisions pour garder son emprise sur le pouvoir et s'aliène de nombreux Druzes."
             ]
           }
         ]
@@ -2562,24 +2568,24 @@
       },
       "youssef-fenianos": {
         "name": "Youssef Fenianos",
-        "tag": "THE SANCTIONED MINISTER",
-        "stamp": "SANCTIONED MINISTER",
-        "role": "Former Minister of Public Works",
-        "summary": "A key figure in the Marada Movement, he served as Minister of Public Works when the ammonium nitrate was stored at the port. He was sanctioned by the US Treasury for channeling state funds to Hezbollah and engaging in corruption.",
-        "quote": "Public works for private gains.",
+        "tag": "LE MINISTRE SANCTIONNÉ",
+        "stamp": "MINISTRE SANCTIONNÉ",
+        "role": "Ancien ministre des Travaux publics",
+        "summary": "Figure clé du Mouvement Marada, il était ministre des Travaux publics lorsque le nitrate d'ammonium était entreposé au port. Le Trésor américain l'a sanctionné pour avoir canalisé des fonds publics vers le Hezbollah et pour corruption.",
+        "quote": "Des travaux publics pour des gains privés.",
         "sections": [
           {
-            "title": "US SANCTIONS",
+            "title": "SANCTIONS AMÉRICAINES",
             "content": [
-              "Sanctioned by the OFAC for providing 'material support' to Hezbollah and ensuring the party received government contracts.",
-              "Accused of prioritizing party loyalty over public safety, ignoring warnings about explosive materials at the port."
+              "Sanctionné par l'OFAC pour avoir fourni un soutien matériel au Hezbollah et veillé à ce que le parti obtienne des marchés publics.",
+              "Il est accusé d'avoir fait passer la loyauté partisane avant la sécurité publique et d'avoir ignoré les alertes sur les matières explosives au port."
             ]
           },
           {
-            "title": "PORT RESPONSIBILITY",
+            "title": "RESPONSABILITÉ AU PORT",
             "content": [
-              "Charged with negligence by the judicial investigator for failing to secure the port despite knowing of the danger.",
-              "Refused to appear for questioning, protected by the 'immunity' granted by his political allies."
+              "Mis en cause pour négligence par le juge d'instruction pour ne pas avoir sécurisé le port alors qu'il connaissait le danger.",
+              "Il a refusé de se présenter à un interrogatoire, protégé par l'immunité accordée par ses alliés politiques."
             ]
           }
         ]
@@ -2682,24 +2688,24 @@
       },
       "sobhi-tabbara": {
         "name": "Sobhi Tabbara",
-        "tag": "THE STATE'S LAWYER",
-        "stamp": "STATE'S LAWYER",
-        "role": "Legal Advisor / Attorney",
-        "summary": "A prominent lawyer often tasked with representing the state in its most controversial cases. He has been criticized for defending the interests of the political establishment under the guise of defending the 'State,' particularly in cases involving financial crimes and the port explosion, effectively acting as a legal shield for the regime.",
-        "quote": "I defend the institution, not the individual.",
+        "tag": "L'AVOCAT DE L'ÉTAT",
+        "stamp": "AVOCAT DE L'ÉTAT",
+        "role": "Conseiller juridique / Avocat",
+        "summary": "Avocat de premier plan souvent chargé de représenter l'État dans ses dossiers les plus controversés. Il a été critiqué pour avoir défendu les intérêts de l'establishment politique sous couvert de défendre l'État, en particulier dans des affaires de crimes financiers et d'explosion du port, agissant de fait comme un bouclier juridique du régime.",
+        "quote": "Je défends l'institution, pas l'individu.",
         "sections": [
           {
-            "title": "DEFENDING THE ESTABLISHMENT",
+            "title": "DÉFENDRE L'ESTABLISHMENT",
             "content": [
-              "Represented the Lebanese State in legal battles against foreign companies and internal corruption probes, often prioritizing the regime's image over accountability.",
-              "His legal maneuvers are seen by critics as tactics to delay justice and bury sensitive files in endless litigation."
+              "Il a représenté l'État libanais dans des batailles juridiques contre des sociétés étrangères et des enquêtes internes de corruption, en privilégiant souvent l'image du régime plutôt que la responsabilité.",
+              "Ses manoeuvres juridiques sont vues par ses critiques comme des tactiques pour retarder la justice et enterrer des dossiers sensibles dans des contentieux sans fin."
             ]
           },
           {
-            "title": "CONFLICT OF INTEREST",
+            "title": "CONFLIT D'INTÉRÊTS",
             "content": [
-              "Accused of navigating the fine line between private practice and public representation, serving the very officials who appointed him.",
-              "Part of the legal circle that drafts the loopholes allowing politicians to evade prosecution."
+              "Il est accusé de naviguer sur la ligne ténue entre cabinet privé et représentation publique, au service des responsables mêmes qui l'ont nommé.",
+              "Il fait partie du cercle juridique qui rédige les failles permettant aux politiciens d'échapper aux poursuites."
             ]
           }
         ]
@@ -2945,19 +2951,23 @@
     "angels": {
       "kamalJoumblatt": {
         "name": "Kamal Joumblatt",
-        "desc": "L'une des figures politiques les plus influentes du Liban. Assassiné le 16 mars 1977."
+        "desc": "L'une des figures politiques les plus influentes du Liban. Assassiné le 16 mars 1977.",
+        "role": ""
       },
       "bachirGemayel": {
         "name": "Bachir Gemayel",
-        "desc": "(Président élu) — Tué le 14 septembre 1982 par une bombe massive."
+        "desc": "(Président élu): Tué le 14 septembre 1982 par une bombe massive.",
+        "role": ""
       },
       "rashidKarami": {
         "name": "Rashid Karami",
-        "desc": "(Premier ministre) — Tué le 1er juin 1987."
+        "desc": "(Premier ministre): Tué le 1er juin 1987.",
+        "role": ""
       },
       "reneMoawad": {
         "name": "René Moawad",
-        "desc": "(Président) — Tué le 22 novembre 1989."
+        "desc": "(Président): Tué le 22 novembre 1989.",
+        "role": ""
       },
       "raficHariri": {
         "name": "Rafic Hariri",
@@ -2966,31 +2976,38 @@
       },
       "samirKassir": {
         "name": "Samir Kassir",
-        "desc": "(journaliste) — Voiture piégée, 2 juin 2005."
+        "desc": "(journaliste): Voiture piégée, 2 juin 2005.",
+        "role": ""
       },
       "gebranTueni": {
         "name": "Gebran Tueni",
-        "desc": "(Député et éditeur) — Voiture piégée, 12 décembre 2005."
+        "desc": "(Député et éditeur): Voiture piégée, 12 décembre 2005.",
+        "role": ""
       },
       "pierreGemayel": {
         "name": "Pierre Gemayel",
-        "desc": "(Ministre) — Abattu le 21 novembre 2006."
+        "desc": "(Ministre): Abattu le 21 novembre 2006.",
+        "role": ""
       },
       "walidEido": {
         "name": "Walid Eido",
-        "desc": "(Député) — Voiture piégée, 13 juin 2007."
+        "desc": "(Député): Voiture piégée, 13 juin 2007.",
+        "role": ""
       },
       "antoineGhanem": {
         "name": "Antoine Ghanem",
-        "desc": "(Député) — Voiture piégée, 19 septembre 2007."
+        "desc": "(Député): Voiture piégée, 19 septembre 2007.",
+        "role": ""
       },
       "wissamAlHassan": {
         "name": "Wissam al-Hassan",
-        "desc": "(Chef du renseignement) — Voiture piégée en 2012."
+        "desc": "(Chef du renseignement): Voiture piégée en 2012.",
+        "role": ""
       },
       "mohamadChatah": {
         "name": "Mohamad Chatah",
-        "desc": "(Économiste) — Voiture piégée, 27 décembre 2013."
+        "desc": "(Économiste): Voiture piégée, 27 décembre 2013.",
+        "role": ""
       }
     },
     "reviewTitle": "DIRIGEANTS LIBANAIS ASSASSINÉS",
@@ -3342,7 +3359,7 @@
     "caseFile": "DOSSIER #001",
     "totalLosses": "+1 BILLION $",
     "cardTitle": "LE VOL D'UN BILLION DE DOLLARS",
-    "p1": "L'effondrement économique du Liban n'était pas un accident—c'était un <span class='text-red'>vol orchestré</span>.",
+    "p1": "L'effondrement économique du Liban n'était pas un accident; c'était un <span class='text-red'>vol orchestré</span>.",
     "p2": "Des fonds publics détournés au blanchiment d'argent offshore, des systèmes de Ponzi au gaspillage d'infrastructures, les chiffres racontent une histoire de <span class='text-red'>pillage systématique</span>.",
     "p3": "Voici la ventilation complète de la façon dont la richesse du Liban a été volée, cachée et perdue.",
     "button": "VOIR L'AUDIT COMPLET",
@@ -3358,48 +3375,48 @@
     "intro": "Recommandations de Livres",
     "books": {
       "book1": {
-        "title": "The Great Lebanese Heist: Anatomy of a Financial Collapse — Inside the Collapse That Bankrupted a Country and Betrayed Its People",
-        "author": "By Said B."
+        "title": "The Great Lebanese Heist: Anatomy of a Financial Collapse: Inside the Collapse That Bankrupted a Country and Betrayed Its People",
+        "author": "Par Said B."
       },
       "book2": {
         "title": "The Israel Lobby and US Foreign Policy",
-        "author": "By John Mearsheimer and Stephen Walt"
+        "author": "Par John Mearsheimer and Stephen Walt"
       },
       "book3": {
         "title": "Hezbollah: The Global Footprint of Lebanon's Party of God",
-        "author": "By Matthew Levitt"
+        "author": "Par Matthew Levitt"
       },
       "book4": {
         "title": "From Beirut to Jerusalem",
-        "author": "By Thomas Friedman"
+        "author": "Par Thomas Friedman"
       },
       "book5": {
         "title": "King of Kings: The Iranian Revolution: A Story of Hubris, Delusion and Catastrophic Miscalculation",
-        "author": "By Scott Anderson"
+        "author": "Par Scott Anderson"
       },
       "book6": {
         "title": "Islamism vs. the West: 35 Years of Geopolitical Struggle",
-        "author": "By Daniel Pipes"
+        "author": "Par Daniel Pipes"
       },
       "book7": {
         "title": "The Secret Apparatus: The Muslim Brotherhood's Industry of Death",
-        "author": "By Cynthia Farahat"
+        "author": "Par Cynthia Farahat"
       },
       "book8": {
         "title": "Iran: An Imperialist Republic and U.S. Policy",
-        "author": "By Walid Phares"
+        "author": "Par Walid Phares"
       },
       "book9": {
         "title": "Understanding Terrorism: Challenges, Perspectives, and Issues",
-        "author": "By Augustus Martin"
+        "author": "Par Augustus Martin"
       },
       "book10": {
         "title": "The Lebanese Connection: Corruption, Civil War, and the International Drug Traffic",
-        "author": "By Jonathan Marshall"
+        "author": "Par Jonathan Marshall"
       },
       "book11": {
         "title": "The Soros Agenda",
-        "author": "By Rachel Ehrenfeld"
+        "author": "Par Rachel Ehrenfeld"
       }
     },
     "introDesc": "Une collection organisée d'études fondamentales et d'ouvrages académiques sur l'histoire politique du Liban, la géopolitique régionale et la gouvernance macroéconomique."
@@ -3425,7 +3442,7 @@
     },
     "badges": {
       "supporter": {
-        "name": "Supporter",
+        "name": "Soutien",
         "description": "Merci de commencer votre voyage avec nous !"
       },
       "advocate": {
@@ -3433,7 +3450,7 @@
         "description": "Votre soutien constant fait une réelle différence !"
       },
       "champion": {
-        "name": "Champion",
+        "name": "Champion de la cause",
         "description": "Vous êtes un véritable champion de notre cause !"
       },
       "legend": {
@@ -3800,133 +3817,192 @@
       ]
     }
   },
+  "DiasporaPage": {
+    "title": "Diaspora",
+    "intro": "A directory of diaspora profiles. Real profiles will appear here after the list is complete and shared.",
+    "spotlightTitle": "Weekly Spotlight",
+    "spotlightSubtitle": "This week",
+    "readProfile": "Read profile",
+    "viewAll": "View all profiles",
+    "directoryTitle": "Profiles",
+    "exampleBadge": "Example Profile",
+    "exampleNote": "Example only. This is not a real person.",
+    "exampleRole": "Example Role",
+    "exampleLocation": "Example City",
+    "exampleShortBio": "This is example profile copy for the layout preview. It is not a real person.",
+    "exampleImageAlt": "Example profile placeholder",
+    "exampleLinkLabel": "Example link",
+    "exampleBio": [
+      "This longer biography is example text for the profile template. It shows how a published biography will look. No real person is described here.",
+      "Profiles will be filled in only after the list is complete and shared. Until then, this example stays in place when no published profiles exist."
+    ],
+    "backToDirectory": "Back to diaspora profiles",
+    "linksLabel": "Links",
+    "emptyDirectory": "Profiles will appear here after they are published."
+  },
   "Metadata": {
     "defaultTitle": "American Lebanon Education Foundation (ALEF)",
-    "defaultDescription": "ALEF est une initiative mondiale non partisane qui plaide pour un Liban libre et souverain — exposant la corruption, combattant le Hezbollah et menant des réformes politiques.",
+    "defaultDescription": "ALEF est une initiative mondiale non partisane qui plaide pour un Liban libre et souverain: exposant la corruption, combattant le Hezbollah et menant des réformes politiques.",
     "pages": {
       "home": {
-        "title": "American Lebanon Education Foundation (ALEF) — Accueil",
-        "description": "ALEF est une initiative mondiale non partisane qui plaide pour un Liban libre et souverain — exposant la corruption, combattant le Hezbollah et menant des réformes politiques. Quiconque soutient la cause peut faire un don et participer."
+        "title": "American Lebanon Education Foundation (ALEF): Accueil",
+        "description": "ALEF est une initiative mondiale non partisane qui plaide pour un Liban libre et souverain: exposant la corruption, combattant le Hezbollah et menant des réformes politiques. Quiconque soutient la cause peut faire un don et participer.",
+        "keywords": "souveraineté du Liban et réforme politique, transparence et responsabilité du gouvernement libanais, initiatives anticorruption au Liban, American Lebanon Education Foundation, USALEF"
       },
       "alef-profile": {
-        "title": "Profil d'ALEF — À propos de la Fondation",
-        "description": "Une force mondiale de professionnels, d'activistes et d'experts politiques engagés dans le démantèlement de la corruption, la restauration de la gouvernance et le plaidoyer pour la souveraineté du Liban."
+        "title": "Profil d'ALEF: À propos de la Fondation",
+        "description": "Une force mondiale de professionnels, d'activistes et d'experts politiques engagés dans le démantèlement de la corruption, la restauration de la gouvernance et le plaidoyer pour la souveraineté du Liban.",
+        "keywords": "USALEF, réforme des politiques du Liban, plaidoyer pour le Liban, gouvernance du Liban, société civile libanaise, souveraineté du Liban"
       },
       "core-values": {
-        "title": "Valeurs fondamentales et Mission — ALEF",
-        "description": "Souveraineté, Transparence, Liberté économique, État de droit et Méritocratie. Découvrez nos principes fondamentaux."
+        "title": "Valeurs fondamentales et Mission: ALEF",
+        "description": "Souveraineté, Transparence, Liberté économique, État de droit et Méritocratie. Découvrez nos principes fondamentaux.",
+        "keywords": "souveraineté du Liban, état de droit au Liban, transparence, anticorruption, réforme civique du Liban, méritocratie"
       },
       "strategic-plan": {
-        "title": "Plan stratégique — Reconstruire le Liban",
-        "description": "Notre feuille de route pour la reprise : rétablir la confiance des investisseurs au Liban, garanties de sécurité, lutte contre la corruption et engagement de la diaspora."
+        "title": "Plan stratégique: Reconstruire le Liban",
+        "description": "Notre feuille de route pour la reprise : rétablir la confiance des investisseurs au Liban, garanties de sécurité, lutte contre la corruption et engagement de la diaspora.",
+        "keywords": "réforme et redressement économique du Liban, restructuration financière du Liban, investissement de la diaspora au Liban, réforme de la gouvernance, redressement économique"
       },
       "experts-corner": {
-        "title": "Le coin des experts — Direction d'ALEF",
-        "description": "Rencontrez les dirigeants, administrateurs et conseillers dévoués qui mènent notre mission, sous la direction de Ziad K. Abdelnour."
+        "title": "Le coin des experts: Direction d'ALEF",
+        "description": "Rencontrez les dirigeants, administrateurs et conseillers dévoués qui mènent notre mission, sous la direction de Ziad K. Abdelnour.",
+        "keywords": "experts des politiques du Liban, Ziad Abdelnour, analyse politique du Liban, directeurs des politiques du Moyen-Orient, leadership en gouvernance"
       },
       "sponsors": {
-        "title": "Nos sponsors et partenaires — ALEF",
-        "description": "Soutenu par des organisations alliées travaillant pour un Liban libre et souverain."
+        "title": "Nos sponsors et partenaires: ALEF",
+        "description": "Soutenu par des organisations alliées travaillant pour un Liban libre et souverain.",
+        "keywords": "sponsors d'ALEF, partenaires ONG au Liban, alliés de la société civile, fondations de la diaspora"
       },
       "testimonials": {
-        "title": "Témoignages et Voix — ALEF",
-        "description": "Découvrez ce que les leaders communautaires, activistes et citoyens disent de l'American Lebanon Education Foundation."
+        "title": "Témoignages et Voix: ALEF",
+        "description": "Découvrez ce que les leaders communautaires, activistes et citoyens disent de l'American Lebanon Education Foundation.",
+        "keywords": "témoignages ALEF, soutiens civiques du Liban, voix de la communauté libanaise, avis sur la réforme"
+      },
+      "diaspora": {
+        "title": "Diaspora Profiles | American Lebanon Education Foundation",
+        "description": "Diaspora profile template for the American Lebanon Education Foundation. Example content only until profiles are published.",
+        "keywords": "diaspora libanaise, profils de la diaspora, American Lebanon Education Foundation, USALEF"
       },
       "congressional-advocacy": {
-        "title": "Plaidoyer au Congrès — Mises à jour législatives",
-        "description": "Suivez les dernières initiatives législatives contre le Hezbollah et les politiques soutenant la souveraineté du Liban au Congrès américain."
+        "title": "Plaidoyer au Congrès: Mises à jour législatives",
+        "description": "Suivez les dernières initiatives législatives contre le Hezbollah et les politiques soutenant la souveraineté du Liban au Congrès américain.",
+        "keywords": "analyse politique et recherche sur les politiques du Liban, politique du Congrès américain envers le Liban, souveraineté du Liban, plaidoyer à Washington pour le Liban, politique étrangère américaine envers le Liban"
       },
       "blogs-and-articles": {
-        "title": "Blogs & Articles — Dernières analyses",
-        "description": "Lisez nos dernières analyses, rapports médico-légaux et renseignements stratégiques concernant les réformes politiques au Liban."
+        "title": "Blogs & Articles: Dernières analyses",
+        "description": "Lisez nos dernières analyses, rapports médico-légaux et renseignements stratégiques concernant les réformes politiques au Liban.",
+        "keywords": "analyse politique et recherche sur les politiques du Liban, réforme et redressement économique du Liban, analyse de la sécurité du Liban, notes de politique du Moyen-Orient"
       },
       "house-of-corruption": {
-        "title": "Maison de la corruption — Le casse de 1 000 milliards $",
-        "description": "Exposer le détournement systématique des fonds publics, le blanchiment d'argent offshore et le coût humain de l'effondrement économique du Liban."
+        "title": "Maison de la corruption: Le casse de 1 000 milliards $",
+        "description": "Exposer le détournement systématique des fonds publics, le blanchiment d'argent offshore et le coût humain de l'effondrement économique du Liban.",
+        "keywords": "initiatives anticorruption au Liban, transparence et responsabilité du gouvernement libanais, effondrement financier du Liban, audit judiciaire du Liban, flux financiers illicites"
       },
       "house-of-cards": {
-        "title": "Maison des cartes — Profils d'influence",
-        "description": "Archive des profils retraçant les acteurs clés, les facilitateurs et les intermédiaires de la capture institutionnelle du Liban."
+        "title": "Maison des cartes: Profils d'influence",
+        "description": "Archive des profils retraçant les acteurs clés, les facilitateurs et les intermédiaires de la capture institutionnelle du Liban.",
+        "keywords": "initiatives anticorruption au Liban, responsabilité politique au Liban, base de données de la corruption au Liban, oligarques libanais, capture politique"
       },
       "archives": {
-        "title": "Archives historiques — ALEF",
-        "description": "Consultez les documents officiels, les rapports politiques et les documents de campagne de notre histoire de plaidoyer."
+        "title": "Archives historiques: ALEF",
+        "description": "Consultez les documents officiels, les rapports politiques et les documents de campagne de notre histoire de plaidoyer.",
+        "keywords": "transparence du gouvernement libanais, archives historiques du Liban, documents déclassifiés du Liban, archives de politiques, histoire de la souveraineté du Liban"
       },
       "book-recommendations": {
-        "title": "Lectures recommandées — ALEF",
-        "description": "Une collection de livres sur le Liban, la géopolitique et la lutte contre la corruption."
+        "title": "Lectures recommandées: ALEF",
+        "description": "Une collection de livres sur le Liban, la géopolitique et la lutte contre la corruption.",
+        "keywords": "ressources éducatives sur les défis politiques et économiques du Liban, livres sur la politique libanaise, histoire libanaise, littérature de la crise économique du Liban"
       },
       "fallen-martyrs": {
-        "title": "Martyrs tombés — En l'honneur des braves",
-        "description": "Se souvenir et honorer ceux qui ont sacrifié leur vie pour un Liban libre, souverain et indépendant."
+        "title": "Martyrs tombés: En l'honneur des braves",
+        "description": "Se souvenir et honorer ceux qui ont sacrifié leur vie pour un Liban libre, souverain et indépendant.",
+        "keywords": "martyrs de la souveraineté du Liban, héros tombés du Liban, héros de l'indépendance libanaise, défenseurs de la liberté"
       },
       "videos": {
-        "title": "Vidéos et Documentaires — Média ALEF",
-        "description": "Regardez nos derniers documentaires, interviews de haut niveau et enquêtes visuelles sur la souveraineté du Liban."
+        "title": "Vidéos et Documentaires: Média ALEF",
+        "description": "Regardez nos derniers documentaires, interviews de haut niveau et enquêtes visuelles sur la souveraineté du Liban.",
+        "keywords": "documentaires vidéo sur le Liban, journalisme d'investigation libanais, entretiens politiques sur le Liban, médias USALEF"
       },
       "shorts": {
-        "title": "Shorts et Infos rapides — Média ALEF",
-        "description": "Des aperçus rapides en moins de 60 secondes. La vérité expliquée rapidement."
+        "title": "Shorts et Infos rapides: Média ALEF",
+        "description": "Des aperçus rapides en moins de 60 secondes. La vérité expliquée rapidement.",
+        "keywords": "mises à jour politiques du Liban, formats courts d'actualité du Liban, informations rapides sur le Liban, formats courts USALEF"
       },
       "podcasts": {
-        "title": "Podcasts et Débriefings — Média ALEF",
-        "description": "Écoutez des discussions approfondies avec des experts politiques, des analystes du renseignement et des réformateurs."
+        "title": "Podcasts et Débriefings: Média ALEF",
+        "description": "Écoutez des discussions approfondies avec des experts politiques, des analystes du renseignement et des réformateurs.",
+        "keywords": "ressources éducatives sur les défis politiques et économiques du Liban, podcast Liban, podcast de politique libanaise, audio de politiques du Moyen-Orient"
       },
       "webinars": {
-        "title": "Webinaires et Événements numériques — ALEF",
-        "description": "Rejoignez nos tables rondes virtuelles et conférences en direct avec des experts mondiaux."
+        "title": "Webinaires et Événements numériques: ALEF",
+        "description": "Rejoignez nos tables rondes virtuelles et conférences en direct avec des experts mondiaux.",
+        "keywords": "ressources éducatives sur les défis politiques et économiques du Liban, webinaires Liban, panels de redressement économique du Liban, débats de politiques du Liban"
       },
       "events": {
-        "title": "Événements et Campagnes — Média ALEF",
-        "description": "Rapports photo et comptes-rendus de nos événements de plaidoyer mondiaux et campagnes locales."
+        "title": "Événements et Campagnes: Média ALEF",
+        "description": "Rapports photo et comptes-rendus de nos événements de plaidoyer mondiaux et campagnes locales.",
+        "keywords": "événements de plaidoyer pour le Liban, conférences de la diaspora libanaise, sommets ALEF, conférence du Liban à New York"
       },
       "contact": {
-        "title": "Contactez-nous — Restons en contact",
-        "description": "Contactez la fondation ALEF. Envoyez un message sécurisé ou planifiez une consultation."
+        "title": "Contactez-nous: Restons en contact",
+        "description": "Contactez la fondation ALEF. Envoyez un message sécurisé ou planifiez une consultation.",
+        "keywords": "contacter USALEF, contact presse Liban, démarche politique à Washington, bureau ALEF"
       },
       "donate": {
-        "title": "Soutenez le combat pour la liberté — Donner à ALEF",
-        "description": "Votre contribution soutient directement notre plaidoyer pour la souveraineté du Liban et les réformes politiques."
+        "title": "Soutenez le combat pour la liberté: Donner à ALEF",
+        "description": "Votre contribution soutient directement notre plaidoyer pour la souveraineté du Liban et les réformes politiques.",
+        "keywords": "faire un don pour la réforme du Liban, soutenir USALEF, organisme sans but lucratif 501c3 pour le Liban, don caritatif pour le plaidoyer libanais"
       },
       "login": {
-        "title": "Connexion / Inscription — Portail ALEF",
-        "description": "Connectez-vous ou créez un compte pour gérer votre profil et soutenir notre mission."
+        "title": "Connexion / Inscription: Portail ALEF",
+        "description": "Connectez-vous ou créez un compte pour gérer votre profil et soutenir notre mission.",
+        "keywords": "connexion ALEF, portail des membres, accès des défenseurs du Liban"
       },
       "profile": {
-        "title": "Mon profil — Tableau de bord",
-        "description": "Gerez votre adhesion, suivez votre historique de dons et votre badge de niveau de soutien."
+        "title": "Mon profil: Tableau de bord",
+        "description": "Gerez votre adhesion, suivez votre historique de dons et votre badge de niveau de soutien.",
+        "keywords": "profil ALEF, tableau de bord, niveau de plaidoyer"
       },
       "hezbollah-accountability-act": {
-        "title": "Initiative de Responsabilité du Hezbollah — Recherche & Options Politiques",
-        "description": "Initiative de recherche et d'éducation sur les politiques examinant les options pour contrer l'influence du Hezbollah, soutenir la souveraineté libanaise et éclairer le public sur les mesures de responsabilité."
+        "title": "Initiative de Responsabilité du Hezbollah: Recherche & Options Politiques",
+        "description": "Initiative de recherche et d'éducation sur les politiques examinant les options pour contrer l'influence du Hezbollah, soutenir la souveraineté libanaise et éclairer le public sur les mesures de responsabilité.",
+        "keywords": "responsabilisation du Hezbollah et sécurité du Liban, sanctions contre le Hezbollah, résolution 1701 de l'ONU, défense nationale du Liban, politique de sécurité du Liban"
       },
       "why-join-us": {
-        "title": "Pourquoi nous rejoindre — Soutenez la cause | ALEF",
-        "description": "Découvrez pourquoi les leaders mondiaux, activistes et experts politiques rejoignent ALEF pour démanteler la corruption, lutter contre le terrorisme et reconstruire le Liban."
+        "title": "Pourquoi nous rejoindre: Soutenez la cause | ALEF",
+        "description": "Découvrez pourquoi les leaders mondiaux, activistes et experts politiques rejoignent ALEF pour démanteler la corruption, lutter contre le terrorisme et reconstruire le Liban.",
+        "keywords": "rejoindre USALEF, réseau de la diaspora libanaise, adhésion au plaidoyer civique, soutenir la souveraineté libanaise"
       },
       "alef-in-the-news": {
-        "title": "ALEF dans les médias — Couverture de presse et rapports",
-        "description": "Lisez nos derniers communiqués de presse, couvertures médiatiques et annonces publiques sur les campagnes d'ALEF et son influence politique internationale."
+        "title": "ALEF dans les médias: Couverture de presse et rapports",
+        "description": "Lisez nos derniers communiqués de presse, couvertures médiatiques et annonces publiques sur les campagnes d'ALEF et son influence politique internationale.",
+        "keywords": "couverture presse d'ALEF, analyse de l'actualité libanaise, mentions médiatiques d'USALEF, citations de politiques"
       },
       "events-gathering-for-a-new-lebanon": {
-        "title": "Rassemblement pour un nouveau Liban — Événement inaugural | ALEF",
-        "description": "Explorez les rapports, médias et résumés du rassemblement historique d'ALEF pour un nouveau Liban à New York."
+        "title": "Rassemblement pour un nouveau Liban: Événement inaugural | ALEF",
+        "description": "Explorez les rapports, médias et résumés du rassemblement historique d'ALEF pour un nouveau Liban à New York.",
+        "keywords": "Rassemblement pour un nouveau Liban, sommet du Liban à New York, leadership de la diaspora, conférence pour un Liban souverain"
       },
       "assassinated-leaders": {
-        "title": "Dirigeants Assassinés du Liban — Mémorial de la Souveraineté | ALEF",
-        "description": "Documentation historique et conclusions de tribunaux officiels sur les dirigeants, journalistes et patriotes libanais victimes de violences politiques."
+        "title": "Dirigeants Assassinés du Liban: Mémorial de la Souveraineté | ALEF",
+        "description": "Documentation historique et conclusions de tribunaux officiels sur les dirigeants, journalistes et patriotes libanais victimes de violences politiques.",
+        "keywords": "dirigeants assassinés du Liban, assassinats politiques au Liban, martyrs du 14 mars, histoire de la souveraineté du Liban, tribunaux"
       },
       "get-involved": {
         "title": "Engagement de la Diaspora Libanaise & Plaidoyer Civique | USALEF",
-        "description": "Mobiliser la diaspora libanaise mondiale pour l'action civique, le plaidoyer législatif et la reconstruction démocratique du Liban."
+        "description": "Mobiliser la diaspora libanaise mondiale pour l'action civique, le plaidoyer législatif et la reconstruction démocratique du Liban.",
+        "keywords": "engagement et plaidoyer de la diaspora libanaise, diaspora libanaise dans le monde, engagement civique au Liban, défendre le Liban, mouvement de réforme du Liban"
       },
       "campaigns": {
         "title": "Campagnes de Plaidoyer & Action de la Diaspora pour le Liban | ALEF",
-        "description": "Campagnes citoyennes, pétitions internationales et initiatives éducatives en faveur de la souveraineté et de l'intégrité au Liban."
+        "description": "Campagnes citoyennes, pétitions internationales et initiatives éducatives en faveur de la souveraineté et de l'intégrité au Liban.",
+        "keywords": "campagnes de plaidoyer pour le Liban, action de la diaspora pour le Liban, signer la pétition pour le Liban, initiatives de réforme civique, campagne pour la souveraineté du Liban"
       },
       "faq": {
-        "title": "FAQ — Réforme Politique, Souveraineté & Plaidoyer au Liban | ALEF",
-        "description": "Réponses aux questions fréquentes concernant l'American Lebanon Education Foundation (USALEF), nos missions et nos recherches politiques."
+        "title": "FAQ: Réforme Politique, Souveraineté & Plaidoyer au Liban | ALEF",
+        "description": "Réponses aux questions fréquentes concernant l'American Lebanon Education Foundation (USALEF), nos missions et nos recherches politiques.",
+        "keywords": "FAQ USALEF, questions sur la réforme du Liban, FAQ plaidoyer Liban, fondation libanaise non partisane"
       }
     }
   },
@@ -3947,7 +4023,7 @@
     "challenge": {
       "tag": "Le Defi",
       "title": "L'emprise du Hezbollah sur le Liban exige des solutions politiques.",
-      "lead": "Des decennies d'influence incontolee — financiere, politique et militaire — ont vide les institutions du Liban et deplace des millions de personnes. Cette initiative élabore des cadres politiques fondés sur la recherche pour relever ces défis.",
+      "lead": "Des decennies d'influence incontolee, financiere, politique et militaire, ont vide les institutions du Liban et deplace des millions de personnes. Cette initiative élabore des cadres politiques fondés sur la recherche pour relever ces défis.",
       "pillars": {
         "financial": {
           "title": "Responsabilite Financiere",
@@ -4047,13 +4123,13 @@
         "Plus de 20 placements medias obtenus dans des publications politiques dont The Hill et Foreign Affairs",
         "Plus de 8 000 telechargements du livre blanc dans les six premiers mois suivant sa publication",
         "Nouveaux abonnés ajoutés à notre réseau de recherche",
-        "Briefings au Congres completes — en personne a DC et en virtuel — avec engagements de suivi"
+        "Briefings au Congres completes, en personne a DC et en virtuel, avec engagements de suivi"
       ]
     },
     "budget": {
       "tag": "Exemple de Budget",
       "title": "Ou vont vos dollars.",
-      "lead": "Une allocation optimisee et a fort impact — la majorite de chaque dollar finance l'expertise et l'engagement direct de recherche et d'éducation.",
+      "lead": "Une allocation optimisee et a fort impact: la majorite de chaque dollar finance l'expertise et l'engagement direct de recherche et d'éducation.",
       "headers": {
         "item": "Ligne budgetaire",
         "range": "Fourchette"
@@ -4143,10 +4219,6 @@
           "title": "Relations Medias",
           "desc": "Plaidoyer proactif aupres de Foreign Affairs, The Hill, Lawfare et POLITICO en s'appuyant sur les donnees du livre blanc."
         },
-        "infographies": {
-          "title": "Infographies Partageables",
-          "desc": "Contenu visuel adapte a la diaspora issu des donnees de la Maison de la Corruption, optimise pour le partage sur Instagram et X."
-        },
         "updates": {
           "title": "Suivi Hebdomadaire",
           "desc": "Rapports transparents envoyés aux abonnés : nombre de participants, briefings éducatifs obtenus, couverture médiatique."
@@ -4154,6 +4226,10 @@
         "webinars": {
           "title": "Webinaires Éducatifs",
           "desc": "Webinaires éducatifs mensuels pour la diaspora avec Q&R en direct avec les membres du groupe d'experts."
+        },
+        "infographics": {
+          "title": "Infographies Partageables",
+          "desc": "Contenu visuel adapte a la diaspora issu des donnees de la Maison de la Corruption, optimise pour le partage sur Instagram et X."
         }
       }
     },
@@ -4205,5 +4281,30 @@
     "successMessage": "Vous avez rejoint le mouvement avec succès. Surveillez votre boîte de réception pour des mises à jour exclusives.",
     "successClose": "Continuer sur le site",
     "errorGeneric": "Échec de la connexion. Veuillez réessayer."
+  },
+  "ShareEmbed": {
+    "kicker": "Partager",
+    "heading": "Partager et intégrer",
+    "intro": "Partagez cette page, copiez le lien canonique, ou collez le code d'intégration sur un site partenaire.",
+    "share": "Partager",
+    "nativeShare": "Partager via l'appareil",
+    "copyUrl": "Copier l'URL",
+    "copied": "Copié !",
+    "embed": "Intégrer",
+    "embedTitle": "Intégrer ce contenu",
+    "iframeTab": "Iframe",
+    "cardTab": "Carte HTML",
+    "copyCode": "Copier le code",
+    "close": "Fermer",
+    "iframeHelp": "Collez cet iframe dans un blog ou un article.",
+    "cardHelp": "Collez cette carte HTML dans une newsletter ou un site partenaire qui retire les iframes.",
+    "openPage": "Lire sur usalef.org",
+    "x": "X",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "reddit": "Reddit",
+    "email": "E-mail"
   }
 }

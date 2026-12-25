@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Oswald } from "next/font/google";
+import localFont from "next/font/local";
 import "../globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import LayoutWrapper from "../components/CommonCom/LayoutWrapper";
@@ -11,18 +11,26 @@ import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import DeferredChatWidget from "../components/CommonCom/DeferredChatWidget";
 import NextTopLoader from 'nextjs-toploader';
 
-const bebas = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bebas",
+const Oswald = localFont({
+  src: [
+    { path: "../fonts/oswald-latin.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/oswald-latin.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/oswald-latin.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/oswald-latin.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/oswald-latin.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-oswald",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const oswald = Oswald({
-  subsets: ["latin"],
-  variable: "--font-oswald",
-  weight: ["300", "400", "500", "600", "700"],
+const bebas = localFont({
+  src: "../fonts/bebas-neue-latin-400-normal.woff2",
+  weight: "400",
+  style: "normal",
+  variable: "--font-bebas",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -106,7 +114,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={dir}>
       <head>
-        {/* Critical resource hints — must be first */}
+        {/* Critical resource hints must be first */}
         <link rel="preload" as="image" href="/home/hero-poster.webp" type="image/webp" fetchPriority="high" />
         <script
           type="application/ld+json"
@@ -118,7 +126,7 @@ export default async function LocaleLayout({
               "alternateName": ["USALEF", "ALEF"],
               "url": "https://www.usalef.org",
               "logo": "https://www.usalef.org/home/logo.png",
-              "description": "ALEF is a global, non-partisan initiative advocating for a free, sovereign Lebanon — exposing corruption, combating Hezbollah, and driving policy reform.",
+              "description": "ALEF is a global, non-partisan initiative advocating for a free, sovereign Lebanon: exposing corruption, combating Hezbollah, and driving policy reform.",
               "knowsAbout": [
                 "Lebanon sovereignty and political reform",
                 "Lebanon government transparency and accountability",
@@ -166,7 +174,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body
-        className={`${oswald.variable} ${bebas.variable} antialiased`}
+        className={`${Oswald.variable} ${bebas.variable} antialiased`}
       >
         <NextTopLoader
           color="#BF0A30"
@@ -191,7 +199,7 @@ export default async function LocaleLayout({
             <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
           )}
 
-          {/* GoHighLevel Chat Widget — deferred to prevent TBT main-thread blocking */}
+          {/* GoHighLevel Chat Widget deferred to prevent TBT main-thread blocking */}
           <DeferredChatWidget />
 
         </NextIntlClientProvider>

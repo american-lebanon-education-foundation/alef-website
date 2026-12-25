@@ -20,10 +20,11 @@
       "en": "English",
       "fr": "French",
       "ar": "Arabic",
-      "es": "Spanish"
+      "es": "Spanish",
+      "pt": "Portuguese"
     },
     "menu": {
-      "ourProfile": "Our Profile",
+      "ourProfile": "About ALEF",
       "coreValues": "Core Values",
       "strategicPlan": "Strategic Plan",
       "expertsCorner": "Experts Corner",
@@ -46,6 +47,7 @@
       "faq": "FAQ",
       "webinars": "Webinars",
       "hezbollahAccountabilityAct": "Hezbollah Accountability Initiative",
+      "diaspora": "Diaspora",
       "reviewFallenAngels": "Assassinated Leaders"
     }
   },
@@ -540,11 +542,11 @@
       "title": "ALEF PROFILE"
     },
     "chairmanMessage": {
-      "title": "Dear Patriots and Friends of Freedom and Prosperity,",
+      "title": "A message from our Founding Chairman",
       "p1": "First off, as the new year unfolds, I personally wish you and your loved one’s good health, clarity of purpose, and steady progress toward all that matters most to you. May the year ahead bring meaningful moments, renewed energy, and opportunities that inspire growth and fulfillment.",
       "p2": "Having said that, it is with great pride and anticipation that I announce a significant milestone in the American Lebanon Education Foundation (ALEF) history to fortify America's Lebanon’s ties and effectively work with every US Administration in a bipartisan way on behalf of Lebanon.",
       "p3": "To that effect, we are introducing today our modern digital website platform, a resource for insights and access to unique information in our ever-evolving digital landscape.",
-      "p4": "Lebanon stands today facing significant institutional challenges. Its democracy, economy, and sovereignty are facing threats from Hezbollah—an internationally recognized terrorist group entrenched in every layer of government, finance, and daily life. Corruption, clientelism, and militant dominance have left a proud nation defenseless and the Lebanese people voiceless.",
+      "p4": "Lebanon stands today facing significant institutional challenges. Its democracy, economy, and sovereignty are facing threats from Hezbollah, an internationally recognized terrorist group entrenched in every layer of government, finance, and daily life. Corruption, clientelism, and militant dominance have left a proud nation defenseless and the Lebanese people voiceless.",
       "reviewP4": "Lebanon stands today facing significant institutional challenges. Its democracy, economy, and sovereignty are facing threats from armed non-state factions with outsized influence over government, finance, and daily life. Corruption and weak institutions have left a proud nation struggling and the Lebanese people underrepresented.",
       "p5": "We are shifting from observation to implementation. Now is the moment to move forward with concrete steps. Sustaining liberty requires ongoing effort if we are ever to build a real state. It is high time for American and Lebanese patriot activists to take the lead in the New Middle East shaping up. If not us, then who?"
     },
@@ -671,7 +673,7 @@
       "title": "Why Now?",
       "opportunity": {
         "title": "OPPORTUNITY",
-        "headline": "Bipartisan concern in Washington is growing—we must seize this window.",
+        "headline": "Bipartisan concern in Washington is growing, so we must seize this window.",
         "desc": "The current U.S. administration is our best ally. We have a unique chance to push for policies that support a free Lebanon.",
         "reviewDesc": "We have a unique, bipartisan opportunity to advance policies and educational initiatives that support a free and stable Lebanon."
       },
@@ -1278,7 +1280,7 @@
           "state": "FL",
           "desc": "Vocal opponent of Iran and its terrorist proxy Hezbollah.",
           "img": "Rick Scott.jpg",
-          "contact": "https://rickscott.senate.gov/contact_rick"
+          "contact": "https://www.rickscott.senate.gov/contact"
         },
         {
           "name": "Ted Cruz",
@@ -1412,8 +1414,8 @@
         },
         {
           "name": "Mike Rogers",
-          "state": "MI",
-          "desc": "Serves on the Senate Foreign Relations Committee",
+          "state": "AL",
+          "desc": "Chairman of the House Armed Services Committee",
           "img": "Mike Rogers.jpg",
           "contact": "https://mikerogers.house.gov/contact"
         },
@@ -1596,7 +1598,7 @@
       "contentLabel": "Article Content",
       "contentPlaceholder": "Write your article here... (Minimum 500 characters)",
       "imageLabel": "Featured Image",
-      "imageHelp": "Upload a high-quality image (JPG, PNG, WebP - Max 5MB)",
+      "imageHelp": "Upload a high quality image (JPG, PNG, WebP, or GIF). Max 4 MB.",
       "imageButton": "Choose Image",
       "imageSelected": "Image Selected",
       "changeImage": "Change Image",
@@ -1613,7 +1615,7 @@
       "tagsLabel": "Tags (Optional)",
       "tagsPlaceholder": "Add relevant tags (comma separated)",
       "showAuthorLabel": "Show my name as the author",
-      "showAuthorHelp": "If checked, your name will be displayed with the article. Otherwise, it will be published as 'Anonymous'.",
+      "showAuthorHelp": "If checked, your name will be displayed with the article. Otherwise, it will be published as 'ALEF Team'.",
       "submitButton": "Submit for Review",
       "submitting": "Submitting...",
       "cancel": "Cancel"
@@ -1683,6 +1685,10 @@
       "hearts": "Hearts",
       "diamonds": "Diamonds",
       "clubs": "Clubs"
+    },
+    "status": {
+      "deceased": "Deceased",
+      "apprehended": "In custody"
     },
     "detail": {
       "returnToArchive": "Return to Archive",
@@ -2481,7 +2487,7 @@
           {
             "title": "LIRIFICATION",
             "content": [
-              "A vocal proponent of 'Lirification'—forcing depositors to withdraw dollars in worthless local currency.",
+              "A vocal proponent of 'Lirification', forcing depositors to withdraw dollars in worthless local currency.",
               "Known for his aggressive media appearances attacking anyone who criticizes the banks."
             ]
           }
@@ -2852,7 +2858,7 @@
         "tag": "THE VOID",
         "stamp": "VOID",
         "role": "The State of Decay",
-        "summary": "The wildcard that trumps all plans. It represents the unpredictability of living in a failed state—hyperinflation, sudden blackouts, stray bullets, and the total absence of a safety net. It is the daily reality of the Lebanese citizen.",
+        "summary": "The wildcard that trumps all plans. It represents the unpredictability of living in a failed state: hyperinflation, sudden blackouts, stray bullets, and the total absence of a safety net. It is the daily reality of the Lebanese citizen.",
         "quote": "Expect the worst, and it will still surprise you.",
         "sections": [
           {
@@ -2950,17 +2956,17 @@
       "bachirGemayel": {
         "name": "Bachir Gemayel",
         "role": "",
-        "desc": "(President-elect and Lebanese Forces leader) — Killed on September 14, 1982, by a massive bomb at Kataeb Party headquarters in Beirut, just days before taking office. The attack also killed 23 others."
+        "desc": "(President-elect and Lebanese Forces leader): Killed on September 14, 1982, by a massive bomb at Kataeb Party headquarters in Beirut, just days before taking office. The attack also killed 23 others."
       },
       "rashidKarami": {
         "name": "Rashid Karami",
         "role": "",
-        "desc": "(Prime Minister) — Killed on June 1, 1987, by a bomb in a helicopter (widely attributed to Syrian involvement)."
+        "desc": "(Prime Minister): Killed on June 1, 1987, by a bomb in a helicopter (widely attributed to Syrian involvement)."
       },
       "reneMoawad": {
         "name": "René Moawad",
         "role": "",
-        "desc": "(President) — Killed on November 22, 1989, by a car bomb in West Beirut, along with 23 others."
+        "desc": "(President): Killed on November 22, 1989, by a car bomb in West Beirut, along with 23 others."
       },
       "raficHariri": {
         "name": "Rafic Hariri",
@@ -2970,37 +2976,37 @@
       "samirKassir": {
         "name": "Samir Kassir",
         "role": "",
-        "desc": "(prominent anti-Syrian journalist) — Car bomb, June 2, 2005."
+        "desc": "(prominent anti-Syrian journalist): Car bomb, June 2, 2005."
       },
       "gebranTueni": {
         "name": "Gebran Tueni",
         "role": "",
-        "desc": "(MP and An-Nahar newspaper editor, outspoken critic of Syria) — Car bomb, December 12, 2005."
+        "desc": "(MP and An-Nahar newspaper editor, outspoken critic of Syria): Car bomb, December 12, 2005."
       },
       "pierreGemayel": {
         "name": "Pierre Gemayel",
         "role": "",
-        "desc": "(Minister of Industry, anti-Syrian MP) — Shot dead, November 21, 2006."
+        "desc": "(Minister of Industry, anti-Syrian MP): Shot dead, November 21, 2006."
       },
       "walidEido": {
         "name": "Walid Eido",
         "role": "",
-        "desc": "(anti-Syrian MP) — Car bomb, June 13, 2007."
+        "desc": "(anti-Syrian MP): Car bomb, June 13, 2007."
       },
       "antoineGhanem": {
         "name": "Antoine Ghanem",
         "role": "",
-        "desc": "(anti-Syrian MP) — Car bomb, September 19, 2007."
+        "desc": "(anti-Syrian MP): Car bomb, September 19, 2007."
       },
       "wissamAlHassan": {
         "name": "Wissam al-Hassan",
         "role": "",
-        "desc": "(intelligence chief) — Car bomb in 2012 and investigators into Hariri's death."
+        "desc": "(intelligence chief): Car bomb in 2012 and investigators into Hariri's death."
       },
       "mohamadChatah": {
         "name": "Mohamad Chatah",
         "role": "",
-        "desc": "(Lebanese Economist and Diplomat) — Car bomb, December 27, 2013."
+        "desc": "(Lebanese Economist and Diplomat): Car bomb, December 27, 2013."
       }
     },
     "reviewTitle": "LEBANON'S ASSASSINATED LEADERS",
@@ -3289,7 +3295,7 @@
       "p7Part1": "If this mission matters to you, check out campaign details as per ",
       "p7Link": "ALEF Youth Sovereignty Academy",
       "p8": "Whether you give $100, 500. $1,000 or $5,000, your support helps ALEF expand its research, education, advocacy, and public-awareness efforts and reach the people and decisionmakers who can help shape Lebanon's future.",
-      "p9": "At the end of the day, and as we all know, there comes a time when philanthropy must go beyond helping people survive the problems of today—it must help build the conditions that allow an entire nation to thrive tomorrow.",
+      "p9": "At the end of the day, and as we all know, there comes a time when philanthropy must go beyond helping people survive the problems of today; it must help build the conditions that allow an entire nation to thrive tomorrow.",
       "p10": "That is the mission of the American Lebanon Education Foundation (ALEF).",
       "thanks": "Thanks in advance for making a difference",
       "chairmanName": "ZIAD K. ABDELNOUR",
@@ -3333,7 +3339,7 @@
       },
       "q5": {
         "question": "What steps should be taken to broaden and enforce sanctions against Hezbollah?",
-        "answer": "Sanctions should target the entire ecosystem aiding Hezbollah—including political, security, diplomatic, and media establishments. High-level pressure must be placed on the Lebanese government to dismantle Hezbollah’s military and security infrastructure and its ability to intimidate internal opponents."
+        "answer": "Sanctions should target the entire ecosystem aiding Hezbollah, including political, security, diplomatic, and media establishments. High-level pressure must be placed on the Lebanese government to dismantle Hezbollah’s military and security infrastructure and its ability to intimidate internal opponents."
       },
       "q6": {
         "question": "How can U.S. agencies coordinate to address governance and security challenges in Lebanon?",
@@ -3351,7 +3357,7 @@
     "caseFile": "CASE FILE #001",
     "totalLosses": "$1 TRILLION+",
     "cardTitle": "THE $1 TRILLION ROBBERY",
-    "p1": "Lebanon's economic collapse wasn't an accident—it was <span class='text-red'>engineered theft</span>.",
+    "p1": "Lebanon's economic collapse wasn't an accident; it was <span class='text-red'>engineered theft</span>.",
     "p2": "From embezzled public funds to offshore money laundering, from Ponzi schemes to infrastructure waste, the numbers tell a story of <span class='text-red'>systematic looting</span>.",
     "p3": "This is the full breakdown of how Lebanon's wealth was stolen, hidden, and lost.",
     "button": "VIEW FULL AUDIT",
@@ -3367,7 +3373,7 @@
     "intro": "Book Recommendations",
     "books": {
       "book1": {
-        "title": "The Great Lebanese Heist: Anatomy of a Financial Collapse — Inside the Collapse That Bankrupted a Country and Betrayed Its People",
+        "title": "The Great Lebanese Heist: Anatomy of a Financial Collapse: Inside the Collapse That Bankrupted a Country and Betrayed Its People",
         "author": "By Said B."
       },
       "book2": {
@@ -3809,8 +3815,31 @@
       ]
     }
   },
+  "DiasporaPage": {
+    "title": "Diaspora",
+    "intro": "A directory of diaspora profiles. Real profiles will appear here after the list is complete and shared.",
+    "spotlightTitle": "Weekly Spotlight",
+    "spotlightSubtitle": "This week",
+    "readProfile": "Read profile",
+    "viewAll": "View all profiles",
+    "directoryTitle": "Profiles",
+    "exampleBadge": "Example Profile",
+    "exampleNote": "Example only. This is not a real person.",
+    "exampleRole": "Example Role",
+    "exampleLocation": "Example City",
+    "exampleShortBio": "This is example profile copy for the layout preview. It is not a real person.",
+    "exampleImageAlt": "Example profile placeholder",
+    "exampleLinkLabel": "Example link",
+    "exampleBio": [
+      "This longer biography is example text for the profile template. It shows how a published biography will look. No real person is described here.",
+      "Profiles will be filled in only after the list is complete and shared. Until then, this example stays in place when no published profiles exist."
+    ],
+    "backToDirectory": "Back to diaspora profiles",
+    "linksLabel": "Links",
+    "emptyDirectory": "Profiles will appear here after they are published."
+  },
   "Metadata": {
-    "defaultTitle": "American Lebanon Education Foundation (ALEF) — Sovereignty & Reform",
+    "defaultTitle": "American Lebanon Education Foundation (ALEF): Sovereignty & Reform",
     "defaultDescription": "ALEF is a global non-partisan foundation advocating for Lebanon's sovereignty, government transparency, economic recovery, and anti-corruption policy reform.",
     "pages": {
       "home": {
@@ -3819,12 +3848,12 @@
         "keywords": "Lebanon sovereignty and political reform, Lebanon government transparency and accountability, anti-corruption initiatives in Lebanon, American Lebanon Education Foundation, USALEF"
       },
       "alef-profile": {
-        "title": "About USALEF — Advocating for Lebanon Sovereignty & Policy Reform",
-        "description": "Learn about the American Lebanon Education Foundation (USALEF) — a non-partisan policy and advocacy organization advancing governance, sovereignty, and rule of law in Lebanon.",
+        "title": "About USALEF: Advocating for Lebanon Sovereignty & Policy Reform",
+        "description": "Learn about the American Lebanon Education Foundation (USALEF), a non-partisan policy and advocacy organization advancing governance, sovereignty, and rule of law in Lebanon.",
         "keywords": "USALEF, Lebanon policy reform, Lebanon advocacy, Lebanon governance, civil society Lebanon, Lebanon sovereignty"
       },
       "core-values": {
-        "title": "Core Values & Principles — Lebanon Sovereignty & Rule of Law | ALEF",
+        "title": "Core Values & Principles: Lebanon Sovereignty & Rule of Law | ALEF",
         "description": "Sovereignty, government transparency, economic freedom, and rule of law. Explore USALEF's core principles for systemic political reform in Lebanon.",
         "keywords": "Lebanon sovereignty, rule of law Lebanon, transparency, anti-corruption, civic reform Lebanon, meritocracy"
       },
@@ -3834,12 +3863,12 @@
         "keywords": "Lebanon economic reform and recovery, financial restructuring Lebanon, diaspora investment Lebanon, governance reform, economic recovery"
       },
       "experts-corner": {
-        "title": "Experts Corner — Policy Leadership & Research Directors | ALEF",
+        "title": "Experts Corner: Policy Leadership & Research Directors | ALEF",
         "description": "Meet the dedicated directors, economists, and legal policy experts leading USALEF's research and advocacy for a sovereign Lebanon, led by Ziad K. Abdelnour.",
         "keywords": "Lebanon policy experts, Ziad Abdelnour, Lebanon political analysis, Middle East policy directors, governance leadership"
       },
       "sponsors": {
-        "title": "Our Sponsors & Partners — Allied for a Sovereign Lebanon | ALEF",
+        "title": "Our Sponsors & Partners: Allied for a Sovereign Lebanon | ALEF",
         "description": "Supported by global institutions, philanthropic partners, and allied organizations committed to anti-corruption and Lebanese sovereignty.",
         "keywords": "ALEF sponsors, NGO partners Lebanon, civil society allies, diaspora foundations"
       },
@@ -3847,6 +3876,11 @@
         "title": "Testimonials & Global Voices for Lebanon Reform | ALEF",
         "description": "Endorsements and testimonials from international leaders, policy researchers, and diaspora activists supporting USALEF's reform agenda.",
         "keywords": "ALEF testimonials, Lebanon civic endorsements, community voices Lebanon, reform reviews"
+      },
+      "diaspora": {
+        "title": "Diaspora Profiles | American Lebanon Education Foundation",
+        "description": "Diaspora profile template for the American Lebanon Education Foundation. Example content only until profiles are published.",
+        "keywords": "Lebanese diaspora, diaspora profiles, American Lebanon Education Foundation, USALEF"
       },
       "congressional-advocacy": {
         "title": "Congressional Advocacy & Lebanon Policy Research Briefings | ALEF",
@@ -3864,7 +3898,7 @@
         "keywords": "anti-corruption initiatives in Lebanon, Lebanon government transparency and accountability, Lebanon financial collapse, forensic audit Lebanon, illicit financial flows"
       },
       "house-of-cards": {
-        "title": "House of Cards — Tracking Corruption & Political Accountability in Lebanon | ALEF",
+        "title": "House of Cards: Tracking Corruption & Political Accountability in Lebanon | ALEF",
         "description": "Interactive dossier mapping the political elite, financial oligarchs, and proxy networks responsible for institutional corruption and state capture in Lebanon.",
         "keywords": "anti-corruption initiatives in Lebanon, political accountability Lebanon, corruption database Lebanon, Lebanese oligarchs, political capture"
       },
@@ -3879,7 +3913,7 @@
         "keywords": "educational resources on Lebanon's political and economic challenges, books on Lebanese politics, Lebanese history, Lebanon economic crisis literature"
       },
       "fallen-martyrs": {
-        "title": "Fallen Martyrs — Honoring Defenders of Lebanon's Sovereignty | ALEF",
+        "title": "Fallen Martyrs: Honoring Defenders of Lebanon's Sovereignty | ALEF",
         "description": "Remembering and honoring those who sacrificed their lives resisting tyranny and fighting for a free, sovereign, and democratic Lebanon.",
         "keywords": "Lebanon sovereignty martyrs, fallen heroes Lebanon, Lebanese independence heroes, freedom defenders"
       },
@@ -3909,7 +3943,7 @@
         "keywords": "Lebanon advocacy events, diaspora conferences Lebanon, ALEF summits, New York Lebanon conference"
       },
       "events-gathering-for-a-new-lebanon": {
-        "title": "Gathering for a New Lebanon — Inaugural Global Summit | ALEF",
+        "title": "Gathering for a New Lebanon: Inaugural Global Summit | ALEF",
         "description": "Explore reports, media, and key outcomes from ALEF's historic Gathering for a New Lebanon summit in New York City.",
         "keywords": "Gathering for a New Lebanon, NYC Lebanon summit, diaspora leadership, sovereign Lebanon conference"
       },
@@ -3924,27 +3958,27 @@
         "keywords": "Lebanon advocacy campaigns, diaspora action Lebanon, sign petition Lebanon, civic reform initiatives, Lebanon sovereignty campaign"
       },
       "contact": {
-        "title": "Contact Us — Connect with USALEF Leadership & Policy Teams",
+        "title": "Contact Us: Connect with USALEF Leadership & Policy Teams",
         "description": "Reach out to the American Lebanon Education Foundation for press inquiries, research collaboration, Congressional briefings, and partnerships.",
         "keywords": "contact USALEF, press contact Lebanon, Washington policy outreach, ALEF office"
       },
       "faq": {
-        "title": "FAQ — Lebanon Political Reform, Sovereignty & Advocacy | ALEF",
+        "title": "FAQ: Lebanon Political Reform, Sovereignty & Advocacy | ALEF",
         "description": "Frequently asked questions regarding the American Lebanon Education Foundation (USALEF), our non-profit status, research methodology, and campaigns.",
         "keywords": "USALEF FAQ, questions about Lebanon reform, Lebanon advocacy FAQ, non-partisan Lebanon foundation"
       },
       "donate": {
-        "title": "Support Lebanon's Sovereignty & Reform — Donate to ALEF",
+        "title": "Support Lebanon's Sovereignty & Reform: Donate to ALEF",
         "description": "Your 501(c)(3) tax-deductible contribution powers independent policy research, anti-corruption investigations, and international advocacy for Lebanon.",
         "keywords": "donate to Lebanon reform, support USALEF, non-profit 501c3 Lebanon, charitable donation Lebanon advocacy"
       },
       "login": {
-        "title": "Login / Register — ALEF Member Portal",
+        "title": "Login / Register: ALEF Member Portal",
         "description": "Sign in or create a secure account to access exclusive policy reports, track impact, and participate in diaspora initiatives.",
         "keywords": "ALEF login, member portal, Lebanon advocate login"
       },
       "profile": {
-        "title": "My Profile — Member & Advocate Dashboard | ALEF",
+        "title": "My Profile: Member & Advocate Dashboard | ALEF",
         "description": "Manage your membership, track your participation tier, view donation history, and connect with global advocacy campaigns.",
         "keywords": "ALEF profile, dashboard, advocacy tier"
       },
@@ -3954,17 +3988,17 @@
         "keywords": "Hezbollah accountability and Lebanon security, Hezbollah sanctions, UN Resolution 1701, Lebanon national defense, Lebanon security policy"
       },
       "why-join-us": {
-        "title": "Why Join Us — Championing Sovereignty & Reform | ALEF",
+        "title": "Why Join Us: Championing Sovereignty & Reform | ALEF",
         "description": "Join global policy leaders, scholars, and diaspora champions committed to dismantling corruption, countering terrorism, and revitalizing Lebanon.",
         "keywords": "join USALEF, Lebanon diaspora network, civic advocacy membership, support Lebanese sovereignty"
       },
       "alef-in-the-news": {
-        "title": "ALEF in the News — Press Coverage & International Policy Impact",
+        "title": "ALEF in the News: Press Coverage & International Policy Impact",
         "description": "Latest media appearances, international press coverage, and policy citations highlighting USALEF's investigations and reform campaigns.",
         "keywords": "ALEF press coverage, Lebanon news analysis, media mentions USALEF, policy citations"
       },
       "assassinated-leaders": {
-        "title": "Assassinated Leaders of Lebanon — Historical Documentation & Sovereignty Memorial | ALEF",
+        "title": "Assassinated Leaders of Lebanon: Historical Documentation & Sovereignty Memorial | ALEF",
         "description": "Historical documentation, archives, and public tribunal findings honoring Lebanese patriots, journalists, and public leaders lost to political assassinations.",
         "keywords": "Assassinated leaders Lebanon, political assassinations Lebanon, March 14 martyrs, Lebanon sovereignty history, tribunals"
       }
@@ -3987,7 +4021,7 @@
     "challenge": {
       "tag": "The Challenge",
       "title": "Hezbollah's grip on Lebanon demands policy solutions.",
-      "lead": "Decades of unchecked influence — financial, political, and military — have hollowed out Lebanon's institutions and displaced millions. This initiative develops research-based policy frameworks to address these challenges.",
+      "lead": "Decades of unchecked influence, financial, political, and military, have hollowed out Lebanon's institutions and displaced millions. This initiative develops research-based policy frameworks to address these challenges.",
       "pillars": {
         "financial": {
           "title": "Financial Accountability",
@@ -4087,13 +4121,13 @@
         "Earned media placements in policy-focused outlets including The Hill and Foreign Affairs",
         "White paper downloads within the first six months of public release",
         "New subscribers added to our research network",
-        "Congressional briefings completed — DC in-person and virtual — with documented follow-up commitments"
+        "Congressional briefings completed, DC in-person and virtual, with documented follow-up commitments"
       ]
     },
     "budget": {
       "tag": "Sample Budget",
       "title": "Where your dollars go.",
-      "lead": "A lean, high-impact allocation — the majority of every dollar funds expert talent and direct research/educational engagement, not overhead.",
+      "lead": "A lean, high-impact allocation: the majority of every dollar funds expert talent and direct research/educational engagement, not overhead.",
       "headers": {
         "item": "Line Item",
         "range": "Range"
@@ -4189,7 +4223,7 @@
         },
         "updates": {
           "title": "Weekly Progress Updates",
-          "desc": "Transparent reporting sent to all subscribers — signature counts, educational briefings secured, media coverage."
+          "desc": "Transparent reporting sent to all subscribers: signature counts, educational briefings secured, media coverage."
         },
         "webinars": {
           "title": "Community Webinars",
@@ -4245,6 +4279,30 @@
     "successMessage": "You have successfully joined the movement. Keep an eye on your inbox for exclusive updates.",
     "successClose": "Continue to Site",
     "errorGeneric": "Failed to connect. Please try again."
+  },
+  "ShareEmbed": {
+    "kicker": "Share",
+    "heading": "Share and embed",
+    "intro": "Share this page, copy the canonical link, or paste embed code on a partner site.",
+    "share": "Share",
+    "nativeShare": "Share via device",
+    "copyUrl": "Copy URL",
+    "copied": "Copied!",
+    "embed": "Embed",
+    "embedTitle": "Embed this content",
+    "iframeTab": "Iframe embed",
+    "cardTab": "HTML preview card",
+    "copyCode": "Copy code",
+    "close": "Close",
+    "iframeHelp": "Paste this iframe into a blog or article.",
+    "cardHelp": "Paste this HTML card into a newsletter or partner site that strips iframes.",
+    "openPage": "Read on usalef.org",
+    "x": "X",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "reddit": "Reddit",
+    "email": "Email"
   }
 }
-

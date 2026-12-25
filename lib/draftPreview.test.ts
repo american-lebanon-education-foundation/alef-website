@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   articlePath,
+  buildDraftPreviewUrl,
   draftPreviewConfigured,
   isSafeSlug,
   parseDraftLocale,
+  resolveSiteBaseUrl,
   safeRelativeRedirect,
   secretsMatch,
 } from "./draftPreview";
@@ -42,6 +44,7 @@ test("defaults locale to en and rejects unknown locales", () => {
   assert.equal(parseDraftLocale("ar"), "ar");
   assert.equal(parseDraftLocale("es"), "es");
   assert.equal(parseDraftLocale("fr"), "fr");
+  assert.equal(parseDraftLocale("pt"), "pt");
   assert.equal(parseDraftLocale("EN"), null);
   assert.equal(parseDraftLocale("de"), null);
   assert.equal(parseDraftLocale("../en"), null);
@@ -50,6 +53,42 @@ test("defaults locale to en and rejects unknown locales", () => {
 test("builds the public article path", () => {
   assert.equal(articlePath("en", "my-draft"), "/blogs-and-articles/my-draft");
   assert.equal(articlePath("fr", "my-draft"), "/fr/blogs-and-articles/my-draft");
+  assert.equal(articlePath("pt", "my-draft"), "/pt/blogs-and-articles/my-draft");
+});
+
+test("builds a draft preview url only for a safe slug and http origin", () => {
+  const url = buildDraftPreviewUrl({
+    siteBaseUrl: "https://www.usalef.org/blogs",
+    secret: "preview secret+/=",
+    slug: "my-draft",
+    locale: "ar",
+  });
+  assert.ok(url);
+  const parsed = new URL(url);
+  assert.equal(parsed.origin, "https://www.usalef.org");
+  assert.equal(parsed.pathname, "/api/draft-mode/enable");
+  assert.equal(parsed.searchParams.get("secret"), "preview secret+/=");
+  assert.equal(parsed.searchParams.get("slug"), "my-draft");
+  assert.equal(parsed.searchParams.get("locale"), "ar");
+  assert.equal(buildDraftPreviewUrl({ siteBaseUrl: "https://www.usalef.org", secret: "", slug: "my-draft" }), null);
+  assert.equal(
+    buildDraftPreviewUrl({ siteBaseUrl: "javascript:alert(1)", secret: "secret", slug: "my-draft" }),
+    null,
+  );
+  assert.equal(
+    buildDraftPreviewUrl({ siteBaseUrl: "https://www.usalef.org", secret: "secret", slug: "../etc" }),
+    null,
+  );
+});
+
+test("resolves the configured site origin", () => {
+  assert.equal(resolveSiteBaseUrl({}), null);
+  assert.equal(resolveSiteBaseUrl({ SITE_URL: "https://preview.example" }), "https://preview.example");
+  assert.equal(
+    resolveSiteBaseUrl({ NEXT_PUBLIC_SITE_URL: "https://www.usalef.org/en", SITE_URL: "https://other.example" }),
+    "https://www.usalef.org",
+  );
+  assert.equal(resolveSiteBaseUrl({ NEXT_PUBLIC_SITE_URL: "not a url" }), null);
 });
 
 test("allows only same site relative redirects", () => {

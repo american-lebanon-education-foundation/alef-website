@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { isNavItemHidden } from "@/lib/navVisibility";
 import { ArrowRight, Calendar, MapPin, Ticket } from "lucide-react";
 
 export default function EventPromo() {
@@ -52,6 +53,7 @@ export default function EventPromo() {
                                 </div>
                             </div>
 
+                            {!isNavItemHidden("/events") && (
                             <div className="pt-8 flex flex-wrap gap-4">
                                 <Link
                                     href="/events"
@@ -64,6 +66,7 @@ export default function EventPromo() {
                                     <div className="absolute inset-0 bg-white transform scale-y-0 origin-top group-hover:scale-y-100 group-hover:origin-bottom transition-transform duration-500 ease-out -z-10"></div>
                                 </Link>
                             </div>
+                            )}
                         </div>
                     </div>
                 </div>

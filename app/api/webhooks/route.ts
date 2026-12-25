@@ -2,8 +2,10 @@
 import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { db } from '@/lib/firebaseAdmin';
+import { adminAuth, db } from '@/lib/firebaseAdmin';
 import * as admin from 'firebase-admin';
+import { recordCheckoutDonation, recordInvoiceDonation } from '@/lib/donationLinking';
+import { createFirestoreDonationStore } from '@/lib/donationLinkingFirestore';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
@@ -17,8 +19,9 @@ export async function POST(req: Request) {
 
   try {
     event = stripe.webhooks.constructEvent(body, sig, endpointSecret);
-  } catch (err: any) {
-    return NextResponse.json({ error: `Webhook Error: ${err.message}` }, { status: 400 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Invalid signature';
+    return NextResponse.json({ error: `Webhook Error: ${message}` }, { status: 400 });
   }
 
   try {
@@ -33,7 +36,7 @@ export async function POST(req: Request) {
       // 2. Handle Recurring Monthly Payments
       case 'invoice.payment_succeeded': {
         const invoice = event.data.object as Stripe.Invoice;
-        if ((invoice as any).subscription && invoice.billing_reason === 'subscription_cycle') {
+        if (invoiceSubscriptionId(invoice) && invoice.billing_reason === 'subscription_cycle') {
           await handleInvoicePaid(invoice);
         }
         break;
@@ -55,51 +58,43 @@ export async function POST(req: Request) {
   return NextResponse.json({ received: true });
 }
 
+function invoiceSubscriptionId(invoice: Stripe.Invoice): string | undefined {
+  const subscription = (invoice as Stripe.Invoice & { subscription?: unknown }).subscription;
+  if (typeof subscription === 'string' && subscription) return subscription;
+  if (subscription && typeof subscription === 'object' && 'id' in subscription && typeof subscription.id === 'string') {
+    return subscription.id;
+  }
+  return undefined;
+}
+
 // --- HELPER FUNCTIONS ---
 
 async function handleCheckoutSession(session: Stripe.Checkout.Session) {
   const { firebaseUserId, donationType } = session.metadata || {};
   const amount = session.amount_total ? session.amount_total / 100 : 0;
-  const stripeCustomerId = session.customer as string;
+  const stripeCustomerId = typeof session.customer === 'string' ? session.customer : session.customer?.id;
+  const paymentIntentId = typeof session.payment_intent === 'string'
+    ? session.payment_intent
+    : session.payment_intent?.id;
 
-  // Always record the donation (even for anonymous donors)
-  const donationRef = db.collection('donations').doc(session.id);
-
-  await donationRef.set({
-    amount: amount,
-    currency: session.currency,
-    status: session.payment_status,
-    date: admin.firestore.FieldValue.serverTimestamp(),
-    donationType: donationType || 'one-time',
-    userId: firebaseUserId || 'anonymous',
-    email: session.customer_details?.email,
-    stripeCustomerId: stripeCustomerId,
-    stripeSessionId: session.id,
-  }, { merge: true });
-
-  // Only update user profile if they were logged in
-  if (firebaseUserId) {
-    const userRef = db.collection('users').doc(firebaseUserId);
-    const userUpdate: any = {
-      lastDonationDate: new Date(),
-      totalDonated: admin.firestore.FieldValue.increment(amount),
-      ...(donationType !== 'one-time' && { subscriptionStatus: 'active' })
-    };
-
-    if (stripeCustomerId) {
-      userUpdate.stripeCustomerId = stripeCustomerId;
-    }
-
-    await userRef.set(userUpdate, { merge: true });
-
-    // Add to History Sub-collection
-    await userRef.collection('payment_history').doc(session.id).set({
+  await recordCheckoutDonation({
+    donation: {
+      sessionId: session.id,
       amount,
-      date: new Date(),
-      type: donationType || 'one-time',
-      stripePaymentId: session.payment_intent || session.id
-    }, { merge: true });
-  }
+      currency: session.currency,
+      status: session.payment_status,
+      donationType: donationType || 'one-time',
+      firebaseUserId: firebaseUserId || null,
+      email: session.customer_details?.email || session.customer_email || null,
+      stripeCustomerId: stripeCustomerId || null,
+      stripePaymentId: paymentIntentId || session.id,
+    },
+    store: createFirestoreDonationStore(db),
+    lookupUserByEmail: async (email) => {
+      const user = await adminAuth.getUserByEmail(email);
+      return { uid: user.uid, emailVerified: user.emailVerified };
+    },
+  });
 
   // Sync donor with GHL
   await syncGHLContact(
@@ -110,22 +105,23 @@ async function handleCheckoutSession(session: Stripe.Checkout.Session) {
 }
 
 async function handleInvoicePaid(invoice: Stripe.Invoice) {
+  if (!invoice.id) return;
+
   const stripeCustomerId = invoice.customer as string;
   const amount = invoice.amount_paid / 100;
 
-  // Record the recurring donation
-  await db.collection('donations').doc(invoice.id).set({
-    amount: amount,
-    currency: invoice.currency,
-    status: 'paid',
-    date: admin.firestore.FieldValue.serverTimestamp(),
-    donationType: 'monthly-renewal',
-    userId: 'anonymous', // Always anonymous since we removed auth
-    email: invoice.customer_email,
-    stripeCustomerId: stripeCustomerId,
-    stripeInvoiceId: invoice.id,
-    subscriptionId: (invoice as any).subscription as string,
-  }, { merge: true });
+  // Record the recurring donation. Profile linking can claim it later by email.
+  await recordInvoiceDonation({
+    donation: {
+      invoiceId: invoice.id,
+      amount,
+      currency: invoice.currency,
+      email: invoice.customer_email,
+      stripeCustomerId,
+      subscriptionId: invoiceSubscriptionId(invoice) ?? null,
+    },
+    store: createFirestoreDonationStore(db),
+  });
 
   // Sync donor with GHL
   await syncGHLContact(
@@ -174,7 +170,7 @@ async function syncGHLContact(email?: string | null, name?: string | null, phone
   }
 
   try {
-    const ghlBody: Record<string, any> = {
+    const ghlBody: Record<string, string> = {
       email,
       locationId: ghlLocationId,
     };

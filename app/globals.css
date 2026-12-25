@@ -164,3 +164,16 @@ html.lenis body {
   right: auto !important;
   left: 15px !important;
 }
+
+/* Keep floating site controls and the chat widget from covering the embed modal. */
+body.share-embed-modal-open .fixed.z-50,
+body.share-embed-modal-open #chat-widget-container,
+body.share-embed-modal-open #lc_text-widget,
+body.share-embed-modal-open .lc_text-widget,
+body.share-embed-modal-open chat-widget,
+body.share-embed-modal-open iframe[src*="leadconnector"],
+body.share-embed-modal-open [id*="leadconnector"],
+body.share-embed-modal-open [data-share-embed-hidden="true"] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

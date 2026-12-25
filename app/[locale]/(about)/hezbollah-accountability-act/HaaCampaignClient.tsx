@@ -722,7 +722,7 @@ export default function HaaCampaignPage() {
                     {t("donate.tiers.startingAt")}
                   </span>
                   <h3 className="font-bebas text-3xl text-white leading-tight">
-                    $100 — {t("donate.tiers.supporter.name")}
+                    $100: {t("donate.tiers.supporter.name")}
                   </h3>
                 </div>
                 
@@ -755,7 +755,7 @@ export default function HaaCampaignPage() {
                     {t("donate.tiers.advocateTier")}
                   </span>
                   <h3 className="font-bebas text-3xl text-white leading-tight">
-                    $500 — {t("donate.tiers.advocate.name")}
+                    $500: {t("donate.tiers.advocate.name")}
                   </h3>
                 </div>
                 
@@ -793,7 +793,7 @@ export default function HaaCampaignPage() {
                     {t("donate.tiers.flagshipTier")}
                   </span>
                   <h3 className="font-bebas text-3xl text-white leading-tight">
-                    $2,500+ — {t("donate.tiers.guardian.name")}
+                    $2,500+: {t("donate.tiers.guardian.name")}
                   </h3>
                 </div>
                 

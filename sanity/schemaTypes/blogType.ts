@@ -29,6 +29,12 @@ export const blogType = defineType({
       to: { type: 'author' },
     }),
     defineField({
+      name: 'authorName',
+      title: 'Author name',
+      type: 'string',
+      description: 'Shown when this post does not reference an author document.',
+    }),
+    defineField({
       name: 'mainImage',
       title: 'Main Image',
       type: 'image',
@@ -85,14 +91,14 @@ export const blogType = defineType({
       title: 'SEO Title',
       type: 'localizedString',
       description: 'Shown in search results and social cards. Keep English at 53 characters or fewer; the site appends " | ALEF".',
-      group: 'seo',
+      hidden: true,
     }),
     defineField({
       name: 'seoDescription',
       title: 'SEO Description',
       type: 'localizedText',
       description: 'Meta description, 140 to 155 characters.',
-      group: 'seo',
+      hidden: true,
     }),
     defineField({
       name: 'keywords',
@@ -100,11 +106,8 @@ export const blogType = defineType({
       type: 'array',
       of: [{ type: 'string' }],
       options: { layout: 'tags' },
-      group: 'seo',
+      hidden: true,
     }),
-  ],
-  groups: [
-    { name: 'seo', title: 'SEO' },
   ],
   preview: {
     select: {

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/lib/firebase";
 import { useRouter } from "@/i18n/routing";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { CreditCard, Loader2, Mail, ChevronRight, ShieldCheck, ArrowLeft, Heart, SearchX } from "lucide-react";
 import { sendGAEvent } from '@next/third-parties/google';
 import { trackCheckoutStart, whenBeginCheckoutSettled } from "@/lib/analytics";
@@ -19,6 +19,7 @@ import {
 
 export default function DonatePage() {
     const t = useTranslations('DonatePage');
+    const locale = useLocale();
     const [donationType, setDonationType] = useState<DonationFrequency>(getInitialDonationFrequency());
     const [customAmount, setCustomAmount] = useState('');
     const [isError, setIsError] = useState(false);
@@ -26,7 +27,7 @@ export default function DonatePage() {
     const [user] = useAuthState(auth);
     const router = useRouter();
 
-    // Portal state — multi-step verification
+    // Portal state: multi-step verification
     const [portalEmail, setPortalEmail] = useState('');
     const [portalLoading, setPortalLoading] = useState(false);
     const [portalError, setPortalError] = useState('');
@@ -172,11 +173,11 @@ export default function DonatePage() {
 
             const data = await res.json();
 
-            if (data.verified) {
-                // Code verified — now open the portal
+            if (data.verified && typeof data.portalGrantToken === 'string' && data.portalGrantToken) {
+                // Code verified: now open the portal
                 setPortalStep('verified');
                 sendGAEvent('event', 'portal_verification_success');
-                await handleOpenPortal();
+                await handleOpenPortal(data.portalGrantToken);
             } else {
                 setPortalError(data.error || t('portal.invalidCode'));
                 sendGAEvent('event', 'portal_verification_failure', { error: data.error });
@@ -190,14 +191,14 @@ export default function DonatePage() {
     };
 
     // Step 3: Open the portal (only after verification)
-    const handleOpenPortal = async () => {
+    const handleOpenPortal = async (portalGrantToken: string) => {
         setPortalLoading(true);
 
         try {
             const res = await fetch('/api/create-portal-session', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: portalEmail, verified: true }),
+                body: JSON.stringify({ portalGrantToken }),
             });
 
             const data = await res.json();
@@ -538,6 +539,13 @@ export default function DonatePage() {
                     <p className="font-oswald text-xs text-foreground/40 uppercase tracking-widest">
                         {t('footer.taxInfo')}
                     </p>
+                    {/* English only. Arabic, Spanish, and French need a native translation before this line is shown. */}
+                    {locale === "en" ? (
+                        <p className="font-oswald text-xs text-foreground/40 uppercase tracking-widest">
+                            For wire transfer details, contact{" "}
+                            <a href="mailto:contact@usalef.org" className="underline">contact@usalef.org</a>.
+                        </p>
+                    ) : null}
                 </div>
 
             </div>

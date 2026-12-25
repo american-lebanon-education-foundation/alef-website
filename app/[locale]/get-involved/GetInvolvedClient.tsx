@@ -65,6 +65,13 @@ export default function GetInvolvedPage() {
                     <p className="font-oswald text-lg md:text-xl text-foreground/60 max-w-2xl mx-auto leading-relaxed">
                         {tGetInvolved('chooseHow')}
                     </p>
+                    {/* The four ways to contribute, repeated from the cards on this page. */}
+                    <div className="font-oswald text-base md:text-lg text-foreground/60 max-w-3xl mx-auto leading-relaxed space-y-3 text-left">
+                        <p>{tGetInvolved("submitArticleDesc")}</p>
+                        <p>{tGetInvolved("submitVideoDesc")}</p>
+                        <p>{tGetInvolved("submitShortDesc")}</p>
+                        <p>{tGetInvolved("submitPodcastDesc")}</p>
+                    </div>
                 </div>
 
                 {/* Options Grid */}

@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
-import { LEGAL_PAGES_LIVE } from "@/lib/legalContent";
+import { PRIVACY_PAGE_LIVE, SMS_TERMS_PAGE_LIVE, TERMS_PAGE_LIVE } from "@/lib/legalContent";
 import { client } from "@/sanity/lib/client";
 import { CARD_DATA } from "@/app/[locale]/(research-and-news)/house-of-cards/card-data";
 import { routing } from "@/i18n/routing";
 import { languageAlternates, localizedUrl } from "@/lib/seo";
+import { isHiddenFromSearch } from "@/lib/navVisibility";
+import { DIASPORA_PROFILES_ENABLED, DIASPORA_PROFILES_INDEXABLE } from "@/lib/diasporaFlag";
+import { DIASPORA_SITEMAP_QUERY } from "@/lib/diaspora";
 
 // Rebuild the sitemap at most once an hour so newly published Sanity posts
 // are listed without waiting for a redeploy.
@@ -20,7 +23,7 @@ type SitemapRoute = {
 
 // Every indexable static route. Utility pages (login, profile, submit forms, donate success)
 // are noindex and stay out of the sitemap. /assassinated-leaders now redirects to /fallen-martyrs.
-const staticRoutes: { path: string; priority: number; changeFrequency?: ChangeFrequency }[] = [
+const allStaticRoutes: { path: string; priority: number; changeFrequency?: ChangeFrequency }[] = [
   { path: "/", priority: 1.0, changeFrequency: "daily" },
   { path: "/alef-profile", priority: 0.8 },
   { path: "/core-values", priority: 0.8 },
@@ -51,14 +54,17 @@ const staticRoutes: { path: string; priority: number; changeFrequency?: ChangeFr
   { path: "/faq", priority: 0.7 },
   { path: "/donate", priority: 0.8 },
   { path: "/hezbollah-accountability-act", priority: 0.8 },
-  // Legal pages join the sitemap only after approval (see lib/legalContent.ts).
-  ...(LEGAL_PAGES_LIVE
-    ? [
-        { path: "/privacy", priority: 0.4 },
-        { path: "/sms-terms", priority: 0.4 },
-      ]
+  // Each legal page joins the sitemap only when that page is live.
+  ...(PRIVACY_PAGE_LIVE ? [{ path: "/privacy", priority: 0.4 }] : []),
+  ...(TERMS_PAGE_LIVE ? [{ path: "/terms", priority: 0.4 }] : []),
+  ...(SMS_TERMS_PAGE_LIVE ? [{ path: "/sms-terms", priority: 0.4 }] : []),
+  // Diaspora stays out of the sitemap until the preview flag is on and the pages are indexable.
+  ...(DIASPORA_PROFILES_ENABLED && DIASPORA_PROFILES_INDEXABLE
+    ? [{ path: "/diaspora", priority: 0.6, changeFrequency: "weekly" as const }]
     : []),
 ];
+
+const staticRoutes = allStaticRoutes.filter((route) => !isHiddenFromSearch(route.path));
 
 /** One entry per locale URL, each carrying the full hreflang set. */
 function expandLocales(route: SitemapRoute): MetadataRoute.Sitemap {
@@ -118,5 +124,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  return [...staticItems, ...blogItems, ...cardItems];
+  let diasporaItems: MetadataRoute.Sitemap = [];
+  if (DIASPORA_PROFILES_ENABLED && DIASPORA_PROFILES_INDEXABLE) {
+    try {
+      const profiles =
+        (await client.fetch<{ slug: string; _updatedAt?: string }[]>(DIASPORA_SITEMAP_QUERY)) || [];
+      diasporaItems = profiles.flatMap((profile) =>
+        expandLocales({
+          path: `/diaspora/${profile.slug}`,
+          priority: 0.5,
+          changeFrequency: "weekly",
+          lastModified: profile._updatedAt,
+        })
+      );
+    } catch (error) {
+      console.error("Sitemap generation error fetching diaspora profiles:", error);
+    }
+  }
+
+  return [...staticItems, ...blogItems, ...cardItems, ...diasporaItems];
 }

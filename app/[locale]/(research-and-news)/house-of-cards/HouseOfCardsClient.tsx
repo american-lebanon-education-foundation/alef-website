@@ -16,8 +16,42 @@ import { CARD_DATA } from "./card-data";
 
 const BACK_IMAGE = "/home/card-back.webp";
 
+function CardStatusX({ label }: { label: string }) {
+    return (
+        <div
+            className="absolute inset-0 z-10 pointer-events-none"
+            style={{
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
+            }}
+        >
+            <svg
+                viewBox="0 0 100 144"
+                className="h-full w-full"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                focusable="false"
+            >
+                <g
+                    fill="none"
+                    stroke="#C8102E"
+                    strokeWidth="11"
+                    strokeLinecap="square"
+                    style={{ filter: "drop-shadow(0 1px 1.5px rgba(0,0,0,0.85))" }}
+                >
+                    <line x1="16" y1="20" x2="84" y2="124" />
+                    <line x1="84" y1="20" x2="16" y2="124" />
+                </g>
+            </svg>
+            <span className="sr-only">{label}</span>
+        </div>
+    );
+}
+
 export default function HouseOfCardsPage() {
     const t = useTranslations("HouseOfCardsPage");
+    const mission = useTranslations("ChairmanMessage");
+    const footer = useTranslations("Footer");
     const containerRef = useRef<HTMLDivElement>(null);
     const gridRef = useRef<HTMLDivElement>(null);
     const [filter, setFilter] = useState(() => t("filters.all"));
@@ -45,6 +79,7 @@ export default function HouseOfCardsPage() {
                 status: t(`${tKey}.tag`),
                 stamp: t(`${tKey}.stamp`),
                 suit: suit,
+                figureStatus: dataRef.status,
                 revealed: false
             };
         });
@@ -157,6 +192,20 @@ export default function HouseOfCardsPage() {
                         <p className="font-oswald text-xl text-foreground/50 max-w-2xl uppercase tracking-widest leading-relaxed">
                             {t("hero.desc")}
                         </p>
+                        {/* Same statement already used on the homepage chairman message. */}
+                        <p className="font-oswald text-base md:text-lg text-foreground/70 normal-case tracking-normal leading-relaxed max-w-3xl">
+                            {mission("p1")}
+                        </p>
+                        <p className="font-oswald text-sm text-foreground/70 normal-case tracking-normal">
+                            <a
+                                href="/footerDocuments/Legal Notice and Disclaimer.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline underline-offset-2 hover:text-red"
+                            >
+                                {footer("legal2")}
+                            </a>
+                        </p>
                     </div>
 
                     <div className="flex flex-col items-end gap-2 border-l border-foreground/20 pl-8 h-fit">
@@ -195,6 +244,11 @@ export default function HouseOfCardsPage() {
                                         fill
                                         className="object-cover opacity-90"
                                     />
+                                    {card.figureStatus ? (
+                                        <CardStatusX
+                                            label={`${card.name}: ${t(`status.${card.figureStatus}`)}`}
+                                        />
+                                    ) : null}
                                 </div>
 
                                 {/* Back (Revealed Image) */}
@@ -257,7 +311,7 @@ export default function HouseOfCardsPage() {
                 <div className="hidden pointer-events-none opacity-0 h-0 overflow-hidden" aria-hidden="true">
                     {(CARD_DATA || []).map((card) => (
                         <Link key={card.id} href={`/house-of-cards/${card.id}`}>
-                            {card.name} — {card.role}
+                            {card.name}: {card.role}
                         </Link>
                     ))}
                 </div>

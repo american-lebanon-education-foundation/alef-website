@@ -4,6 +4,27 @@ import { routing } from "@/i18n/routing";
 
 export const SITE_URL = "https://www.usalef.org";
 export const SITE_NAME = "American Lebanon Education Foundation (ALEF)";
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/home/logo.png`;
+export const DEFAULT_OG_IMAGE_ALT = "American Lebanon Education Foundation (ALEF) Logo";
+
+/** Absolute image URL for Open Graph and Twitter Cards, with the site logo as fallback. */
+export function absoluteAssetUrl(src?: string | null): string {
+  if (!src || !src.trim()) return DEFAULT_OG_IMAGE;
+  const value = src.trim();
+  if (value.startsWith("https://") || value.startsWith("http://")) return value;
+  return `${SITE_URL}${value.startsWith("/") ? value : `/${value}`}`;
+}
+
+export function openGraphImages(src?: string | null, alt?: string) {
+  return [
+    {
+      url: absoluteAssetUrl(src),
+      width: 1200,
+      height: 630,
+      alt: alt || DEFAULT_OG_IMAGE_ALT,
+    },
+  ];
+}
 
 const FALLBACK_DESCRIPTION =
   "Educating communities and advancing sovereignty, transparency, and civic engagement for Lebanon.";
@@ -40,6 +61,7 @@ const BREADCRUMB_LABEL_KEYS: Record<string, string> = {
   "/strategic-plan": "menu.strategicPlan",
   "/congressional-advocacy": "congressional",
   "/experts-corner": "menu.expertsCorner",
+  "/diaspora": "menu.diaspora",
   "/sponsors": "menu.ourSponsors",
   "/testimonials": "menu.testimonials",
   "/blogs-and-articles": "menu.blogsAndArticles",
@@ -139,20 +161,13 @@ export async function buildPageMetadata(locale: string, path: string): Promise<M
       title,
       description,
       siteName: SITE_NAME,
-      images: [
-        {
-          url: `${SITE_URL}/home/logo.png`,
-          width: 1200,
-          height: 630,
-          alt: "American Lebanon Education Foundation (ALEF) Logo",
-        },
-      ],
+      images: openGraphImages(),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/home/logo.png`],
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

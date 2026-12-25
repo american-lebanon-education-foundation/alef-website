@@ -3,7 +3,8 @@
 import { Link } from "@/i18n/routing";
 import SkeletonImage from "./SkeletonImage";
 import { Mail, Phone, MapPin, Facebook, Linkedin, Instagram, Youtube } from "lucide-react";
-import { LEGAL_PAGES_LIVE } from "@/lib/legalContent";
+import { isNavItemHidden } from "@/lib/navVisibility";
+import { DIASPORA_PROFILES_ENABLED } from "@/lib/diasporaFlag";
 
 // Replaces the broken generic TikTok About page link. DRAFT FOR ZIAD'S APPROVAL: confirm this
 // is the account ALEF owns before merging. If it is not, remove the TikTok button instead.
@@ -84,6 +85,9 @@ export default function Footer() {
                             <li><NavLink href="/">{tNav('home')}</NavLink></li>
                             <li><NavLink href="/alef-profile">{tMenu('ourProfile')}</NavLink></li>
                             <li><NavLink href="/experts-corner">{tMenu('expertsCorner')}</NavLink></li>
+                            {DIASPORA_PROFILES_ENABLED ? (
+                                <li><NavLink href="/diaspora">{tMenu('diaspora')}</NavLink></li>
+                            ) : null}
                             <li><NavLink href="/congressional-advocacy">{tNav('congressional')}</NavLink></li>
                             <li><NavLink href="/contact">{tNav('contact')}</NavLink></li>
                         </ul>
@@ -96,7 +100,9 @@ export default function Footer() {
                             <li><NavLink href="/house-of-cards">{tMenu('houseOfCards')}</NavLink></li>
                             <li><NavLink href="/archives">{tMenu('archives')}</NavLink></li>
                             <li><NavLink href="/podcasts">{tMenu('podcasts')}</NavLink></li>
-                            <li><NavLink href="/events">{tMenu('events')}</NavLink></li>
+                            {!isNavItemHidden("/events") && (
+                                <li><NavLink href="/events">{tMenu('events')}</NavLink></li>
+                            )}
                         </ul>
                     </div>
 
@@ -153,39 +159,18 @@ export default function Footer() {
 
                     {/* Right: Privacy, Terms & Return Policy */}
                     <div className="flex flex-wrap justify-center lg:justify-end gap-x-6 gap-y-4">
-                        {LEGAL_PAGES_LIVE ? (
-                            <>
-                                <Link
-                                    href="/privacy"
-                                    className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
-                                >
-                                    {t('privacy')}
-                                </Link>
-                                <Link
-                                    href="/sms-terms"
-                                    className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
-                                >
-                                    {t.has('smsTerms') ? t('smsTerms') : 'SMS Terms'}
-                                </Link>
-                            </>
-                        ) : (
-                            <a
-                                href="/footerDocuments/privacyPolicy.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
-                            >
-                                {t('privacy')}
-                            </a>
-                        )}
-                        <a
-                            href="/footerDocuments/termsAndConditions.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <Link
+                            href="/privacy"
+                            className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
+                        >
+                            {t('privacy')}
+                        </Link>
+                        <Link
+                            href="/terms"
                             className="text-white/40 hover:text-white text-[10px] font-oswald uppercase tracking-wider transition-colors"
                         >
                             {t('terms')}
-                        </a>
+                        </Link>
                         <a
                             href="/footerDocuments/returnpolicy.pdf"
                             target="_blank"

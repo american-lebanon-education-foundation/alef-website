@@ -4,6 +4,18 @@ import {
     parseArticleBlocks,
 } from '@/lib/articleSubmissionFormat';
 
+interface DraftPreviewLink {
+    label: string;
+    url: string;
+}
+
+interface ReviewActionLinks {
+    previewUrl?: string;
+    approveUrl?: string;
+    rejectUrl?: string;
+    note?: string;
+}
+
 interface ArticleSubmissionTemplateProps {
     name: string;
     email: string;
@@ -12,6 +24,40 @@ interface ArticleSubmissionTemplateProps {
     content: string;
     showAuthorName?: boolean;
     featuredImageCid?: string;
+    translationNotice?: string;
+    excerptNotice?: string;
+    draftNotice?: string;
+    draftPreviewLinks?: DraftPreviewLink[];
+    reviewActions?: ReviewActionLinks;
+}
+
+function escapeEmailHtml(value: string): string {
+    return value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function ActionButton({ href, label, bgcolor }: { href: string; label: string; bgcolor: string }) {
+    if (!isHttpUrl(href)) return null;
+    const safeHref = escapeEmailHtml(href);
+    const safeLabel = escapeEmailHtml(label);
+    const outlookButton = `<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${safeHref}" style="height:44px;v-text-anchor:middle;width:260px;" arcsize="8%" strokecolor="${bgcolor}" fillcolor="${bgcolor}"><w:anchorlock/><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">${safeLabel}</center></v:roundrect><![endif]--><!--[if !mso]><!--><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${bgcolor}" style="background-color:${bgcolor};border-radius:4px;padding:12px 18px;"><a href="${safeHref}" style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;text-decoration:none;">${safeLabel}</a></td></tr></table><!--<![endif]-->`;
+    return (
+        <tr>
+            <td style={{ padding: '0 0 12px 0' }} dangerouslySetInnerHTML={{ __html: outlookButton }} />
+        </tr>
+    );
+}
+
+function isHttpUrl(value: string): boolean {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:';
+    } catch {
+        return false;
+    }
 }
 
 const font = 'Arial, Helvetica, sans-serif';
@@ -107,10 +153,19 @@ export const ArticleSubmissionTemplate: React.FC<Readonly<ArticleSubmissionTempl
     content,
     showAuthorName = true,
     featuredImageCid,
+    translationNotice,
+    excerptNotice,
+    draftNotice,
+    draftPreviewLinks = [],
+    reviewActions,
 }) => {
     const excerptBlocks = parseArticleBlocks(excerpt);
     const contentBlocks = parseArticleBlocks(content);
     const imageAlt = title.replace(/[\r\n]+/g, ' ').trim() || 'Featured image';
+    const previewLinks = draftPreviewLinks.filter((link) => isHttpUrl(link.url));
+    const previewButtonUrl = reviewActions?.previewUrl && isHttpUrl(reviewActions.previewUrl)
+        ? reviewActions.previewUrl
+        : previewLinks[0]?.url;
 
     return (
         <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} border={0} style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -136,10 +191,80 @@ export const ArticleSubmissionTemplate: React.FC<Readonly<ArticleSubmissionTempl
                                 <tr>
                                     <td style={textCell('#333333')}>
                                         <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
-                                            <strong>Author Attribution:</strong> {showAuthorName ? 'Show name on website' : 'Anonymous / Hide name'}
+                                            <strong>Author Attribution:</strong> {showAuthorName ? 'Show name on website' : 'ALEF Team'}
                                         </p>
                                     </td>
                                 </tr>
+                                {translationNotice ? (
+                                    <tr>
+                                        <td
+                                            {...({
+                                                bgcolor: '#fff8e1',
+                                                style: { padding: '12px 16px', backgroundColor: '#fff8e1', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' },
+                                            } as React.TdHTMLAttributes<HTMLTableDataCellElement>)}
+                                        >
+                                            <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                {translationNotice}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                ) : null}
+                                {excerptNotice ? (
+                                    <tr>
+                                        <td style={textCell('#333333')}>
+                                            <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                {excerptNotice}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                ) : null}
+                                {draftNotice ? (
+                                    <tr>
+                                        <td style={textCell('#333333')}>
+                                            <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                {draftNotice}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                ) : null}
+                                {reviewActions?.note ? (
+                                    <tr>
+                                        <td style={textCell('#333333')}>
+                                            <p style={{ margin: '0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                {reviewActions.note}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                ) : null}
+                                {previewButtonUrl || reviewActions?.approveUrl || reviewActions?.rejectUrl ? (
+                                    <tr>
+                                        <td style={{ padding: '0 0 4px 0' }}>
+                                            <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} border={0}>
+                                                <tbody>
+                                                    {previewButtonUrl ? <ActionButton href={previewButtonUrl} label="Preview Draft" bgcolor="#333333" /> : null}
+                                                    {reviewActions?.approveUrl ? <ActionButton href={reviewActions.approveUrl} label="Approve & Publish" bgcolor="#1b5e20" /> : null}
+                                                    {reviewActions?.rejectUrl ? <ActionButton href={reviewActions.rejectUrl} label="Reject Submission" bgcolor="#d32f2f" /> : null}
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                ) : null}
+                                {previewLinks.length > 0 ? (
+                                    <tr>
+                                        <td style={textCell('#333333')}>
+                                            <p style={{ margin: '0 0 8px 0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px', color: '#333333' }}>
+                                                Open the unpublished draft:
+                                            </p>
+                                            {previewLinks.map((link) => (
+                                                <p key={link.label} style={{ margin: '0 0 8px 0', padding: '0', fontFamily: font, fontSize: '16px', lineHeight: '24px' }}>
+                                                    <a href={link.url} style={{ color: '#d32f2f', fontFamily: font, fontSize: '16px', lineHeight: '24px', textDecoration: 'underline' }}>
+                                                        {link.label}
+                                                    </a>
+                                                </p>
+                                            ))}
+                                        </td>
+                                    </tr>
+                                ) : null}
                                 <tr>
                                     <td style={{ padding: '0 0 16px 0', borderTop: '1px solid #dddddd', fontSize: '0', lineHeight: '0' }}>
                                         &nbsp;

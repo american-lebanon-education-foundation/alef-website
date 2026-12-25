@@ -5,6 +5,7 @@ const languages = [
     { id: 'ar', title: 'Arabic' },
     { id: 'fr', title: 'French' },
     { id: 'es', title: 'Spanish' },
+    { id: 'pt', title: 'Portuguese' },
 ]
 
 export const localizedText = defineType({

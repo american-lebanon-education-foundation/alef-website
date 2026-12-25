@@ -167,9 +167,9 @@ export default function JoinUs() {
                                 <div className="text-center mt-4 text-[10px] text-white/30 font-oswald uppercase tracking-widest">
                                     {t.rich('privacy', {
                                         a: (chunks) => (
-                                            <a href="/footerDocuments/privacyPolicy.pdf" target="_blank" className="underline hover:text-white transition-colors">
+                                            <Link href="/privacy" className="underline hover:text-white transition-colors">
                                                 {chunks}
-                                            </a>
+                                            </Link>
                                         )
                                     })}
                                 </div>

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
+import { isEmbedPath } from "@/lib/share";
 
 /**
  * DeferredChatWidget
@@ -13,11 +15,13 @@ import Script from "next/script";
  * ready the instant they interact.
  */
 export default function DeferredChatWidget() {
+  const pathname = usePathname();
   const [shouldLoad, setShouldLoad] = useState(false);
+  const hideOnEmbed = isEmbedPath(pathname);
 
   useEffect(() => {
     // If already loaded, nothing to do
-    if (shouldLoad) return;
+    if (shouldLoad || hideOnEmbed) return;
 
     const handleInteraction = () => {
       setShouldLoad(true);
@@ -42,9 +46,9 @@ export default function DeferredChatWidget() {
     return () => {
       cleanup();
     };
-  }, [shouldLoad]);
+  }, [shouldLoad, hideOnEmbed]);
 
-  if (!shouldLoad) return null;
+  if (hideOnEmbed || !shouldLoad) return null;
 
   return (
     <Script

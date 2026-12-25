@@ -15,6 +15,7 @@ import {
     ChevronRight,
 } from "lucide-react";
 import Link from "next/link";
+import { isNavItemHidden } from "@/lib/navVisibility";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -367,6 +368,27 @@ export default function ChildrenOfHezbollahEventPage() {
                 </div>
             </div>
 
+            {/* ── EVENT VIDEO SECTION ── */}
+            <div className="w-full max-w-5xl mx-auto mb-20 px-2 sm:px-4">
+                <h4 className="font-bebas text-3xl md:text-4xl text-foreground mb-8 uppercase text-center">
+                    Event Highlights Video
+                </h4>
+                <div className="relative w-full aspect-video bg-black rounded-xl overflow-hidden shadow-2xl border border-foreground/15">
+                    <video
+                        controls
+                        preload="metadata"
+                        poster="/events/Event_2/trump-tower.jpg"
+                        className="w-full h-full object-contain"
+                    >
+                        <source
+                            src="https://www.dropbox.com/scl/fi/dghi3ux38fkc690xhbgr7/ALEF-Event_120226.mp4?rlkey=ipce48jesy4cv8hd2sqteg7wl&st=8ohadt9k&raw=1"
+                            type="video/mp4"
+                        />
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
             {/* ── EVENT PHOTO GALLERY ── */}
             <div className="w-full max-w-7xl mx-auto mb-24 px-4">
                 <h4 className="font-bebas text-3xl md:text-4xl text-foreground mb-8 uppercase text-center">
@@ -399,6 +421,7 @@ export default function ChildrenOfHezbollahEventPage() {
             </div>
 
             {/* ── BACK BUTTON ── */}
+            {!isNavItemHidden("/events") && (
             <div className="flex justify-center mt-4">
                 <Link href="/events">
                     <button className="group relative bg-transparent border border-foreground/70 text-foreground px-12 py-4 text-sm font-bold tracking-[0.2em] uppercase font-oswald overflow-hidden transition-all hover:border-foreground/50 isolate cursor-pointer">
@@ -409,6 +432,7 @@ export default function ChildrenOfHezbollahEventPage() {
                     </button>
                 </Link>
             </div>
+            )}
 
             {/* ── IMAGE LIGHTBOX MODAL ── */}
             {selectedImage && (

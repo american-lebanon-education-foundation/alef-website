@@ -23,9 +23,10 @@ export default function LayoutWrapper({
     const isStudioRoute = pathname?.startsWith("/studio");
     const isDonateSuccess = pathname?.includes("/donate/success");
     const isLoginPage = pathname?.includes("/login");
+    const isEmbedRoute = Boolean(pathname && /(^|\/)embed(\/|$)/.test(pathname));
 
     // If we're on these routes, render only the children without the site layout
-    if (isStudioRoute || isDonateSuccess || isLoginPage) {
+    if (isStudioRoute || isDonateSuccess || isLoginPage || isEmbedRoute) {
         return <>{children}</>;
     }
 

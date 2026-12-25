@@ -48,6 +48,12 @@ export const authorType = defineType({
       description: 'Role title like "Founding Chairman" or "Vice Chairman". Primary label for Officers.',
     }),
     defineField({
+      name: 'bio',
+      title: 'Bio',
+      type: 'localizedText',
+      description: 'Optional biography shown on Experts Corner officer cards when present.',
+    }),
+    defineField({
       name: 'image',
       type: 'image',
       options: {

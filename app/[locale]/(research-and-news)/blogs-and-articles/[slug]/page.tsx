@@ -8,12 +8,14 @@ import { PortableText, PortableTextComponents } from '@portabletext/react';
 import ArticleProgressClient from './ArticleProgressClient';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import BreadcrumbJsonLd from '@/app/components/SEO/BreadcrumbJsonLd';
-import { buildBreadcrumbs, languageAlternates, localizedUrl, SITE_NAME } from '@/lib/seo';
+import { absoluteAssetUrl, buildBreadcrumbs, languageAlternates, localizedUrl, openGraphImages, SITE_NAME } from '@/lib/seo';
+import ShareEmbed from '@/app/components/Share/ShareEmbed';
 import { Metadata } from 'next';
 import { ReactNode } from 'react';
 import Image from 'next/image';
 import { draftMode } from 'next/headers';
 import { exitPreviewPath } from '@/lib/draftPreview';
+import { BLOG_META_QUERY, BLOG_POST_QUERY, blogFetchOptions } from '@/lib/blogCache';
 
 async function fetchBlogPost(query: string, slug: string, locale: string) {
     const { isEnabled } = await draftMode();
@@ -26,8 +28,16 @@ async function fetchBlogPost(query: string, slug: string, locale: string) {
         return { post, isDraft: true };
     }
 
-    const post = await client.fetch(query, { slug, locale });
+    const post = await client.fetch(query, { slug, locale }, blogFetchOptions(slug));
     return { post, isDraft: false };
+}
+
+function formatPublishedDate(value: string, locale: string): string {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+    const date = match
+        ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+        : new Date(value);
+    return date.toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" });
 }
 
 function isAlefTeamAuthor(author?: { name?: string | null; position?: string | null; discloseName?: boolean } | null): boolean {
@@ -45,18 +55,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; locale: string }> }): Promise<Metadata> {
     const { slug, locale } = await params;
 
-    const query = `
-    *[_type == "blog" && slug.current == $slug][0] {
-      "title": coalesce(title[$locale], title.en, title),
-      "excerpt": coalesce(excerpt[$locale], excerpt.en, excerpt),
-      "seoTitle": seoTitle[$locale],
-      "seoDescription": seoDescription[$locale],
-      category,
-      keywords,
-      mainImage
-    }
-  `;
-    const { post, isDraft } = await fetchBlogPost(query, slug, locale);
+    const { post, isDraft } = await fetchBlogPost(BLOG_META_QUERY, slug, locale);
 
     if (!post) {
         return isDraft ? { robots: { index: false, follow: false } } : {};
@@ -66,7 +65,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const canonical = localizedUrl(locale, pagePath);
     const title = post.seoTitle ? `${post.seoTitle} | ALEF` : `${post.title} | ALEF`;
     const description = post.seoDescription || post.excerpt || `Read the latest analysis from American Lebanon Education Foundation regarding: ${post.title}`;
-    const imageUrl = post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined;
+    const imageUrl = post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : absoluteAssetUrl();
     const keywords = Array.isArray(post.keywords) && post.keywords.length > 0 
         ? post.keywords 
         : (post.category ? [post.category, "Lebanon policy research", "Lebanon political analysis", "USALEF"] : undefined);
@@ -85,13 +84,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             type: 'article',
             url: canonical,
             siteName: SITE_NAME,
-            images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: post.mainImage?.alt || post.title }] : undefined,
+            images: openGraphImages(imageUrl, post.mainImage?.alt || post.title),
         },
         twitter: {
             card: 'summary_large_image',
             title,
             description,
-            images: imageUrl ? [imageUrl] : undefined,
+            images: [absoluteAssetUrl(imageUrl)],
         },
         ...(isDraft ? { robots: { index: false, follow: false } } : {}),
     };
@@ -181,40 +180,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     setRequestLocale(locale);
     const t = await getTranslations('BlogPostPage');
 
-    const query = `
-    *[_type == "blog" && slug.current == $slug][0] {
-      _id,
-      _createdAt,
-      _updatedAt,
-      "title": coalesce(title[$locale], title.en, title),
-      slug,
-      publishedAt,
-      mainImage,
-      author->{
-        "name": coalesce(name[$locale], name.en, name),
-        discloseName,
-        image,
-        "position": coalesce(position[$locale], position.en, position)
-      },
-      "body": coalesce(body[$locale], body.en, body)
-    }
-  `;
-
-    const { post, isDraft } = await fetchBlogPost(query, slug, locale);
+    const { post, isDraft } = await fetchBlogPost(BLOG_POST_QUERY, slug, locale);
 
     if (!post) {
         notFound();
     }
 
-    const isAlef = isAlefTeamAuthor(post.author);
-    const authorDisplayName = isAlef
-        ? (post.author?.discloseName && post.author?.name ? post.author.name : t('alefTeam'))
-        : (post.author?.discloseName === true ? (post.author?.name || t('alefAnalysts')) : '★★★★★★');
-    const authorSubline = isAlef
-        ? (post.author?.position && !post.author.position.toLowerCase().includes('alef team')
-            ? post.author.position
-            : t('alefAnalysts'))
-        : (post.author?.position || t('alefTeam'));
+    const freeAuthorName = typeof post.authorName === "string" ? post.authorName.trim() : "";
+    const freeAuthorIsTeam = freeAuthorName.toLowerCase() === "alef team";
+    const isAlef = post.author ? isAlefTeamAuthor(post.author) : (freeAuthorName ? freeAuthorIsTeam : true);
+    const authorDisplayName = post.author
+        ? (isAlef
+            ? (post.author?.discloseName && post.author?.name ? post.author.name : t('alefTeam'))
+            : (post.author?.discloseName === true ? (post.author?.name || t('alefAnalysts')) : '★★★★★★'))
+        : (freeAuthorName || t('alefTeam'));
+    const authorSubline = post.author
+        ? (isAlef
+            ? (post.author?.position && !post.author.position.toLowerCase().includes('alef team')
+                ? post.author.position
+                : t('alefAnalysts'))
+            : (post.author?.position || t('alefTeam')))
+        : (freeAuthorName && !freeAuthorIsTeam ? "" : t('alefAnalysts'));
 
     const blogSchema = {
         "@context": "https://schema.org",
@@ -225,7 +211,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         "dateModified": post._updatedAt || post.publishedAt,
         "author": {
             "@type": isAlef ? "Organization" : "Person",
-            "name": isAlef ? "American Lebanon Education Foundation (ALEF)" : (post.author?.discloseName !== false ? (post.author?.name || "ALEF Expert") : "ALEF Expert")
+            "name": isAlef
+                ? "American Lebanon Education Foundation (ALEF)"
+                : (post.author
+                    ? (post.author?.discloseName !== false ? (post.author?.name || "ALEF Expert") : "ALEF Expert")
+                    : (freeAuthorName || "ALEF Expert"))
         },
         "publisher": {
             "@type": "Organization",
@@ -281,7 +271,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
 
                 {/* Metadata Row */}
-                <div className="flex flex-wrap items-center gap-y-6 gap-x-12 py-8 border-y border-foreground/60 mb-16">
+                <div className={`flex flex-wrap items-center gap-y-6 gap-x-12 py-8 border-y border-foreground/60 ${isDraft ? "mb-16" : "mb-0"}`}>
                     {/* Author */}
                     <div className="flex items-center gap-4">
                         {post.author?.image ? (
@@ -325,13 +315,24 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         <div>
                             <p className="font-oswald text-foreground/40 text-[10px] uppercase tracking-widest mb-1">{t('published')}</p>
                             <p className="font-oswald text-sm text-foreground/80 uppercase">
-                                {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString(locale, {
-                                    year: "numeric", month: "long", day: "numeric"
-                                }) : t('recentUpdate')}
+                                {post.publishedAt ? formatPublishedDate(String(post.publishedAt), locale) : t('recentUpdate')}
                             </p>
                         </div>
                     </div>
                 </div>
+
+                {isDraft ? null : (
+                    <div className="pt-8 pb-8 md:pt-10 md:pb-10 text-start">
+                        <ShareEmbed
+                            path={`/blogs-and-articles/${slug}`}
+                            title={post.title}
+                            description={post.excerpt || post.title}
+                            imageUrl={post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined}
+                            embedPath={`/embed/article/${slug}`}
+                            divided={false}
+                        />
+                    </div>
+                )}
 
                 {/* Main Hero Image */}
                 {

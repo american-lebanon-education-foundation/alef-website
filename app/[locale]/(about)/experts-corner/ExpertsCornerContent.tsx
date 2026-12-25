@@ -13,6 +13,7 @@ export default async function ExpertsCornerPage() {
                 category,
                 position,
                 description,
+                bio,
                 image
             }`;
 
