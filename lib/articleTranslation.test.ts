@@ -129,6 +129,31 @@ test("preserves block structure across arabic, spanish, french, and portuguese",
   }
 });
 
+test("translates locales in parallel and keeps later languages after one failure", async () => {
+  let inFlight = 0;
+  let maxInFlight = 0;
+  const provider: TranslationProvider = {
+    async translate(texts, locale) {
+      inFlight += 1;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      inFlight -= 1;
+      if (locale === "es") throw new Error("network down");
+      return texts.map((text) => `${locale}:${text}`);
+    },
+  };
+  const result = await translateArticle(
+    { title: "Lebanon Recovery", excerpt: "A short summary", blocks: BLOCKS },
+    { provider, logger: () => undefined },
+  );
+  assert.equal(maxInFlight > 1, true);
+  assert.equal(result.status, "partial");
+  assert.ok(result.locales.ar);
+  assert.equal(result.locales.es, undefined);
+  assert.ok(result.locales.fr);
+  assert.ok(result.locales.pt);
+});
+
 test("leaves locales empty when translation is not configured", async () => {
   const result = await translateArticle(
     { title: "Lebanon Recovery", excerpt: "A short summary", blocks: BLOCKS },
@@ -209,7 +234,9 @@ test("chunks long articles and keeps every string", async () => {
     },
     { provider, logger: () => undefined },
   );
-  assert.deepEqual(calls, [30, 1, 30, 1, 30, 1, 30, 1]);
+  assert.equal(calls.length, 8);
+  assert.equal(calls.filter((count) => count === 30).length, 4);
+  assert.equal(calls.filter((count) => count === 1).length, 4);
   assert.equal(result.locales.es?.title, "es:Long note");
   assert.equal(result.locales.fr?.blocks[0]?.type, "paragraph");
   if (result.locales.fr?.blocks[0]?.type === "paragraph") {
@@ -315,12 +342,25 @@ test("gemini retries a 429 and then accepts the translation", async () => {
     delays.push(ms);
   };
   translationRetryHooks.random = () => 0;
-  let calls = 0;
+  const callsByLocale = new Map<string, number>();
   const fetchImpl: typeof fetch = async (_input, init) => {
-    calls += 1;
-    if (calls <= 2) return new Response("slow", { status: calls === 1 ? 429 : 503 });
     const body = String(init?.body);
-    const texts = JSON.parse(JSON.parse(body).contents[0].parts[0].text).texts as string[];
+    const payload = JSON.parse(body) as {
+      contents: { parts: { text: string }[] }[];
+      systemInstruction?: { parts?: { text?: string }[] };
+    };
+    const instruction = payload.systemInstruction?.parts?.[0]?.text ?? "";
+    const localeKey = instruction.includes("Arabic")
+      ? "ar"
+      : instruction.includes("Spanish")
+        ? "es"
+        : instruction.includes("French")
+          ? "fr"
+          : "pt";
+    const calls = (callsByLocale.get(localeKey) ?? 0) + 1;
+    callsByLocale.set(localeKey, calls);
+    if (calls === 1) return new Response("slow", { status: 429 });
+    const texts = JSON.parse(payload.contents[0].parts[0].text).texts as string[];
     return new Response(
       JSON.stringify({
         candidates: [{ content: { parts: [{ text: JSON.stringify({ translations: texts.map((text) => `ok:${text}`) }) }] } }],
@@ -335,7 +375,8 @@ test("gemini retries a 429 and then accepts the translation", async () => {
     );
     assert.equal(result.status, "translated");
     assert.equal(result.locales.fr?.title, "ok:Lebanon Recovery");
-    assert.deepEqual(delays, [1000, 2000]);
+    assert.equal(delays.length, 4);
+    assert.equal(delays.every((delay) => delay === 1000), true);
   } finally {
     translationRetryHooks.sleep = originalSleep;
     translationRetryHooks.random = originalRandom;

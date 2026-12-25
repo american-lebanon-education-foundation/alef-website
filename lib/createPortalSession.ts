@@ -4,6 +4,7 @@ import {
   portalGrantSecret,
   verifyPortalGrantToken,
 } from "./portalGrantToken";
+import { absoluteSiteUrl, type SiteUrlEnv } from "./siteUrl";
 
 export type PortalIdentity =
   | { kind: "user"; uid: string; email: string; emailVerified: boolean }
@@ -18,6 +19,7 @@ export type CreatePortalSessionDeps = {
   authorization: string | null;
   body: unknown;
   origin: string | null;
+  env?: SiteUrlEnv;
   verifyIdToken: (token: string) => Promise<VerifiedIdToken>;
   grantSecret?: string | null;
   getUserStripeCustomerId: (uid: string) => Promise<string | null>;
@@ -116,9 +118,10 @@ export async function createPortalSessionFromRequest(
     };
   }
 
-  const origin = input.origin?.replace(/\/$/, "") || "";
-  const returnUrl =
-    identity.kind === "user" ? `${origin}/profile` : `${origin}/donate`;
+  const returnUrl = absoluteSiteUrl(identity.kind === "user" ? "/profile" : "/donate", {
+    origin: input.origin,
+    env: input.env,
+  });
   const url = await input.createPortalUrl(stripeCustomerId, returnUrl);
   return { status: 200, body: { url } };
 }

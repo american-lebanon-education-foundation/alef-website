@@ -1,13 +1,14 @@
-import { randomInt, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { normalizePortalEmail } from "./portalGrantToken";
 
 export const CODE_TTL_MS = 10 * 60 * 1000;
 export const LOCKOUT_MS = 15 * 60 * 1000;
 export const MAX_ATTEMPTS = 5;
 export const RESEND_COOLDOWN_MS = 60 * 1000;
+export const VERIFY_FAILURE_ERROR = "Invalid code. Please try again.";
 
 export type VerificationRecord = {
-  code: string;
+  codeHash: string;
   expiresAt: number;
   attempts: number;
   lastSentAt: number;
@@ -15,9 +16,16 @@ export type VerificationRecord = {
 };
 
 export type PortalVerificationStore = {
-  get(email: string): VerificationRecord | null;
-  set(email: string, record: VerificationRecord): void;
-  delete(email: string): void;
+  get(email: string): Promise<VerificationRecord | null>;
+  set(email: string, record: VerificationRecord): Promise<void>;
+  delete(email: string): Promise<void>;
+  transact<T>(
+    email: string,
+    updater: (record: VerificationRecord | null) => {
+      record: VerificationRecord | null;
+      result: T;
+    },
+  ): Promise<T>;
 };
 
 export type SendCodeDecision =
@@ -28,19 +36,45 @@ export type VerifyCodeDecision =
   | { ok: true; email: string }
   | { ok: false; status: number; error: string };
 
+export function hashPortalVerificationCode(email: string, code: string): string {
+  return createHash("sha256").update(`${email}:${code.trim()}`).digest("hex");
+}
+
+function cloneRecord(record: VerificationRecord): VerificationRecord {
+  return { ...record };
+}
+
 export class MemoryPortalVerificationStore implements PortalVerificationStore {
   private records = new Map<string, VerificationRecord>();
 
-  get(email: string): VerificationRecord | null {
-    return this.records.get(email) ?? null;
+  async get(email: string): Promise<VerificationRecord | null> {
+    const record = this.records.get(email);
+    return record ? cloneRecord(record) : null;
   }
 
-  set(email: string, record: VerificationRecord): void {
-    this.records.set(email, { ...record });
+  async set(email: string, record: VerificationRecord): Promise<void> {
+    this.records.set(email, cloneRecord(record));
   }
 
-  delete(email: string): void {
+  async delete(email: string): Promise<void> {
     this.records.delete(email);
+  }
+
+  async transact<T>(
+    email: string,
+    updater: (record: VerificationRecord | null) => {
+      record: VerificationRecord | null;
+      result: T;
+    },
+  ): Promise<T> {
+    const current = this.records.get(email);
+    const outcome = updater(current ? cloneRecord(current) : null);
+    if (outcome.record) {
+      this.records.set(email, cloneRecord(outcome.record));
+    } else {
+      this.records.delete(email);
+    }
+    return outcome.result;
   }
 
   cleanup(now: number): void {
@@ -65,6 +99,21 @@ export function generatePortalVerificationCode(): string {
   return randomInt(100000, 1000000).toString();
 }
 
+export function generateUnmatchableCodeHash(): string {
+  return createHash("sha256").update(randomBytes(32)).digest("hex");
+}
+
+export function hashesMatch(providedHash: string, expectedHash: string): boolean {
+  const left = Buffer.from(providedHash, "utf8");
+  const right = Buffer.from(expectedHash, "utf8");
+  const length = Math.max(left.length, right.length, 1);
+  const a = Buffer.alloc(length);
+  const b = Buffer.alloc(length);
+  left.copy(a);
+  right.copy(b);
+  return timingSafeEqual(a, b) && left.length === right.length;
+}
+
 export function codesMatch(provided: unknown, expected: string): boolean {
   if (typeof provided !== "string") return false;
   const left = Buffer.from(provided.trim(), "utf8");
@@ -81,17 +130,17 @@ function isLocked(record: VerificationRecord, now: number): boolean {
   return record.lockedUntil > now;
 }
 
-export function evaluateSendCode(
+export async function evaluateSendCode(
   store: PortalVerificationStore,
   email: unknown,
   now = Date.now(),
-): SendCodeDecision {
+): Promise<SendCodeDecision> {
   const normalized = normalizePortalEmail(email);
   if (!normalized) {
     return { ok: false, status: 400, error: "Valid email is required" };
   }
 
-  const existing = store.get(normalized);
+  const existing = await store.get(normalized);
   if (existing && isLocked(existing, now)) {
     return {
       ok: false,
@@ -111,18 +160,18 @@ export function evaluateSendCode(
   return { ok: true };
 }
 
-export function storeIssuedCode(
+export async function storeIssuedCode(
   store: PortalVerificationStore,
   email: string,
   code: string,
   now = Date.now(),
-): void {
+): Promise<void> {
   const normalized = normalizePortalEmail(email);
   if (!normalized) {
     throw new Error("Valid email is required");
   }
-  store.set(normalized, {
-    code,
+  await store.set(normalized, {
+    codeHash: hashPortalVerificationCode(normalized, code),
     expiresAt: now + CODE_TTL_MS,
     attempts: 0,
     lastSentAt: now,
@@ -130,12 +179,104 @@ export function storeIssuedCode(
   });
 }
 
-export function consumeVerificationCode(
+export async function recordSendAttempt(
+  store: PortalVerificationStore,
+  email: string,
+  now = Date.now(),
+): Promise<void> {
+  const normalized = normalizePortalEmail(email);
+  if (!normalized) {
+    throw new Error("Valid email is required");
+  }
+  await store.set(normalized, {
+    codeHash: generateUnmatchableCodeHash(),
+    expiresAt: now + CODE_TTL_MS,
+    attempts: 0,
+    lastSentAt: now,
+    lockedUntil: 0,
+  });
+}
+
+function consumeDecision(
+  stored: VerificationRecord | null,
+  email: string,
+  code: unknown,
+  now: number,
+): { record: VerificationRecord | null; result: VerifyCodeDecision } {
+  if (typeof code !== "string" || !code.trim()) {
+    return {
+      record: stored,
+      result: { ok: false, status: 400, error: "Verification code is required." },
+    };
+  }
+
+  if (!stored) {
+    return {
+      record: null,
+      result: {
+        ok: false,
+        status: 400,
+        error: VERIFY_FAILURE_ERROR,
+      },
+    };
+  }
+
+  if (isLocked(stored, now)) {
+    return {
+      record: stored,
+      result: {
+        ok: false,
+        status: 429,
+        error: "Too many failed attempts. Please request a new code.",
+      },
+    };
+  }
+
+  if (now > stored.expiresAt) {
+    return {
+      record: stored,
+      result: {
+        ok: false,
+        status: 400,
+        error: VERIFY_FAILURE_ERROR,
+      },
+    };
+  }
+
+  const providedHash = hashPortalVerificationCode(email, code);
+  if (!stored.codeHash || !hashesMatch(providedHash, stored.codeHash)) {
+    const attempts = stored.attempts + 1;
+    const lockedUntil = attempts >= MAX_ATTEMPTS ? now + LOCKOUT_MS : stored.lockedUntil;
+    const next = {
+      ...stored,
+      attempts,
+      lockedUntil,
+    };
+    if (attempts >= MAX_ATTEMPTS) {
+      return {
+        record: next,
+        result: {
+          ok: false,
+          status: 429,
+          error: "Too many failed attempts. Please request a new code.",
+        },
+      };
+    }
+    return {
+      record: next,
+      result: { ok: false, status: 400, error: VERIFY_FAILURE_ERROR },
+    };
+  }
+
+  return { record: null, result: { ok: true, email } };
+}
+
+export async function consumeVerificationCode(
   store: PortalVerificationStore,
   email: unknown,
   code: unknown,
   now = Date.now(),
-): VerifyCodeDecision {
+): Promise<VerifyCodeDecision> {
   const normalized = normalizePortalEmail(email);
   if (!normalized) {
     return { ok: false, status: 400, error: "Valid email is required" };
@@ -144,50 +285,5 @@ export function consumeVerificationCode(
     return { ok: false, status: 400, error: "Verification code is required." };
   }
 
-  const stored = store.get(normalized);
-  if (!stored) {
-    return {
-      ok: false,
-      status: 400,
-      error: "No verification code found. Please request a new one.",
-    };
-  }
-
-  if (isLocked(stored, now)) {
-    return {
-      ok: false,
-      status: 429,
-      error: "Too many failed attempts. Please request a new code.",
-    };
-  }
-
-  if (now > stored.expiresAt) {
-    store.delete(normalized);
-    return {
-      ok: false,
-      status: 400,
-      error: "Code has expired. Please request a new one.",
-    };
-  }
-
-  if (!codesMatch(code, stored.code)) {
-    const attempts = stored.attempts + 1;
-    const lockedUntil = attempts >= MAX_ATTEMPTS ? now + LOCKOUT_MS : stored.lockedUntil;
-    store.set(normalized, {
-      ...stored,
-      attempts,
-      lockedUntil,
-    });
-    if (attempts >= MAX_ATTEMPTS) {
-      return {
-        ok: false,
-        status: 429,
-        error: "Too many failed attempts. Please request a new code.",
-      };
-    }
-    return { ok: false, status: 400, error: "Invalid code. Please try again." };
-  }
-
-  store.delete(normalized);
-  return { ok: true, email: normalized };
+  return store.transact(normalized, (stored) => consumeDecision(stored, normalized, code, now));
 }

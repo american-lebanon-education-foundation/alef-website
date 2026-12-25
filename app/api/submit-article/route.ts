@@ -1,7 +1,7 @@
 import { Resend } from 'resend';
 import { handleArticleSubmission, type OutboundArticleEmail } from '@/lib/articleSubmitHandler';
 
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 async function sendEmail(message: OutboundArticleEmail): Promise<{ ok: boolean }> {
     const key = process.env.RESEND_API_KEY?.trim();
