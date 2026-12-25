@@ -170,11 +170,11 @@ export default function DonatePage() {
 
             const data = await res.json();
 
-            if (data.verified) {
+            if (data.verified && typeof data.portalGrantToken === 'string' && data.portalGrantToken) {
                 // Code verified: now open the portal
                 setPortalStep('verified');
                 sendGAEvent('event', 'portal_verification_success');
-                await handleOpenPortal();
+                await handleOpenPortal(data.portalGrantToken);
             } else {
                 setPortalError(data.error || t('portal.invalidCode'));
                 sendGAEvent('event', 'portal_verification_failure', { error: data.error });
@@ -188,14 +188,14 @@ export default function DonatePage() {
     };
 
     // Step 3: Open the portal (only after verification)
-    const handleOpenPortal = async () => {
+    const handleOpenPortal = async (portalGrantToken: string) => {
         setPortalLoading(true);
 
         try {
             const res = await fetch('/api/create-portal-session', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: portalEmail, verified: true }),
+                body: JSON.stringify({ portalGrantToken }),
             });
 
             const data = await res.json();
