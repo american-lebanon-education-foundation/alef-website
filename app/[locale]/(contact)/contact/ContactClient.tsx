@@ -5,6 +5,7 @@ import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import { Send, CalendarDays } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { sendGAEvent } from '@next/third-parties/google';
+import { LEAD_FORM, trackGenerateLead } from '@/lib/analytics';
 
 export default function ContactPage() {
     const t = useTranslations('ContactPage');
@@ -53,6 +54,7 @@ export default function ContactPage() {
                 event_category: 'engagement',
                 subject: formData.subject
             });
+            trackGenerateLead(LEAD_FORM.contact);
             setFormData({ name: '', email: '', organization: '', subject: '', message: '' });
             setTimeout(() => setIsSubmitted(false), 3000);
 

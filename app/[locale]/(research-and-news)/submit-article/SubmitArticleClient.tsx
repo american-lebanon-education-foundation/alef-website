@@ -17,6 +17,7 @@ import {
 import { Link } from "@/i18n/routing";
 import { featuredImageClientError, keptImageError, submissionFailureMessage } from "@/lib/articleSubmissionFormat";
 import { todayInNewYork } from "@/lib/publishedDate";
+import { LEAD_FORM, trackGenerateLead } from "@/lib/analytics";
 
 export interface AuthorOption {
     name: string;
@@ -206,6 +207,7 @@ export default function SubmitArticlePage({ authors = [{ name: "ALEF Team", imag
                 throw new Error(submissionFailureMessage(response.status, raw));
             }
 
+            trackGenerateLead(LEAD_FORM.submitArticle);
             setIsSubmitted(true);
         } catch (error) {
             console.error('Submission error:', error);
