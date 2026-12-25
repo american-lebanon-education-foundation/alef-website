@@ -19,6 +19,7 @@ export async function POST(req: Request) {
       authorization: req.headers.get("authorization"),
       body,
       origin: req.headers.get("origin"),
+      env: process.env,
       verifyIdToken: async (token) => {
         const decoded = await adminAuth.verifyIdToken(token);
         return {

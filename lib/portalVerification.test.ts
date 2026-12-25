@@ -7,74 +7,85 @@ import {
   MemoryPortalVerificationStore,
   consumeVerificationCode,
   evaluateSendCode,
+  hashPortalVerificationCode,
   storeIssuedCode,
 } from "./portalVerification";
 
 const EMAIL = "donor@example.com";
 const CODE = "123456";
 
-test("consumes a valid code once and rejects reuse", () => {
+test("stores a hash rather than the plaintext verification code", async () => {
   const store = new MemoryPortalVerificationStore();
   const now = 1_700_000_000_000;
-  storeIssuedCode(store, EMAIL, CODE, now);
+  await storeIssuedCode(store, EMAIL, CODE, now);
+  const record = await store.get(EMAIL);
+  assert.ok(record);
+  assert.equal(record?.codeHash, hashPortalVerificationCode(EMAIL, CODE));
+  assert.equal(JSON.stringify(record).includes(CODE), false);
+});
 
-  const first = consumeVerificationCode(store, EMAIL, CODE, now + 1000);
+test("consumes a valid code once and rejects reuse", async () => {
+  const store = new MemoryPortalVerificationStore();
+  const now = 1_700_000_000_000;
+  await storeIssuedCode(store, EMAIL, CODE, now);
+
+  const first = await consumeVerificationCode(store, EMAIL, CODE, now + 1000);
   assert.equal(first.ok, true);
   if (first.ok) assert.equal(first.email, EMAIL);
 
-  const reused = consumeVerificationCode(store, EMAIL, CODE, now + 2000);
+  const reused = await consumeVerificationCode(store, EMAIL, CODE, now + 2000);
   assert.equal(reused.ok, false);
   if (!reused.ok) assert.equal(reused.status, 400);
 });
 
-test("rejects expired codes on the server", () => {
+test("rejects expired codes on the server", async () => {
   const store = new MemoryPortalVerificationStore();
   const now = 1_700_000_000_000;
-  storeIssuedCode(store, EMAIL, CODE, now);
+  await storeIssuedCode(store, EMAIL, CODE, now);
 
-  const expired = consumeVerificationCode(store, EMAIL, CODE, now + CODE_TTL_MS + 1);
+  const expired = await consumeVerificationCode(store, EMAIL, CODE, now + CODE_TTL_MS + 1);
   assert.equal(expired.ok, false);
   if (!expired.ok) {
     assert.equal(expired.status, 400);
     assert.match(expired.error, /expired/i);
   }
-  assert.equal(store.get(EMAIL), null);
+  assert.equal(await store.get(EMAIL), null);
 });
 
-test("locks out after failed attempts without resetting the lockout window", () => {
+test("locks out after failed attempts without resetting the lockout window", async () => {
   const store = new MemoryPortalVerificationStore();
   const now = 1_700_000_000_000;
-  storeIssuedCode(store, EMAIL, CODE, now);
+  await storeIssuedCode(store, EMAIL, CODE, now);
 
   for (let i = 0; i < MAX_ATTEMPTS - 1; i += 1) {
-    const failed = consumeVerificationCode(store, EMAIL, "000000", now + i);
+    const failed = await consumeVerificationCode(store, EMAIL, "000000", now + i);
     assert.equal(failed.ok, false);
     if (!failed.ok) assert.equal(failed.status, 400);
   }
 
   const lockedAt = now + 10;
-  const locked = consumeVerificationCode(store, EMAIL, "000000", lockedAt);
+  const locked = await consumeVerificationCode(store, EMAIL, "000000", lockedAt);
   assert.equal(locked.ok, false);
   if (!locked.ok) assert.equal(locked.status, 429);
 
-  const record = store.get(EMAIL);
+  const record = await store.get(EMAIL);
   assert.ok(record);
   assert.equal(record?.lockedUntil, lockedAt + LOCKOUT_MS);
 
-  const laterFailure = consumeVerificationCode(store, EMAIL, "000000", lockedAt + 5_000);
+  const laterFailure = await consumeVerificationCode(store, EMAIL, "000000", lockedAt + 5_000);
   assert.equal(laterFailure.ok, false);
   if (!laterFailure.ok) assert.equal(laterFailure.status, 429);
-  assert.equal(store.get(EMAIL)?.lockedUntil, lockedAt + LOCKOUT_MS);
+  assert.equal((await store.get(EMAIL))?.lockedUntil, lockedAt + LOCKOUT_MS);
 
-  const sendDuringLockout = evaluateSendCode(store, EMAIL, lockedAt + 6_000);
+  const sendDuringLockout = await evaluateSendCode(store, EMAIL, lockedAt + 6_000);
   assert.equal(sendDuringLockout.ok, false);
   if (!sendDuringLockout.ok) assert.equal(sendDuringLockout.status, 429);
-  assert.equal(store.get(EMAIL)?.lockedUntil, lockedAt + LOCKOUT_MS);
+  assert.equal((await store.get(EMAIL))?.lockedUntil, lockedAt + LOCKOUT_MS);
 
-  const stillLocked = consumeVerificationCode(store, EMAIL, CODE, lockedAt + 7_000);
+  const stillLocked = await consumeVerificationCode(store, EMAIL, CODE, lockedAt + 7_000);
   assert.equal(stillLocked.ok, false);
   if (!stillLocked.ok) assert.equal(stillLocked.status, 429);
 
-  const afterLockout = evaluateSendCode(store, EMAIL, lockedAt + LOCKOUT_MS + 1);
+  const afterLockout = await evaluateSendCode(store, EMAIL, lockedAt + LOCKOUT_MS + 1);
   assert.equal(afterLockout.ok, true);
 });

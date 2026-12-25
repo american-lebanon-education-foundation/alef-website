@@ -228,7 +228,7 @@ export function parseArticleBlocks(raw: string): ArticleBlock[] {
   if (!normalized) return [];
 
   const blocks: ArticleBlock[] = [];
-  const chunks = normalized.split(/\n{2,}/);
+  const chunks = normalized.split(/\n(?:[ \t]*\n)+/);
   for (const chunk of chunks) {
     const lines = chunk
       .split("\n")

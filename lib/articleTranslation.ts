@@ -458,19 +458,29 @@ export async function translateArticle(
 
   const locales: Partial<Record<TargetLocale, TranslatedFields>> = {};
   const succeeded: TargetLocale[] = [];
-  // One locale at a time so a rate limit does not skip a later language.
-  for (const locale of TARGET_LOCALES) {
-    try {
+  // Translate locales together so long Gemini jobs stay inside the function timeout.
+  // allSettled keeps one failed language from cancelling the others.
+  const settled = await Promise.allSettled(
+    TARGET_LOCALES.map(async (locale) => {
       const translated = await translateStrings(provider, source, locale);
       const fields = translated ? applyTranslation(input, translated) : null;
       if (!fields) {
         report(options?.logger, `Translation for ${locale} did not match the source text.`);
-        continue;
+        return null;
       }
-      locales[locale] = fields;
-      succeeded.push(locale);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "unknown error";
+      return { locale, fields };
+    }),
+  );
+
+  for (const [index, result] of settled.entries()) {
+    const locale = TARGET_LOCALES[index];
+    if (result.status === "fulfilled" && result.value) {
+      locales[result.value.locale] = result.value.fields;
+      succeeded.push(result.value.locale);
+      continue;
+    }
+    if (result.status === "rejected") {
+      const message = result.reason instanceof Error ? result.reason.message : "unknown error";
       report(options?.logger, `Translation for ${locale} failed: ${message}`);
     }
   }

@@ -13,5 +13,6 @@ if (!admin.apps.length) {
 const db = admin.firestore();
 db.settings({ ignoreUndefinedProperties: true });
 const adminAuth = admin.auth();
+const adminDb = db;
 
-export { db, adminAuth };
+export { db, adminDb, adminAuth };

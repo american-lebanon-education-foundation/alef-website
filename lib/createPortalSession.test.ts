@@ -237,6 +237,54 @@ test("lets an unverified Firebase user open a portal for their own stored custom
   ]);
 });
 
+test("builds an absolute portal return URL when Origin is omitted or untrusted", async () => {
+  const seen: string[] = [];
+  const omitted = await createPortalSessionFromRequest({
+    authorization: "Bearer good-token",
+    body: {},
+    origin: null,
+    env: { NODE_ENV: "production", NEXT_PUBLIC_SITE_URL: "https://www.usalef.org" },
+    verifyIdToken: async (): Promise<VerifiedIdToken> => ({
+      uid: "user_verified",
+      email: "donor@example.com",
+      email_verified: true,
+    }),
+    grantSecret: SECRET,
+    getUserStripeCustomerId: async () => "cus_from_user",
+    findStripeCustomerIdByEmail: async () => "cus_from_email",
+    createPortalUrl: async (_customerId, returnUrl) => {
+      seen.push(returnUrl);
+      return "https://billing.stripe.com/session";
+    },
+  });
+  assert.equal(omitted.status, 200);
+
+  const untrusted = await createPortalSessionFromRequest({
+    authorization: "Bearer good-token",
+    body: {},
+    origin: "https://evil.example",
+    env: { NODE_ENV: "production", NEXT_PUBLIC_SITE_URL: "https://www.usalef.org" },
+    verifyIdToken: async (): Promise<VerifiedIdToken> => ({
+      uid: "user_verified",
+      email: "donor@example.com",
+      email_verified: true,
+    }),
+    grantSecret: SECRET,
+    getUserStripeCustomerId: async () => "cus_from_user",
+    findStripeCustomerIdByEmail: async () => "cus_from_email",
+    createPortalUrl: async (_customerId, returnUrl) => {
+      seen.push(returnUrl);
+      return "https://billing.stripe.com/session";
+    },
+  });
+  assert.equal(untrusted.status, 200);
+  assert.deepEqual(seen, [
+    "https://www.usalef.org/profile",
+    "https://www.usalef.org/profile",
+  ]);
+  assert.equal(seen.every((url) => url.startsWith("https://")), true);
+});
+
 test("rejects invalid Firebase tokens and expired guest grants before lookups", async () => {
   const lookups = unusedLookups();
   const invalidToken = await createPortalSessionFromRequest({

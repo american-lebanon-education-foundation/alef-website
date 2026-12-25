@@ -33,6 +33,8 @@ import {
   resolveSiteBaseUrl,
 } from "./draftPreview";
 
+export const maxDuration = 300;
+
 const LIMITS = {
   title: 200,
   excerpt: 4000,

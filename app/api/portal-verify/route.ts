@@ -1,63 +1,40 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import Stripe from "stripe";
-import { portalGrantSecret, signPortalGrantToken } from "@/lib/portalGrantToken";
-import {
-  consumeVerificationCode,
-  evaluateSendCode,
-  generatePortalVerificationCode,
-  portalVerificationStore,
-  storeIssuedCode,
-} from "@/lib/portalVerification";
+import { portalGrantSecret } from "@/lib/portalGrantToken";
+import { getPortalVerificationStore } from "@/lib/portalVerificationFirestore";
+import { handlePortalVerify } from "@/lib/portalVerifyHandler";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const email = body?.email;
-    const code = body?.code;
-    const action = body?.action;
-
-    if (typeof email !== "string" || !email.includes("@")) {
-      return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
+    let body: unknown = {};
+    try {
+      body = await req.json();
+    } catch {
+      body = {};
     }
 
-    const normalizedEmail = email.toLowerCase().trim();
-
-    // ==================== SEND CODE ====================
-    if (action === "send") {
-      const sendDecision = evaluateSendCode(portalVerificationStore, normalizedEmail);
-      if (!sendDecision.ok) {
-        return NextResponse.json({ error: sendDecision.error }, { status: sendDecision.status });
-      }
-
-      // 1. First verify this email exists as a Stripe customer
-      const customers = await stripe.customers.list({
-        email: normalizedEmail,
-        limit: 1,
-      });
-
-      if (customers.data.length === 0) {
-        return NextResponse.json(
-          { error: "No donation history found for this email.", errorType: "not_found" },
-          { status: 404 },
-        );
-      }
-
-      // 2. Generate and store the code (expires in 10 minutes)
-      const verificationCode = generatePortalVerificationCode();
-      storeIssuedCode(portalVerificationStore, normalizedEmail, verificationCode);
-
-      // 3. Send the code via email
-      const fromEmail = process.env.RESEND_FROM_EMAIL || "ALEF <noreply@usalef.org>";
-
-      await resend.emails.send({
-        from: fromEmail,
-        to: normalizedEmail,
-        subject: "Your ALEF Verification Code",
-        html: `
+    const result = await handlePortalVerify({
+      body,
+      store: getPortalVerificationStore(),
+      grantSecret: portalGrantSecret(),
+      findStripeCustomer: async (email) => {
+        const customers = await stripe.customers.list({
+          email,
+          limit: 1,
+        });
+        return customers.data.length > 0;
+      },
+      sendVerificationEmail: async (email, verificationCode) => {
+        const fromEmail = process.env.RESEND_FROM_EMAIL || "ALEF <noreply@usalef.org>";
+        await resend.emails.send({
+          from: fromEmail,
+          to: email,
+          subject: "Your ALEF Verification Code",
+          html: `
           <div style="font-family: 'Arial', sans-serif; max-width: 480px; margin: 0 auto; padding: 40px 20px;">
             <div style="text-align: center; margin-bottom: 30px;">
               <h1 style="font-size: 24px; color: #1a1a1a; margin: 0;">ALEF</h1>
@@ -75,35 +52,11 @@ export async function POST(req: Request) {
             </p>
           </div>
         `,
-      });
+        });
+      },
+    });
 
-      return NextResponse.json({ success: true, message: "Verification code sent." });
-    }
-
-    // ==================== VERIFY CODE ====================
-    if (action === "verify") {
-      const secret = portalGrantSecret();
-      if (!secret) {
-        return NextResponse.json(
-          { error: "Unable to complete verification." },
-          { status: 500 },
-        );
-      }
-
-      const verified = consumeVerificationCode(portalVerificationStore, normalizedEmail, code);
-      if (!verified.ok) {
-        return NextResponse.json({ error: verified.error }, { status: verified.status });
-      }
-
-      const portalGrantToken = signPortalGrantToken({
-        email: verified.email,
-        secret,
-      });
-
-      return NextResponse.json({ verified: true, portalGrantToken });
-    }
-
-    return NextResponse.json({ error: "Invalid action." }, { status: 400 });
+    return NextResponse.json(result.body, { status: result.status });
   } catch (err: unknown) {
     console.error("Portal verify error:", err);
     return NextResponse.json({ error: "Unable to verify email." }, { status: 500 });

@@ -61,13 +61,18 @@ export default function DonatePage() {
         });
 
         try {
+            const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+            if (user) {
+                const idToken = await user.getIdToken();
+                headers.Authorization = `Bearer ${idToken}`;
+            }
+
             const response = await fetch('/api/checkout', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers,
                 body: JSON.stringify({
                     amount: amount,
                     donationType: donationType,
-                    ...(user && { userId: user.uid, userEmail: user.email })
                 }),
             });
 
@@ -130,12 +135,9 @@ export default function DonatePage() {
 
             const data = await res.json();
 
-            if (data.success) {
+            if (res.ok && data.success) {
                 setPortalStep('code');
                 setCodeSent(true);
-            } else if (data.errorType === 'not_found') {
-                // Show the nice "no subscription" UI
-                setPortalStep('not_found');
             } else {
                 setPortalError(data.error || t('portal.genericError'));
             }
