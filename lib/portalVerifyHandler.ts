@@ -60,7 +60,14 @@ export async function handlePortalVerify(deps: PortalVerifyDeps): Promise<Portal
     if (hasCustomer) {
       const verificationCode = (deps.generateCode ?? generatePortalVerificationCode)();
       await storeIssuedCode(deps.store, normalizedEmail, verificationCode, now);
-      await deps.sendVerificationEmail(normalizedEmail, verificationCode);
+      try {
+        await deps.sendVerificationEmail(normalizedEmail, verificationCode);
+      } catch (error) {
+        console.error(
+          "Portal verification email failed:",
+          error instanceof Error ? error.message : "unknown error",
+        );
+      }
     } else {
       await recordSendAttempt(deps.store, normalizedEmail, now);
     }

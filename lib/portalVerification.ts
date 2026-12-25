@@ -1,10 +1,11 @@
-import { createHash, randomInt, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { normalizePortalEmail } from "./portalGrantToken";
 
 export const CODE_TTL_MS = 10 * 60 * 1000;
 export const LOCKOUT_MS = 15 * 60 * 1000;
 export const MAX_ATTEMPTS = 5;
 export const RESEND_COOLDOWN_MS = 60 * 1000;
+export const VERIFY_FAILURE_ERROR = "Invalid code. Please try again.";
 
 export type VerificationRecord = {
   codeHash: string;
@@ -98,6 +99,10 @@ export function generatePortalVerificationCode(): string {
   return randomInt(100000, 1000000).toString();
 }
 
+export function generateUnmatchableCodeHash(): string {
+  return createHash("sha256").update(randomBytes(32)).digest("hex");
+}
+
 export function hashesMatch(providedHash: string, expectedHash: string): boolean {
   const left = Buffer.from(providedHash, "utf8");
   const right = Buffer.from(expectedHash, "utf8");
@@ -183,13 +188,12 @@ export async function recordSendAttempt(
   if (!normalized) {
     throw new Error("Valid email is required");
   }
-  const existing = await store.get(normalized);
   await store.set(normalized, {
-    codeHash: existing?.codeHash ?? "",
-    expiresAt: existing?.expiresAt ?? 0,
-    attempts: existing?.attempts ?? 0,
+    codeHash: generateUnmatchableCodeHash(),
+    expiresAt: now + CODE_TTL_MS,
+    attempts: 0,
     lastSentAt: now,
-    lockedUntil: existing?.lockedUntil ?? 0,
+    lockedUntil: 0,
   });
 }
 
@@ -212,7 +216,7 @@ function consumeDecision(
       result: {
         ok: false,
         status: 400,
-        error: "No verification code found. Please request a new one.",
+        error: VERIFY_FAILURE_ERROR,
       },
     };
   }
@@ -228,21 +232,19 @@ function consumeDecision(
     };
   }
 
-  if (now > stored.expiresAt || !stored.codeHash) {
+  if (now > stored.expiresAt) {
     return {
-      record: null,
+      record: stored,
       result: {
         ok: false,
         status: 400,
-        error: stored && now > stored.expiresAt
-          ? "Code has expired. Please request a new one."
-          : "No verification code found. Please request a new one.",
+        error: VERIFY_FAILURE_ERROR,
       },
     };
   }
 
   const providedHash = hashPortalVerificationCode(email, code);
-  if (!hashesMatch(providedHash, stored.codeHash)) {
+  if (!stored.codeHash || !hashesMatch(providedHash, stored.codeHash)) {
     const attempts = stored.attempts + 1;
     const lockedUntil = attempts >= MAX_ATTEMPTS ? now + LOCKOUT_MS : stored.lockedUntil;
     const next = {
@@ -262,7 +264,7 @@ function consumeDecision(
     }
     return {
       record: next,
-      result: { ok: false, status: 400, error: "Invalid code. Please try again." },
+      result: { ok: false, status: 400, error: VERIFY_FAILURE_ERROR },
     };
   }
 

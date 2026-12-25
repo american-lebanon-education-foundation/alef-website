@@ -5,6 +5,7 @@ import {
   LOCKOUT_MS,
   MAX_ATTEMPTS,
   MemoryPortalVerificationStore,
+  VERIFY_FAILURE_ERROR,
   consumeVerificationCode,
   evaluateSendCode,
   hashPortalVerificationCode,
@@ -35,7 +36,10 @@ test("consumes a valid code once and rejects reuse", async () => {
 
   const reused = await consumeVerificationCode(store, EMAIL, CODE, now + 2000);
   assert.equal(reused.ok, false);
-  if (!reused.ok) assert.equal(reused.status, 400);
+  if (!reused.ok) {
+    assert.equal(reused.status, 400);
+    assert.equal(reused.error, VERIFY_FAILURE_ERROR);
+  }
 });
 
 test("rejects expired codes on the server", async () => {
@@ -47,9 +51,20 @@ test("rejects expired codes on the server", async () => {
   assert.equal(expired.ok, false);
   if (!expired.ok) {
     assert.equal(expired.status, 400);
-    assert.match(expired.error, /expired/i);
+    assert.equal(expired.error, VERIFY_FAILURE_ERROR);
   }
-  assert.equal(await store.get(EMAIL), null);
+  const missing = await consumeVerificationCode(store, "missing@example.com", CODE, now + 1000);
+  assert.equal(missing.ok, false);
+  if (!missing.ok) {
+    assert.equal(missing.status, 400);
+    assert.equal(missing.error, VERIFY_FAILURE_ERROR);
+  }
+  const invalid = await consumeVerificationCode(store, EMAIL, "000000", now + 1000);
+  assert.equal(invalid.ok, false);
+  if (!invalid.ok) {
+    assert.equal(invalid.status, 400);
+    assert.equal(invalid.error, VERIFY_FAILURE_ERROR);
+  }
 });
 
 test("locks out after failed attempts without resetting the lockout window", async () => {
