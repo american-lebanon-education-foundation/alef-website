@@ -6,7 +6,7 @@ import {
 } from "./portalGrantToken";
 
 export type PortalIdentity =
-  | { kind: "user"; uid: string; email: string }
+  | { kind: "user"; uid: string; email: string; emailVerified: boolean }
   | { kind: "guest"; email: string };
 
 export type PortalSessionResult = {
@@ -57,7 +57,8 @@ export async function resolvePortalIdentity(input: {
       return { ok: false, status: 401, error: "Invalid authorization token." };
     }
     const email = normalizePortalEmail(decoded.email) ?? "";
-    return { ok: true, identity: { kind: "user", uid, email } };
+    const emailVerified = decoded.email_verified === true;
+    return { ok: true, identity: { kind: "user", uid, email, emailVerified } };
   }
 
   const body = readBodyRecord(input.body);
@@ -90,8 +91,16 @@ export async function createPortalSessionFromRequest(
 
   if (identity.kind === "user") {
     stripeCustomerId = await input.getUserStripeCustomerId(identity.uid);
-    if (!stripeCustomerId && identity.email) {
-      stripeCustomerId = await input.findStripeCustomerIdByEmail(identity.email);
+    if (!stripeCustomerId) {
+      if (identity.emailVerified !== true) {
+        return {
+          status: 403,
+          body: { error: "Email verification required." },
+        };
+      }
+      if (identity.email) {
+        stripeCustomerId = await input.findStripeCustomerIdByEmail(identity.email);
+      }
     }
   } else {
     stripeCustomerId = await input.findStripeCustomerIdByEmail(identity.email);

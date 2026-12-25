@@ -19,7 +19,14 @@ export async function POST(req: Request) {
       authorization: req.headers.get("authorization"),
       body,
       origin: req.headers.get("origin"),
-      verifyIdToken: (token) => adminAuth.verifyIdToken(token),
+      verifyIdToken: async (token) => {
+        const decoded = await adminAuth.verifyIdToken(token);
+        return {
+          uid: decoded.uid,
+          email: decoded.email,
+          email_verified: decoded.email_verified === true,
+        };
+      },
       grantSecret: portalGrantSecret(),
       getUserStripeCustomerId: async (uid) => {
         const userDoc = await db.collection("users").doc(uid).get();

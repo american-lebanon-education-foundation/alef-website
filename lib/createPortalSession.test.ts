@@ -135,6 +135,108 @@ test("rejects a malformed Authorization header before lookups", async () => {
   assert.equal(lookups.calls.portal, 0);
 });
 
+test("rejects unverified Firebase users without a stored customer before email lookup", async () => {
+  const calls = { user: 0, email: 0, portal: 0 };
+  const result = await createPortalSessionFromRequest({
+    authorization: "Bearer unverified-token",
+    body: { email: "donor@example.com", verified: true },
+    origin: "https://usalef.org",
+    verifyIdToken: async (): Promise<VerifiedIdToken> => ({
+      uid: "user_unverified",
+      email: "donor@example.com",
+      email_verified: false,
+    }),
+    grantSecret: SECRET,
+    getUserStripeCustomerId: async (uid) => {
+      calls.user += 1;
+      assert.equal(uid, "user_unverified");
+      return null;
+    },
+    findStripeCustomerIdByEmail: async () => {
+      calls.email += 1;
+      throw new Error("unverified users must not look up Stripe customers by email");
+    },
+    createPortalUrl: async () => {
+      calls.portal += 1;
+      return "https://billing.stripe.com/session";
+    },
+  });
+
+  assert.equal(result.status, 403);
+  assert.equal(calls.user, 1);
+  assert.equal(calls.email, 0);
+  assert.equal(calls.portal, 0);
+});
+
+test("lets a verified Firebase user without a stored customer resolve by email", async () => {
+  const seen: string[] = [];
+  const result = await createPortalSessionFromRequest({
+    authorization: "Bearer verified-token",
+    body: { email: "attacker@example.com", verified: true },
+    origin: "https://usalef.org",
+    verifyIdToken: async (): Promise<VerifiedIdToken> => ({
+      uid: "user_verified",
+      email: "Donor@Example.COM",
+      email_verified: true,
+    }),
+    grantSecret: SECRET,
+    getUserStripeCustomerId: async (uid) => {
+      seen.push(uid);
+      return null;
+    },
+    findStripeCustomerIdByEmail: async (email) => {
+      seen.push(email);
+      return "cus_from_email";
+    },
+    createPortalUrl: async (customerId, returnUrl) => {
+      seen.push(customerId, returnUrl);
+      return "https://billing.stripe.com/verified";
+    },
+  });
+
+  assert.equal(result.status, 200);
+  assert.deepEqual(result.body, { url: "https://billing.stripe.com/verified" });
+  assert.deepEqual(seen, [
+    "user_verified",
+    "donor@example.com",
+    "cus_from_email",
+    "https://usalef.org/profile",
+  ]);
+});
+
+test("lets an unverified Firebase user open a portal for their own stored customer", async () => {
+  const seen: string[] = [];
+  const result = await createPortalSessionFromRequest({
+    authorization: "Bearer unverified-token",
+    body: {},
+    origin: "https://usalef.org",
+    verifyIdToken: async (): Promise<VerifiedIdToken> => ({
+      uid: "user_unverified",
+      email: "donor@example.com",
+      email_verified: false,
+    }),
+    grantSecret: SECRET,
+    getUserStripeCustomerId: async (uid) => {
+      seen.push(uid);
+      return "cus_own";
+    },
+    findStripeCustomerIdByEmail: async () => {
+      throw new Error("stored customer should not fall back to email lookup");
+    },
+    createPortalUrl: async (customerId, returnUrl) => {
+      seen.push(customerId, returnUrl);
+      return "https://billing.stripe.com/own";
+    },
+  });
+
+  assert.equal(result.status, 200);
+  assert.deepEqual(seen, [
+    "user_unverified",
+    "cus_own",
+    "https://usalef.org/profile",
+  ]);
+});
+
 test("rejects invalid Firebase tokens and expired guest grants before lookups", async () => {
   const lookups = unusedLookups();
   const invalidToken = await createPortalSessionFromRequest({
