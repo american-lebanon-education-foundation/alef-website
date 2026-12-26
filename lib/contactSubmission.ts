@@ -13,6 +13,7 @@ export const CONTACT_SUCCESS_BODY = {
 
 export const CONTACT_GENERIC_ERROR = "Unable to submit the contact form. Please try again.";
 export const CONTACT_MIN_SUBMIT_MS = 3000;
+export const CONTACT_MAX_SUBMIT_MS = 86_400_000;
 export const CONTACT_MAX_NAME = 120;
 export const CONTACT_MAX_ORGANIZATION = 150;
 export const CONTACT_MAX_EMAIL = 254;
@@ -105,21 +106,14 @@ export function isBareUrlMessage(message: string): boolean {
   return trimmed === urls[0];
 }
 
-export function isSilentBotSubmission(body: Record<string, unknown>, now: number): boolean {
-  const honeypot = asTrimmedString(body.website) || asTrimmedString(body.companyWebsite);
+export function isSilentBotSubmission(body: Record<string, unknown>): boolean {
+  const honeypot = asTrimmedString(body.hpContactRef);
   if (honeypot) return true;
 
-  const rawLoadedAt = body.formLoadedAt;
-  const loadedAt =
-    typeof rawLoadedAt === "number"
-      ? rawLoadedAt
-      : typeof rawLoadedAt === "string" && rawLoadedAt.trim()
-        ? Number(rawLoadedAt)
-        : Number.NaN;
-
-  if (!Number.isFinite(loadedAt)) return true;
-  if (loadedAt > now) return true;
-  if (now - loadedAt < CONTACT_MIN_SUBMIT_MS) return true;
+  const elapsed = body.formElapsedMs;
+  if (typeof elapsed !== "number" || !Number.isFinite(elapsed)) return true;
+  if (elapsed < CONTACT_MIN_SUBMIT_MS) return true;
+  if (elapsed > CONTACT_MAX_SUBMIT_MS) return true;
   return false;
 }
 
@@ -198,7 +192,7 @@ export async function handleContactSubmission(
   const env = deps.env ?? process.env;
   const body = readBody(deps.body);
 
-  if (isSilentBotSubmission(body, now)) {
+  if (isSilentBotSubmission(body)) {
     return { status: 200, body: { ...CONTACT_SUCCESS_BODY } };
   }
 

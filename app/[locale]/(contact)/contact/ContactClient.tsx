@@ -10,6 +10,13 @@ import { LEAD_FORM, trackGenerateLead } from '@/lib/analytics';
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
 const TURNSTILE_SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
+function contactNowMs(): number {
+    if (typeof performance !== "undefined" && typeof performance.now === "function") {
+        return performance.now();
+    }
+    return Date.now();
+}
+
 type TurnstileApi = {
     render: (element: HTMLElement, options: Record<string, unknown>) => string;
     reset: (widgetId?: string) => void;
@@ -32,12 +39,12 @@ export default function ContactPage() {
         organization: '',
         subject: '',
         message: '',
-        website: ''
+        hpContactRef: ''
     });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
-    const [formLoadedAt, setFormLoadedAt] = useState(() => Date.now());
     const [turnstileToken, setTurnstileToken] = useState("");
+    const mountedAtRef = useRef(contactNowMs());
     const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
     const turnstileWidgetIdRef = useRef<string | null>(null);
 
@@ -49,7 +56,7 @@ export default function ContactPage() {
     };
 
     useEffect(() => {
-        setFormLoadedAt(Date.now());
+        mountedAtRef.current = contactNowMs();
     }, []);
 
     useEffect(() => {
@@ -115,7 +122,7 @@ export default function ContactPage() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     ...formData,
-                    formLoadedAt,
+                    formElapsedMs: Math.round(contactNowMs() - mountedAtRef.current),
                     ...(TURNSTILE_SITE_KEY ? { turnstileToken } : {}),
                 }),
             });
@@ -137,8 +144,8 @@ export default function ContactPage() {
                 subject: formData.subject
             });
             trackGenerateLead(LEAD_FORM.contact);
-            setFormData({ name: '', email: '', organization: '', subject: '', message: '', website: '' });
-            setFormLoadedAt(Date.now());
+            setFormData({ name: '', email: '', organization: '', subject: '', message: '', hpContactRef: '' });
+            mountedAtRef.current = contactNowMs();
             resetTurnstile();
             setTimeout(() => setIsSubmitted(false), 3000);
 
@@ -198,17 +205,17 @@ export default function ContactPage() {
                                 </div>
 
                                 <form onSubmit={handleSubmit} className="space-y-12">
-                                    <div className="sr-only" aria-hidden="true">
-                                        <label htmlFor="website">Website</label>
+                                    <div className="sr-only pointer-events-none" aria-hidden="true">
                                         <input
                                             type="text"
-                                            name="website"
-                                            id="website"
-                                            value={formData.website}
+                                            name="hpContactRef"
+                                            id="hpContactRef"
+                                            value={formData.hpContactRef}
                                             onChange={handleChange}
                                             tabIndex={-1}
-                                            autoComplete="off"
-                                            placeholder="Company website"
+                                            autoComplete="new-password"
+                                            aria-hidden="true"
+                                            aria-label="Leave blank"
                                         />
                                     </div>
 

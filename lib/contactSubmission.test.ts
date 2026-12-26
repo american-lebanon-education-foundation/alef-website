@@ -9,7 +9,7 @@ import {
 } from "./contactSubmission";
 
 const NOW = 1_700_000_010_000;
-const LOADED_AT = NOW - 5000;
+const VALID_ELAPSED_MS = 5000;
 
 function headers(ip = "203.0.113.10"): Headers {
   return new Headers({ "x-forwarded-for": `${ip}, 10.0.0.1` });
@@ -22,8 +22,8 @@ function validBody(overrides: Record<string, unknown> = {}): Record<string, unkn
     organization: "Analytical Engine Society",
     subject: "general",
     message: "I would like to learn more about ALEF programs.",
-    website: "",
-    formLoadedAt: LOADED_AT,
+    hpContactRef: "",
+    formElapsedMs: VALID_ELAPSED_MS,
     ...overrides,
   };
 }
@@ -54,16 +54,16 @@ async function submit(options: {
 
 test("honeypot filled returns silent HTTP 200 and sends no notification", async () => {
   const { result, sent } = await submit({
-    body: validBody({ website: "https://spam.example" }),
+    body: validBody({ hpContactRef: "https://spam.example" }),
   });
   assert.equal(result.status, 200);
   assert.deepEqual(result.body, CONTACT_SUCCESS_BODY);
   assert.equal(sent.length, 0);
 });
 
-test("missing formLoadedAt returns silent HTTP 200 and sends no notification", async () => {
+test("missing formElapsedMs returns silent HTTP 200 and sends no notification", async () => {
   const body = validBody();
-  delete body.formLoadedAt;
+  delete body.formElapsedMs;
   const { result, sent } = await submit({ body });
   assert.equal(result.status, 200);
   assert.deepEqual(result.body, CONTACT_SUCCESS_BODY);
@@ -72,7 +72,24 @@ test("missing formLoadedAt returns silent HTTP 200 and sends no notification", a
 
 test("submission under 3 seconds returns silent HTTP 200 and sends no notification", async () => {
   const { result, sent } = await submit({
-    body: validBody({ formLoadedAt: NOW - 1000 }),
+    body: validBody({ formElapsedMs: 2999 }),
+  });
+  assert.equal(result.status, 200);
+  assert.equal(sent.length, 0);
+});
+
+test("valid formElapsedMs of at least 3 seconds is accepted", async () => {
+  const { result, sent } = await submit({
+    body: validBody({ formElapsedMs: 3000 }),
+    ip: "203.0.113.30",
+  });
+  assert.equal(result.status, 200);
+  assert.equal(sent.length, 1);
+});
+
+test("formElapsedMs over 24 hours returns silent HTTP 200 and sends no notification", async () => {
+  const { result, sent } = await submit({
+    body: validBody({ formElapsedMs: 86_400_001 }),
   });
   assert.equal(result.status, 200);
   assert.equal(sent.length, 0);
@@ -139,7 +156,7 @@ test("sixth request in 15 minutes returns HTTP 429 and sends nothing", async () 
       store,
       ip,
       now: NOW + i * 1000,
-      body: validBody({ formLoadedAt: NOW + i * 1000 - 5000 }),
+      body: validBody({ formElapsedMs: 5000 }),
     });
     assert.equal(allowed.result.status, 200);
     assert.equal(allowed.sent.length, 1);
@@ -149,7 +166,7 @@ test("sixth request in 15 minutes returns HTTP 429 and sends nothing", async () 
     store,
     ip,
     now: NOW + 6000,
-    body: validBody({ formLoadedAt: NOW + 1000 }),
+    body: validBody({ formElapsedMs: 5000 }),
   });
   assert.equal(blocked.result.status, 429);
   assert.equal(blocked.sent.length, 0);
