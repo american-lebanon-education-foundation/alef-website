@@ -1,11 +1,26 @@
 "use client";
 
-import React, { useState, FormEvent } from 'react';
+import React, { useEffect, useRef, useState, FormEvent } from 'react';
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
 import { Send, CalendarDays } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { sendGAEvent } from '@next/third-parties/google';
 import { LEAD_FORM, trackGenerateLead } from '@/lib/analytics';
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+const TURNSTILE_SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+type TurnstileApi = {
+    render: (element: HTMLElement, options: Record<string, unknown>) => string;
+    reset: (widgetId?: string) => void;
+    remove: (widgetId?: string) => void;
+};
+
+declare global {
+    interface Window {
+        turnstile?: TurnstileApi;
+    }
+}
 
 export default function ContactPage() {
     const t = useTranslations('ContactPage');
@@ -16,10 +31,68 @@ export default function ContactPage() {
         email: '',
         organization: '',
         subject: '',
-        message: ''
+        message: '',
+        website: ''
     });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [formLoadedAt, setFormLoadedAt] = useState(() => Date.now());
+    const [turnstileToken, setTurnstileToken] = useState("");
+    const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+    const turnstileWidgetIdRef = useRef<string | null>(null);
+
+    const resetTurnstile = () => {
+        if (turnstileWidgetIdRef.current && window.turnstile) {
+            window.turnstile.reset(turnstileWidgetIdRef.current);
+        }
+        setTurnstileToken("");
+    };
+
+    useEffect(() => {
+        setFormLoadedAt(Date.now());
+    }, []);
+
+    useEffect(() => {
+        if (!TURNSTILE_SITE_KEY) return;
+
+        let cancelled = false;
+
+        const renderWidget = () => {
+            if (cancelled || !turnstileContainerRef.current || !window.turnstile) return;
+            if (turnstileWidgetIdRef.current) {
+                window.turnstile.remove(turnstileWidgetIdRef.current);
+                turnstileWidgetIdRef.current = null;
+            }
+            turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+                sitekey: TURNSTILE_SITE_KEY,
+                callback: (token: string) => setTurnstileToken(token),
+                "expired-callback": () => setTurnstileToken(""),
+                "error-callback": () => setTurnstileToken(""),
+            });
+        };
+
+        const existing = document.querySelector(`script[src="${TURNSTILE_SCRIPT_SRC}"]`);
+        if (window.turnstile) {
+            renderWidget();
+        } else if (existing) {
+            existing.addEventListener("load", renderWidget);
+        } else {
+            const script = document.createElement("script");
+            script.src = TURNSTILE_SCRIPT_SRC;
+            script.async = true;
+            script.defer = true;
+            script.addEventListener("load", renderWidget);
+            document.body.appendChild(script);
+        }
+
+        return () => {
+            cancelled = true;
+            if (turnstileWidgetIdRef.current && window.turnstile) {
+                window.turnstile.remove(turnstileWidgetIdRef.current);
+                turnstileWidgetIdRef.current = null;
+            }
+        };
+    }, []);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
         setFormData(prev => ({
@@ -30,20 +103,29 @@ export default function ContactPage() {
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
+        if (TURNSTILE_SITE_KEY && !turnstileToken) {
+            alert("Please complete the verification challenge.");
+            return;
+        }
         setIsSubmitting(true);
 
         try {
             const response = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({
+                    ...formData,
+                    formLoadedAt,
+                    ...(TURNSTILE_SITE_KEY ? { turnstileToken } : {}),
+                }),
             });
 
             const data = await response.json();
 
             if (!response.ok) {
-                alert(`Error: ${data.error}`);
                 setIsSubmitting(false);
+                resetTurnstile();
+                alert(`Error: ${data.error}`);
                 return;
             }
 
@@ -55,12 +137,15 @@ export default function ContactPage() {
                 subject: formData.subject
             });
             trackGenerateLead(LEAD_FORM.contact);
-            setFormData({ name: '', email: '', organization: '', subject: '', message: '' });
+            setFormData({ name: '', email: '', organization: '', subject: '', message: '', website: '' });
+            setFormLoadedAt(Date.now());
+            resetTurnstile();
             setTimeout(() => setIsSubmitted(false), 3000);
 
         } catch (error) {
             console.error(error);
             setIsSubmitting(false);
+            resetTurnstile();
             alert("Something went wrong.");
         }
     };
@@ -113,6 +198,20 @@ export default function ContactPage() {
                                 </div>
 
                                 <form onSubmit={handleSubmit} className="space-y-12">
+                                    <div className="sr-only" aria-hidden="true">
+                                        <label htmlFor="website">Website</label>
+                                        <input
+                                            type="text"
+                                            name="website"
+                                            id="website"
+                                            value={formData.website}
+                                            onChange={handleChange}
+                                            tabIndex={-1}
+                                            autoComplete="off"
+                                            placeholder="Company website"
+                                        />
+                                    </div>
+
                                     {/* Name & Email Row */}
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                                         <div className="group relative">
@@ -222,6 +321,12 @@ export default function ContactPage() {
                                             {t('form.messageLabel')}
                                         </label>
                                     </div>
+
+                                    {TURNSTILE_SITE_KEY ? (
+                                        <div className="flex justify-center">
+                                            <div ref={turnstileContainerRef} />
+                                        </div>
+                                    ) : null}
 
                                     {/* Submit Button */}
                                     <div className="pt-4 flex justify-center">
