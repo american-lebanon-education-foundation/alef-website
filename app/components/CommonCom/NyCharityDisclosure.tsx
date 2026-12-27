@@ -13,7 +13,7 @@ export default function NyCharityDisclosure() {
             aria-label={t("ariaLabel")}
             className="max-w-3xl mx-auto w-full rounded-xl border border-foreground/10 bg-foreground/5 px-5 py-4 text-center sm:text-left"
         >
-            <p className="font-oswald text-sm leading-relaxed text-foreground/80">
+            <p className="font-oswald text-sm font-bold leading-relaxed text-foreground/80">
                 {t.rich("text", {
                     address: (chunks) => (
                         <span dir="ltr" className="inline-block">
@@ -31,7 +31,7 @@ export default function NyCharityDisclosure() {
                             target="_blank"
                             rel="noopener noreferrer"
                             dir="ltr"
-                            className="underline underline-offset-2 text-foreground hover:text-red"
+                            className="font-bold underline underline-offset-2 text-foreground hover:text-red"
                         >
                             {chunks}
                         </a>
