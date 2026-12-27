@@ -115,7 +115,7 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dir}>
       <head>
         {/* Critical resource hints must be first */}
-        <link rel="preload" as="image" href="/home/hero-poster.webp" type="image/webp" fetchPriority="high" />
+        <link rel="preload" as="image" href="/home/hero-poster-v2.webp" type="image/webp" fetchPriority="high" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
