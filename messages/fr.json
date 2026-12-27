@@ -1082,7 +1082,8 @@
     "toggles": {
       "oneTime": "Une Fois",
       "monthly": "Mensuel",
-      "sponsor": "Sponsor"
+      "sponsor": "Sponsor",
+      "monthlyCue": "Les dons mensuels offrent à ALEF un soutien régulier tout au long de l'année."
     },
     "tiers": {
       "sponsor": {
@@ -1147,6 +1148,10 @@
       "status": "Organisme sans but lucratif enregistré 501(c)(3)",
       "einLabel": "Numéro d'identification fiscale (EIN)",
       "deductible": "Dons déductibles de l'impôt dans toute la mesure permise par la loi américaine"
+    },
+    "nyDisclosure": {
+      "ariaLabel": "Avis de sollicitation caritative de l'État de New York",
+      "text": "Une description des programmes d'ALEF et une copie de son dernier rapport financier annuel sont disponibles sur demande auprès d'ALEF, <address>445 Park Avenue, New York, NY 10022</address>, ou auprès du Bureau des organismes de bienfaisance du procureur général de l'État de New York à <link>www.charitiesnys.com</link> ou au <phone>(212) 416-8686</phone>."
     },
     "footer": {
       "taxInfo": "* ALEF est une organisation à but non lucratif enregistrée 501(c)(3). Tous les dons sont déductibles d'impôt."
