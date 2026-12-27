@@ -1,7 +1,8 @@
 // Events for the Google Analytics tag loaded by GoogleAnalytics in the locale layout.
-// begin_checkout is the start of checkout: the donate page payment button, or an
-// external Zeffy donation link. The command waits on dataLayer until gtag exists,
-// and it uses a beacon so the hit can leave before the next page opens.
+// donate_click is the donate page payment button. begin_checkout is the start of
+// checkout: that same donate page payment, or an external Zeffy donation link.
+// begin_checkout waits on dataLayer until gtag exists, and it uses a beacon so the
+// hit can leave before the next page opens.
 
 export const GA_CURRENCY = "USD" as const;
 export const GA_TRANSPORT_BEACON = "beacon" as const;
@@ -22,12 +23,24 @@ export type CheckoutItem = {
   quantity: number;
 };
 
+export type DonationAnalyticsFrequency = "one-time" | "monthly" | "sponsor";
+
 export type BeginCheckoutParams = {
   currency: typeof GA_CURRENCY;
   source_page: string;
   transport_type: typeof GA_TRANSPORT_BEACON;
   value?: number;
   items?: CheckoutItem[];
+  frequency?: DonationAnalyticsFrequency;
+  donation_type?: DonationAnalyticsFrequency;
+};
+
+export type DonateClickParams = {
+  currency: typeof GA_CURRENCY;
+  source_page: string;
+  value?: number;
+  frequency?: DonationAnalyticsFrequency;
+  donation_type?: DonationAnalyticsFrequency;
 };
 
 export type GenerateLeadParams = {
@@ -35,11 +48,11 @@ export type GenerateLeadParams = {
   source_page: string;
 };
 
-export type AnalyticsParams = BeginCheckoutParams | GenerateLeadParams;
+export type AnalyticsParams = BeginCheckoutParams | GenerateLeadParams | DonateClickParams;
 
 export type GtagCommand = (
   command: "event",
-  eventName: "begin_checkout" | "generate_lead",
+  eventName: "begin_checkout" | "generate_lead" | "donate_click",
   params: AnalyticsParams,
 ) => void;
 
@@ -65,22 +78,57 @@ export function knownAmount(value: number | undefined): number | undefined {
   return value;
 }
 
+export function knownDonationFrequency(
+  value: string | undefined,
+): DonationAnalyticsFrequency | undefined {
+  if (value === "one-time" || value === "monthly" || value === "sponsor") return value;
+  return undefined;
+}
+
 export function buildBeginCheckoutParams(input: {
   sourcePage: string;
   value?: number;
   items?: CheckoutItem[];
+  frequency?: string;
+  donationType?: string;
 }): BeginCheckoutParams {
   const sourcePage = input.sourcePage.trim() || "unknown";
   const value = knownAmount(input.value);
+  const frequency = knownDonationFrequency(input.frequency ?? input.donationType);
   const params: BeginCheckoutParams = {
     currency: GA_CURRENCY,
     source_page: sourcePage,
     transport_type: GA_TRANSPORT_BEACON,
   };
+  if (frequency) {
+    params.frequency = frequency;
+    params.donation_type = frequency;
+  }
   if (value === undefined) return params;
   params.value = value;
   if (input.items && input.items.length > 0) {
     params.items = input.items;
+  }
+  return params;
+}
+
+export function buildDonateClickParams(input: {
+  sourcePage: string;
+  value?: number;
+  frequency?: string;
+  donationType?: string;
+}): DonateClickParams {
+  const sourcePage = input.sourcePage.trim() || "unknown";
+  const value = knownAmount(input.value);
+  const frequency = knownDonationFrequency(input.frequency ?? input.donationType);
+  const params: DonateClickParams = {
+    currency: GA_CURRENCY,
+    source_page: sourcePage,
+  };
+  if (value !== undefined) params.value = value;
+  if (frequency) {
+    params.frequency = frequency;
+    params.donation_type = frequency;
   }
   return params;
 }
@@ -139,8 +187,8 @@ export function pushBeginCheckoutCommand(scope: AnalyticsScope, params: BeginChe
 }
 
 export function sendAnalyticsEvent(
-  eventName: "generate_lead",
-  params: GenerateLeadParams,
+  eventName: "generate_lead" | "donate_click",
+  params: GenerateLeadParams | DonateClickParams,
   gtag: GtagCommand | null,
 ): boolean {
   if (!gtag) return false;
@@ -152,13 +200,39 @@ export function sendAnalyticsEvent(
   }
 }
 
-export function trackCheckoutStart(input: { value: number; items?: CheckoutItem[] }): void {
+export function trackDonateClick(input: {
+  value?: number;
+  frequency?: string;
+  donationType?: string;
+}): void {
+  const scope = browserScope();
+  if (!scope) return;
+  const params = buildDonateClickParams({
+    sourcePage: currentSourcePage(),
+    value: input.value,
+    frequency: input.frequency,
+    donationType: input.donationType,
+  });
+  const gtag = readGtag(scope);
+  if (sendAnalyticsEvent("donate_click", params, gtag)) return;
+  const layer = scope.dataLayer ?? (scope.dataLayer = []);
+  layer.push(["event", "donate_click", params]);
+}
+
+export function trackCheckoutStart(input: {
+  value: number;
+  items?: CheckoutItem[];
+  frequency?: string;
+  donationType?: string;
+}): void {
   const scope = browserScope();
   if (!scope) return;
   const params = buildBeginCheckoutParams({
     sourcePage: currentSourcePage(),
     value: input.value,
     items: input.items,
+    frequency: input.frequency,
+    donationType: input.donationType,
   });
   if (sendOrQueueBeginCheckout(scope, params, pendingBeginCheckout) === "queued") {
     ensureFlushTimer();

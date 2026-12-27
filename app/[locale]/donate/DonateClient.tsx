@@ -1,17 +1,16 @@
 "use client";
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "@/lib/firebase";
 import { useRouter } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
 import { CreditCard, Loader2, Mail, ChevronRight, ShieldCheck, ArrowLeft, Heart, SearchX } from "lucide-react";
 import { sendGAEvent } from '@next/third-parties/google';
-import { trackCheckoutStart, whenBeginCheckoutSettled } from "@/lib/analytics";
+import { trackCheckoutStart, trackDonateClick, whenBeginCheckoutSettled } from "@/lib/analytics";
 import DonateTrustBlock from "@/app/components/CommonCom/DonateTrustBlock";
 import NyCharityDisclosure from "@/app/components/CommonCom/NyCharityDisclosure";
 import {
-    DONATION_FREQUENCIES,
     getInitialDonationFrequency,
     parseDonationFrequency,
     type DonationFrequency,
@@ -26,6 +25,7 @@ export default function DonatePage() {
     const [isLoading, setIsLoading] = useState(false);
     const [user] = useAuthState(auth);
     const router = useRouter();
+    const checkoutLock = useRef(false);
 
     // Portal state: multi-step verification
     const [portalEmail, setPortalEmail] = useState('');
@@ -48,10 +48,19 @@ export default function DonatePage() {
     };
 
     const processPayment = async (amount: number) => {
+        if (checkoutLock.current) return;
+        checkoutLock.current = true;
         setIsLoading(true);
 
+        trackDonateClick({
+            value: amount,
+            frequency: donationType,
+            donationType,
+        });
         trackCheckoutStart({
             value: amount,
+            frequency: donationType,
+            donationType,
             items: [{
                 item_id: `donation_${donationType}`,
                 item_name: `Donation - ${donationType}`,
@@ -80,6 +89,7 @@ export default function DonatePage() {
 
             if (error) {
                 alert(t('alerts.paymentError') + error);
+                checkoutLock.current = false;
                 setIsLoading(false);
                 return;
             }
@@ -87,11 +97,15 @@ export default function DonatePage() {
             if (url) {
                 await whenBeginCheckoutSettled();
                 window.location.href = url;
+            } else {
+                checkoutLock.current = false;
+                setIsLoading(false);
             }
 
         } catch (error) {
             console.error("Network error:", error);
             alert(t('alerts.connectError'));
+            checkoutLock.current = false;
             setIsLoading(false);
         }
     };
@@ -272,44 +286,56 @@ export default function DonatePage() {
                     </p>
                 </div>
 
-                {/* Donation Type Toggle: equal width grid that fits a 375 pixel phone. The active color sits on the button itself, so it is correct in left to right and right to left pages. */}
-                <div className="flex justify-center">
-                    <div
-                        role="radiogroup"
-                        aria-label={t('header.tag')}
-                        className="grid grid-cols-3 w-full max-w-[450px] bg-foreground/5 p-1 rounded-full border border-foreground/10"
-                    >
-                        {DONATION_FREQUENCIES.map((option) => (
+                {/* One-Time and Monthly sit side by side. Sponsor stays available as a quieter third choice. */}
+                <div
+                    role="radiogroup"
+                    aria-label={t('header.tag')}
+                    className="flex flex-col items-center gap-3"
+                >
+                    <div className="grid grid-cols-2 w-full max-w-md bg-foreground/5 p-1 rounded-full border border-foreground/10">
+                        {(["one-time", "monthly"] as const).map((option) => (
                             <button
                                 key={option}
                                 type="button"
                                 role="radio"
                                 aria-checked={donationType === option}
                                 onClick={() => { setDonationType(option); sendGAEvent('event', 'select_donation_type', { type: option }); }}
-                                className={`min-w-0 px-1 py-3 rounded-full text-center font-oswald text-xs md:text-sm tracking-wider sm:tracking-widest uppercase cursor-pointer transition-colors duration-300 ${donationType === option ? 'bg-red text-white shadow-lg' : 'text-foreground/70 hover:text-foreground'}`}
+                                className={`min-h-12 min-w-0 px-3 py-3 rounded-full text-center font-oswald text-sm md:text-base tracking-wider sm:tracking-widest uppercase cursor-pointer transition-colors duration-300 ${donationType === option ? 'bg-red text-white shadow-lg' : 'text-foreground/70 hover:text-foreground'}`}
                             >
                                 {toggleLabels[option]}
                             </button>
                         ))}
                     </div>
+                    <p className="font-oswald text-sm text-foreground/60 text-center max-w-md leading-relaxed">
+                        {t('toggles.monthlyCue')}
+                    </p>
+                    <button
+                        type="button"
+                        role="radio"
+                        aria-checked={donationType === "sponsor"}
+                        onClick={() => { setDonationType("sponsor"); sendGAEvent('event', 'select_donation_type', { type: "sponsor" }); }}
+                        className={`font-oswald text-xs tracking-widest uppercase cursor-pointer transition-colors ${donationType === "sponsor" ? "text-red" : "text-foreground/50 hover:text-foreground"}`}
+                    >
+                        {toggleLabels.sponsor}
+                    </button>
                 </div>
 
                 {/* Trust block: 501(c)(3) status, EIN, address, and tax deductibility next to the donation buttons */}
                 <DonateTrustBlock />
 
                 {/* Donation Options */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                     {tiers.map((tier, idx) => (
-                        <div key={idx} className="group relative p-6 lg:p-8 border border-foreground/10 bg-foreground/5 hover:bg-blue hover:border-red/50 transition-all duration-500 rounded-xl overflow-hidden cursor-pointer">
-                            <div className="relative z-10 flex flex-col items-center text-center gap-4">
-                                <span className="font-oswald text-xs tracking-widest text-foreground/50 group-hover:text-white/60 uppercase">{tier.label}</span>
-                                <span className="font-bebas text-6xl text-foreground group-hover:text-white transition-colors duration-300">
-                                    ${tier.amount.toLocaleString()}{donationType === 'monthly' && <span className="text-2xl text-foreground/50 group-hover:text-white/60">/mo</span>}
+                        <div key={idx} className="group relative p-4 sm:p-6 lg:p-8 border border-foreground/10 bg-foreground/5 hover:bg-blue hover:border-red/50 transition-all duration-500 rounded-xl overflow-hidden cursor-pointer">
+                            <div className="relative z-10 flex flex-col items-center text-center gap-3 sm:gap-4">
+                                <span className="font-oswald text-[10px] sm:text-xs tracking-widest text-foreground/50 group-hover:text-white/60 uppercase">{tier.label}</span>
+                                <span className="font-bebas text-4xl sm:text-5xl lg:text-6xl text-foreground group-hover:text-white transition-colors duration-300">
+                                    ${tier.amount.toLocaleString()}{donationType === 'monthly' && <span className="text-lg sm:text-2xl text-foreground/50 group-hover:text-white/60">/mo</span>}
                                 </span>
-                                <p className="font-oswald text-sm text-foreground/60 group-hover:text-white/70 leading-relaxed min-h-[40px]">
+                                <p className="font-oswald text-xs sm:text-sm text-foreground/60 group-hover:text-white/70 leading-relaxed min-h-[40px]">
                                     {tier.desc}
                                 </p>
-                                <div className="pt-6 w-full">
+                                <div className="pt-3 sm:pt-6 w-full">
                                     {/* UPDATED BUTTON: Calls processPayment with the tier amount */}
                                     <button
                                         onClick={() => processPayment(tier.amount)}
@@ -364,7 +390,7 @@ export default function DonatePage() {
                     </div>
                 </div>
 
-                {/* New York Executive Law Section 174-b disclosure (hidden until approved, see lib/donateConfig.ts) */}
+                {/* New York Executive Law Section 174-b disclosure, shown in every locale */}
                 <NyCharityDisclosure />
 
                 {/* Manage Subscription Section (for guest/unauthenticated users) */}

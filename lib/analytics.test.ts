@@ -12,7 +12,10 @@ import {
   readGtag,
   sendAnalyticsEvent,
   sendOrQueueBeginCheckout,
+  buildDonateClickParams,
+  knownDonationFrequency,
   trackCheckoutStart,
+  trackDonateClick,
   trackGenerateLead,
   trackZeffyCheckout,
   type AnalyticsScope,
@@ -209,6 +212,80 @@ test("checkout start sends value, currency, and a beacon when gtag exists", () =
     assert.equal(calls[0].params.transport_type, "beacon");
     assert.equal(calls[0].params.source_page, "/ar/donate");
     assert.deepEqual(calls[0].params.items, items);
+  });
+});
+
+test("known donation frequencies are the three donate page options", () => {
+  assert.equal(knownDonationFrequency("one-time"), "one-time");
+  assert.equal(knownDonationFrequency("monthly"), "monthly");
+  assert.equal(knownDonationFrequency("sponsor"), "sponsor");
+  assert.equal(knownDonationFrequency("weekly"), undefined);
+  assert.equal(knownDonationFrequency(undefined), undefined);
+});
+
+test("begin_checkout includes frequency and donation_type when checkout starts", () => {
+  const params = buildBeginCheckoutParams({
+    sourcePage: "/donate",
+    value: 250,
+    frequency: "monthly",
+    donationType: "monthly",
+  });
+  assert.equal(params.currency, "USD");
+  assert.equal(params.value, 250);
+  assert.equal(params.frequency, "monthly");
+  assert.equal(params.donation_type, "monthly");
+});
+
+test("donate_click includes value, USD, frequency, and donation_type", () => {
+  const params = buildDonateClickParams({
+    sourcePage: "/es/donate",
+    value: 100,
+    frequency: "one-time",
+    donationType: "one-time",
+  });
+  assert.equal(params.currency, "USD");
+  assert.equal(params.value, 100);
+  assert.equal(params.frequency, "one-time");
+  assert.equal(params.donation_type, "one-time");
+  assert.equal(params.source_page, "/es/donate");
+});
+
+test("a donate page checkout sends donate_click once and begin_checkout once", () => {
+  withBrowser({ pathname: "/donate" }, (calls) => {
+    trackDonateClick({ value: 500, frequency: "monthly", donationType: "monthly" });
+    trackCheckoutStart({
+      value: 500,
+      frequency: "monthly",
+      donationType: "monthly",
+      items: [{ item_id: "donation_monthly", item_name: "Donation - monthly", price: 500, quantity: 1 }],
+    });
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0].eventName, "donate_click");
+    assert.equal(calls[0].params.value, 500);
+    assert.equal(calls[0].params.currency, "USD");
+    assert.equal(calls[0].params.frequency, "monthly");
+    assert.equal(calls[0].params.donation_type, "monthly");
+    assert.equal(calls[1].eventName, "begin_checkout");
+    assert.equal(calls[1].params.value, 500);
+    assert.equal(calls[1].params.currency, "USD");
+    assert.equal(calls[1].params.frequency, "monthly");
+    assert.equal(calls[1].params.donation_type, "monthly");
+    assert.equal(calls.filter((call) => call.eventName === "donate_click").length, 1);
+    assert.equal(calls.filter((call) => call.eventName === "begin_checkout").length, 1);
+  });
+});
+
+test("donate_click falls back to dataLayer when gtag is missing", () => {
+  withBrowser({ pathname: "/fr/donate", gtag: null }, () => {
+    trackDonateClick({ value: 1000, frequency: "one-time", donationType: "one-time" });
+    const layer = (global.window as { dataLayer?: unknown[] }).dataLayer ?? [];
+    assert.equal(layer.length, 1);
+    const command = layer[0] as ArrayLike<unknown>;
+    assert.equal(command[0], "event");
+    assert.equal(command[1], "donate_click");
+    assert.equal((command[2] as { value: number }).value, 1000);
+    assert.equal((command[2] as { currency: string }).currency, "USD");
+    assert.equal((command[2] as { frequency: string }).frequency, "one-time");
   });
 });
 

@@ -171,10 +171,10 @@ export default function Hero() {
                             controls
                             autoPlay
                             playsInline
-                            poster="/home/hero-detailed-poster-v2.webp"
+                            poster="/home/hero-detailed-poster.webp"
                             onLoadedData={() => setIsModalVideoLoaded(true)}
                         >
-                            <source src="/home/hero-detailed-video-v2.mp4" type="video/mp4" />
+                            <source src="/home/hero-detailed-video.mp4" type="video/mp4" />
                             Your browser does not support the video tag.
                         </video>
                     </div>

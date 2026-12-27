@@ -5,6 +5,10 @@
 
 export const ORG_EIN = "41-3957218";
 export const ORG_ADDRESS = "445 Park Avenue, New York, NY 10022";
+export const NY_CHARITIES_BUREAU_URL = "https://www.charitiesnys.com";
+export const NY_CHARITIES_BUREAU_PHONE = "(212) 416-8686";
+export const NY_174B_DISCLOSURE_EN =
+    "A description of ALEF's programs and a copy of its latest annual financial report are available on request from ALEF, 445 Park Avenue, New York, NY 10022, or from the New York State Attorney General's Charities Bureau at www.charitiesnys.com or (212) 416-8686.";
 
 export type DonationFrequency = "one-time" | "monthly" | "sponsor";
 
@@ -24,14 +28,14 @@ export function getInitialDonationFrequency(): DonationFrequency {
     return MONTHLY_DEFAULT_ENABLED ? "monthly" : "one-time";
 }
 
-// NEW YORK EXECUTIVE LAW SECTION 174-B DISCLOSURE.
-// Wording comes from Document 03, Part C of the 2027 compliance pack (Attorney General
-// guidance, August 2019). It stays hidden until counsel has supplied the items below and
-// Ziad has approved. Counsel must supply:
+// Longer New York Executive Law Section 174-B draft used by buildNy174bDisclosure.
+// The public /donate notice is the shorter Attorney General sentence in
+// DonatePage.nyDisclosure, shown in every locale. This longer draft stays unused
+// until counsel has supplied the items below:
 //   1. NY_174B_PROGRAM_DESCRIPTION: a short, accurate description of ALEF's programs.
 //   2. NY_174B_FIRST_REPORT_DATE: only if ALEF has not yet filed an annual financial report.
 //   3. NY_174B_FUND_RAISER_NAME: only if a professional fund raiser is used.
-// The disclosure shows only when the switch is true and the program description is filled in.
+// The longer draft shows only when the switch is true and the program description is filled in.
 export const NY_174B_DISCLOSURE_ENABLED = false;
 export const NY_174B_PROGRAM_DESCRIPTION = "";
 export const NY_174B_FIRST_REPORT_DATE = "";

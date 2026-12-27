@@ -1082,7 +1082,8 @@
     "toggles": {
       "oneTime": "One-Time",
       "monthly": "Monthly",
-      "sponsor": "Sponsor"
+      "sponsor": "Sponsor",
+      "monthlyCue": "Monthly gifts give ALEF steady support throughout the year."
     },
     "tiers": {
       "sponsor": {
@@ -1147,6 +1148,10 @@
       "status": "Registered 501(c)(3) nonprofit",
       "einLabel": "EIN",
       "deductible": "Donations are tax-deductible to the fullest extent permitted by U.S. law"
+    },
+    "nyDisclosure": {
+      "ariaLabel": "New York charitable solicitation disclosure",
+      "text": "A description of ALEF's programs and a copy of its latest annual financial report are available on request from ALEF, 445 Park Avenue, New York, NY 10022, or from the New York State Attorney General's Charities Bureau at <link>www.charitiesnys.com</link> or (212) 416-8686."
     },
     "footer": {
       "taxInfo": "* ALEF is a registered 501(c)(3) non-profit organization (Tax ID: 41-3957218). All donations are tax-deductible to the full extent of the law."
