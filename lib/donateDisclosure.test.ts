@@ -25,7 +25,13 @@ function loadDonateMessages(locale: (typeof LOCALES)[number]) {
 }
 
 function visibleDisclosure(text: string): string {
-  return text.replaceAll("<link>", "").replaceAll("</link>", "");
+  return text
+    .replaceAll("<link>", "")
+    .replaceAll("</link>", "")
+    .replaceAll("<address>", "")
+    .replaceAll("</address>", "")
+    .replaceAll("<phone>", "")
+    .replaceAll("</phone>", "");
 }
 
 test("English NY 174-b disclosure matches the required Attorney General sentence", () => {

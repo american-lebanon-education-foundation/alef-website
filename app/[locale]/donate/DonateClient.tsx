@@ -314,7 +314,7 @@ export default function DonatePage() {
                         role="radio"
                         aria-checked={donationType === "sponsor"}
                         onClick={() => { setDonationType("sponsor"); sendGAEvent('event', 'select_donation_type', { type: "sponsor" }); }}
-                        className={`font-oswald text-xs tracking-widest uppercase cursor-pointer transition-colors ${donationType === "sponsor" ? "text-red" : "text-foreground/50 hover:text-foreground"}`}
+                        className={`min-h-10 px-3 font-oswald text-xs tracking-widest uppercase cursor-pointer transition-colors ${donationType === "sponsor" ? "text-red" : "text-foreground/70 hover:text-foreground"}`}
                     >
                         {toggleLabels.sponsor}
                     </button>

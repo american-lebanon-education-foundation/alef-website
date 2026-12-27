@@ -1151,7 +1151,7 @@
     },
     "nyDisclosure": {
       "ariaLabel": "Aviso de solicitação de donativos do estado de Nova Iorque",
-      "text": "Uma descrição dos programas da ALEF e uma cópia do seu mais recente relatório financeiro anual estão disponíveis mediante pedido à ALEF, 445 Park Avenue, New York, NY 10022, ou ao Gabinete de Instituições de Beneficência do Procurador Geral do Estado de Nova Iorque em <link>www.charitiesnys.com</link> ou pelo telefone (212) 416-8686."
+      "text": "Uma descrição dos programas da ALEF e uma cópia do seu mais recente relatório financeiro anual estão disponíveis mediante pedido à ALEF, <address>445 Park Avenue, New York, NY 10022</address>, ou ao Gabinete de Instituições de Beneficência do Procurador Geral do Estado de Nova Iorque em <link>www.charitiesnys.com</link> ou pelo telefone <phone>(212) 416-8686</phone>."
     },
     "footer": {
       "taxInfo": "*ALEF é uma organização sem fins lucrativos registrada 501(c)(3) (ID fiscal: 41-3957218). Todas as doações são dedutíveis de impostos em toda a extensão da lei."

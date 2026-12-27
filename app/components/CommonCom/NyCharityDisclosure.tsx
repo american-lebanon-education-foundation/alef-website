@@ -15,6 +15,16 @@ export default function NyCharityDisclosure() {
         >
             <p className="font-oswald text-sm leading-relaxed text-foreground/80">
                 {t.rich("text", {
+                    address: (chunks) => (
+                        <span dir="ltr" className="inline-block">
+                            {chunks}
+                        </span>
+                    ),
+                    phone: (chunks) => (
+                        <span dir="ltr" className="inline-block">
+                            {chunks}
+                        </span>
+                    ),
                     link: (chunks) => (
                         <a
                             href={NY_CHARITIES_BUREAU_URL}
