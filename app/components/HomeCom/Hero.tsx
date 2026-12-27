@@ -96,7 +96,7 @@ export default function Hero() {
             {/* Background Video & Immediate LCP Poster Image */}
             <div ref={videoRef} className="absolute inset-0 z-0 hero-video pointer-events-none">
                 <Image
-                    src="/home/hero-poster-v2.webp"
+                    src="/home/hero-poster-v3.webp"
                     alt="ALEF Background"
                     fill
                     priority
@@ -171,7 +171,7 @@ export default function Hero() {
                             controls
                             autoPlay
                             playsInline
-                            poster="/home/hero-detailed-poster-v2.webp"
+                            poster="/home/hero-detailed-poster-v3.webp"
                             onLoadedData={() => setIsModalVideoLoaded(true)}
                         >
                             <source src="/home/hero-detailed-video-v2.mp4" type="video/mp4" />
