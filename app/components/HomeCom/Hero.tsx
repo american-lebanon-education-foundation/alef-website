@@ -96,7 +96,7 @@ export default function Hero() {
             {/* Background Video & Immediate LCP Poster Image */}
             <div ref={videoRef} className="absolute inset-0 z-0 hero-video pointer-events-none">
                 <Image
-                    src="/home/hero-poster.webp"
+                    src="/home/hero-poster-v2.webp"
                     alt="ALEF Background"
                     fill
                     priority
@@ -111,8 +111,8 @@ export default function Hero() {
                     playsInline
                     preload="none"
                 >
-                    <source src="/home/Hero_Intro_Video_mobile.mp4" media="(max-width: 768px)" type="video/mp4" />
-                    <source src="/home/Hero_Intro_Video.mp4" type="video/mp4" />
+                    <source src="/home/Hero_Intro_Video_v2_mobile.mp4" media="(max-width: 768px)" type="video/mp4" />
+                    <source src="/home/Hero_Intro_Video_v2.mp4" type="video/mp4" />
                 </video>
                 <div className="absolute inset-0 bg-linear-to-r from-black/60 via-black/30 to-transparent" />
                 <div className="absolute inset-0 bg-black/20" />
