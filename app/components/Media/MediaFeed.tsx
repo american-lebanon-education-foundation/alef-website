@@ -19,6 +19,11 @@ export interface MediaItem {
     transcriptUrl?: string;
     slug?: string | { current?: string };
     description?: string;
+    credit?: string;
+    embedUrl?: string;
+    publisherUrl?: string;
+    publisherName?: string;
+    episodes?: Array<{ title: string; url: string }>;
 }
 
 interface MediaFeedProps {
@@ -159,6 +164,12 @@ export default function MediaFeed({ items, type }: MediaFeedProps) {
                                     type={type}
                                     transcriptUrl={item.transcriptUrl}
                                     itemIndex={itemNumber}
+                                    description={item.description}
+                                    credit={item.credit}
+                                    embedUrl={item.embedUrl}
+                                    publisherUrl={item.publisherUrl}
+                                    publisherName={item.publisherName}
+                                    episodes={item.episodes}
                                 />
                             </div>
                         );

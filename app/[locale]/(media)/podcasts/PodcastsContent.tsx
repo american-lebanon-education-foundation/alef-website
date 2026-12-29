@@ -11,7 +11,14 @@ export default async function PodcastsPage() {
         "title": coalesce(title[$locale], title.en, title),
         "slug": slug.current,
         videoUrl,
-        publishedAt
+        publishedAt,
+        thumbnail,
+        "description": coalesce(description[$locale], description.en, description),
+        credit,
+        embedUrl,
+        publisherUrl,
+        publisherName,
+        episodes[]{ title, url }
     }`;
 
     // Fetch data server-side
