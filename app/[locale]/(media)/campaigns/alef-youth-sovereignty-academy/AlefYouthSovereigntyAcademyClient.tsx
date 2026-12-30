@@ -37,20 +37,6 @@ export default function AlefYouthSovereigntyAcademyPage() {
             </h2>
           </div>
 
-          {/* Centered Book Cover Image */}
-          <div className="flex justify-center pt-2 pb-4">
-            <div className="relative max-w-[240px] sm:max-w-[280px] border border-white/15 overflow-hidden bg-neutral-900">
-              <Image
-                src="/home/children-of-hezbollah.png"
-                alt="The Children of Hezbollah by Ali Khalife"
-                width={360}
-                height={540}
-                className="w-full h-auto object-contain"
-                priority
-              />
-            </div>
-          </div>
-
           {/* Exact Letter Content */}
           <div className="text-base sm:text-lg text-white/80 leading-relaxed space-y-5 font-oswald">
             <p className="font-bold text-white text-lg">

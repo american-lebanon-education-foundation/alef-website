@@ -31,7 +31,7 @@ export default function CampaignAnnouncementButton() {
 
       {/* ── FLOATING ANNOUNCEMENT BUTTON (Direct Link to /campaigns) ── */}
       <div 
-        aria-label="Crowdfunding Campaign Announcement"
+        aria-label="ALEF Campaign Announcement"
         className="fixed bottom-24 left-6 z-50 select-none print:hidden"
       >
         <div className="relative group">

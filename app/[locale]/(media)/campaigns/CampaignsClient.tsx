@@ -5,19 +5,16 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Target, BookOpen } from "lucide-react";
 import AnimatedTitle from "@/app/components/CommonCom/AnimatedTitle";
-import SkeletonImage from "@/app/components/CommonCom/SkeletonImage";
 
 interface CampaignItem {
   id: string;
   slug: string;
-  image: string;
 }
 
 const ONGOING_CAMPAIGNS: CampaignItem[] = [
   {
     id: "alef-youth-sovereignty-academy",
     slug: "alef-youth-sovereignty-academy",
-    image: "/home/children-of-hezbollah.png",
   },
 ];
 
@@ -31,21 +28,6 @@ const CampaignCard = ({
   campaign: CampaignItem;
 }) => (
   <div className="w-full bg-blue text-white relative overflow-hidden border border-white/15 rounded-xl shadow-2xl transition-all group">
-    {/* Full Card Background Image with Smooth Gradient Overlay */}
-    <div className="absolute inset-0 z-0 bg-blue overflow-hidden pointer-events-none">
-      <div className="w-full h-full relative transform transition-transform duration-1000 ease-out group-hover:scale-105">
-        <SkeletonImage
-          src={campaign.image}
-          alt={t("card.titlePart1")}
-          width={1200}
-          height={600}
-          style={{ width: "100%", height: "100%" }}
-          className="object-cover object-right opacity-40 transition-opacity duration-700"
-        />
-      </div>
-      <div className="absolute inset-0 bg-linear-to-r from-blue via-blue/85 to-blue/20 pointer-events-none" />
-    </div>
-
     {/* Content Side over Background */}
     <div className="relative z-10 px-6 py-10 sm:px-10 sm:py-12 md:p-16 flex flex-col items-start space-y-6 md:space-y-7 max-w-4xl w-full">
       {/* Tag Badge: Clean subtle style matching events cards */}
