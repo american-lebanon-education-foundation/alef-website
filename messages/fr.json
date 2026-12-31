@@ -1706,80 +1706,80 @@
         "name": "Michel Aoun",
         "tag": "ALLIANCES SECTAIRES ET EFFONDREMENT",
         "stamp": "LE FACILITATEUR",
-        "role": "Ancien Président du Liban",
-        "summary": "Ancien commandant de l'armée et chef de faction de la guerre civile. Des enquêtes judiciaires et médiatiques indiquent qu'il a toléré une corruption généralisée parmi ses loyalistes et détourné le blâme des scandales tandis que sa famille faisait face à des allégations de corruption. La présidence d'Aoun s'est terminée au milieu de la ruine économique, de l'impasse politique et d'enquêtes continues sur le détournement de fonds publics et la catastrophe du port de Beyrouth.",
-        "quote": "Présenté comme un 'homme fort' réformiste, Aoun a laissé derrière lui une nation divisée et des institutions défaillantes.",
+        "role": "Ancien President du Liban",
+        "summary": "Ancien commandant de l'armee et chef de faction de la guerre civile dont la presidence s'est achevee dans la ruine economique, l'impasse politique et le desastre du port de Beyrouth. Des enquetes judiciaires et des reportages disent qu'il a tolere le pillage parmi ses fideles et detourne les responsabilites tandis que sa famille faisait face a des accusations de corruption. Le 21 decembre 2026, le juge Tarek Bitar a renvoye Aoun devant le Parlement pour examiner des poursuites devant le Conseil supreme charge de juger les presidents et les ministres.",
+        "quote": "Marque reformiste, institutions effondrees",
         "sections": [
           {
-            "title": "ACCUSATIONS DE CORRUPTION GÉNÉRALISÉE",
+            "title": "ACCUSATIONS DE CORRUPTION GENERALISEE",
             "content": [
-              "Aurait détourné des fonds publics à l'étranger via des comptes familiaux depuis les années 1980, au milieu de rapports non confirmés de surveillance judiciaire.",
-              "Son gendre Gebran Bassil (sanctionné par les États-Unis pour corruption présumée) aurait mis à profit son protectorat pour son enrichissement et le contrôle des ministères.",
-              "Aurait protégé la corruption parmi les fidèles pour assurer la loyauté sectaire."
+              "Aurait detourne des fonds publics a l'etranger via des comptes familiaux depuis les annees 1980, sous un examen judiciaire qui n'a pas produit de condamnation definitive.",
+              "Son gendre Gebran Bassil, sanctionne par l'OFAC pour corruption alleguee, aurait utilise le patronage d'Aoun pour controler des ministeres et un enrichissement accuse.",
+              "Accuse d'avoir protege le pillage parmi ses fideles pour verrouiller la loyaute sectaire."
             ]
           },
           {
             "title": "ALLIANCE AVEC LE HEZBOLLAH ET OBSTRUCTION POLITIQUE",
             "content": [
-              "Aligné sur le Hezbollah pendant sa présidence, facilitant selon les rapports sa dominance et entravant les actions judiciaires.",
-              "Le Courant Patriotique Libre serait impliqué dans la protection des activités illicites signalées du Hezbollah."
+              "S'est aligne sur le Hezbollah pendant sa presidence, facilitant selon des reportages sa domination et entravant l'action judiciaire contre le parti.",
+              "Le Courant patriotique libre est pretendument implique dans la protection des activites economiques illicites du Hezbollah."
             ]
           },
           {
-            "title": "PROMESSES TRAHIES ET ALLIANCES ÉTRANGÈRES",
+            "title": "PROMESSES TRAHIES ET ALLIANCES ETRANGERES",
             "content": [
-              "L'alliance avec le Hezbollah et le soutien à Assad auraient isolé le Liban, renforçant l'influence de l'Iran et éloignant les partenaires occidentaux et du Golfe.",
-              "A soutenu Assad dans la guerre civile syrienne, nuisant selon les rapports à la position et aux investissements du Liban."
+              "L'alliance avec le Hezbollah et le soutien au regime Assad auraient isole le Liban et ancre l'influence iranienne.",
+              "Les manifestations massives de 2019 ont accuse Aoun et ses revirements de la pauvrete record, des inegalites et de l'effondrement des infrastructures."
             ]
           },
           {
-            "title": "HÉRITAGE DE CRISE ET DE PARALYSIE",
+            "title": "RENVOI POUR LE PORT ET HERITAGE DE PARALYSIE",
             "content": [
-              "A supervisé la période d'effondrement économique et l'explosion du port de Beyrouth.",
-              "A laissé un État apparemment fracturé avec une instabilité, une corruption et des enquêtes sur la négligence en cours."
+              "A preside la periode de l'effondrement economique et de l'explosion du port de Beyrouth.",
+              "Le 21 decembre 2026, le juge Tarek Bitar a formellement renvoye Michel Aoun devant le Parlement dans l'affaire de l'explosion du port.",
+              "A laisse un Etat fracture, avec des enquetes de corruption et de negligence toujours ouvertes, sans condamnation definitive."
             ]
           }
         ]
       },
       "naim-qassem": {
         "name": "Naim Qassem",
-        "tag": "STRATÈGE DE LA TERREUR & CHEF DES PROXIES IRANIENS",
+        "tag": "STRATEGE DE LA TERREUR ET CHEF DES PROXIES IRANIENS",
         "stamp": "LE MANDATAIRE",
-        "role": "Secrétaire Général du Hezbollah",
-        "summary": "Ancien Secrétaire Général adjoint (1991-2024). Chef terroriste désigné par les États-Unis et chef stratégique du Hezbollah, Qassem est connu pour fusionner le commandement militaire et les menaces publiques contre le désarmement libanais. En tant que successeur de Nasrallah, il approfondit la portée de l'Iran, rejette tout compromis et menace ouvertement de guerre civile tout en ciblant les intérêts américains et israéliens.",
-        "quote": "Sur ordre de l'Iran, Qassem sacrifie l'avenir du Liban pour les armes du Hezbollah.",
+        "role": "Secretaire General du Hezbollah",
+        "summary": "Ancien secretaire general adjoint (1991 a 2024). Chef terroriste designe par les Etats-Unis et chef strategique du Hezbollah, Qassem a fusionne le commandement militant et les menaces publiques contre le desarmement libanais. Successeur de Nasrallah, il approfondit la portee de l'Iran, refuse le compromis et menace de guerre civile tout en visant les interets americains et israeliens.",
+        "quote": "Le commandement de l'Iran sur l'avenir du Liban",
         "sections": [
           {
-            "title": "CERVEAU MILITARO-CLÉRICAL",
+            "title": "CERVEAU MILITARO-CLERICAL",
             "content": [
-              "A cofondé le Hezbollah en 1982 après l'invasion israélienne ; est devenu le stratège le plus influent.",
-              "A supervisé les campagnes électorales, les réseaux de financement iraniens et la politique opérationnelle.",
-              "A fusionné les sphères militante et politique pour bloquer le désarmement et les réformes.",
-              "Rejette toute séparation entre l'aile politique et l'aile armée du Hezbollah."
+              "A cofonde le Hezbollah en 1982 apres l'invasion israelienne et en est devenu le stratege le plus influent.",
+              "A supervise les campagnes electorales, les reseaux de financement iraniens et la politique operationnelle.",
+              "A fusionne les spheres militante et politique pour bloquer le desarmement et les reformes.",
+              "Refuse toute separation entre le front politique du Hezbollah et son aile armee."
             ]
           },
           {
-            "title": "MENACES TERRORISTES DÉSIGNÉES ET SANCTIONS",
+            "title": "MENACES TERRORISTES DESIGNEES ET SANCTIONS",
             "content": [
-              "Sanctionné par le Trésor américain en tant que Terroriste Mondial Spécialement Désigné (SDGT).",
-              "Lié par les services de renseignement américains au soutien d'attaques ayant tué des centaines d'Américains, y compris l'attentat contre les casernes des Marines à Beyrouth en 1983."
+              "Sanctionne par le Tresor americain comme terroriste mondial specialement designe (SDGT).",
+              "Lie par le renseignement americain au soutien d'attaques ayant tue des centaines d'Americains, dont l'attentat de 1983 contre la caserne des Marines a Beyrouth."
             ]
           },
           {
-            "title": "RÉSEAUX RÉGIONAUX ET INFLUENCE IRANIENNE",
+            "title": "RESEAUX REGIONAUX ET INFLUENCE IRANIENNE",
             "content": [
-              "Agit comme le principal canal de Téhéran, s'en remettant au Guide Suprême iranien dans les décisions du conseil stratégique.",
-              "A accru l'alignement du Hezbollah avec la Force Qods du CGRI iranien, étendant les menaces par procuration contre Israël, l'Arabie Saoudite et les actifs américains.",
-              "S'est installé à Téhéran fin 2024 après des assassinats de dirigeants, cimentant à la fois sa loyauté et son immunité sous la protection iranienne."
+              "Agit comme conduit cle de Teheran et s'en remet au Guide supreme iranien dans les decisions du conseil strategique.",
+              "A accru l'alignement du Hezbollah sur la Force Al-Qods des Gardiens de la revolution, etendant les menaces de proxy contre Israel, l'Arabie saoudite et des actifs americains.",
+              "Se serait, selon des informations, installe a Teheran fin 2024 apres les assassinats de la direction. Ce deplacement a ete attribue a des sources anonymes et n'a jamais ete officiellement confirme."
             ]
           },
           {
-            "title": "POLITIQUE AMÉRICAINE ET CRISE DU LIBAN",
+            "title": "POLITIQUE AMERICAINE ET CRISE DU LIBAN",
             "content": [
-              "Les menaces ouvertes de Qassem ('pas de vie au Liban' si le Hezbollah est désarmé) sont vues comme des avertissements voilés de guerre civile.",
-              "Entrave les efforts de l'ONU et des États-Unis pour appliquer la résolution 1701 et isoler les mandataires iraniens.",
-              "Orchestre la propagande, l'évasion des sanctions et la collecte de fonds mondiale, le DOJ/OFAC ciblant ses structures de soutien.",
-              "Les agences américaines le relient au blanchiment d'argent organisationnel et au narco-financement dans le monde entier."
+              "Les menaces ouvertes de Qassem selon lesquelles il n'y aura pas de vie au Liban si le Hezbollah est desarme sont largement lues comme des avertissements voiles de guerre civile.",
+              "Accuse d'entraver les efforts de l'ONU et des Etats-Unis pour appliquer la resolution 1701 et isoler les proxies iraniens.",
+              "Des agences americaines le relient au blanchiment organisationnel et au narcofinancement mondial."
             ]
           }
         ]
@@ -1788,103 +1788,102 @@
         "name": "Nabih Berri",
         "tag": "L'INTOUCHABLE",
         "stamp": "INTOUCHABLE",
-        "role": "Président du Parlement",
-        "summary": "Le président de parlement le plus longtemps en fonction au monde, avec le maillet depuis 1992. Maître de la manoeuvre politique, Berri contrôle l'ordre du jour législatif et dirige le Mouvement Amal. Il est accusé d'avoir transformé le parlement en forteresse de l'élite corrompue, d'avoir orchestré la paralysie des institutions de l'État et d'avoir utilisé le Conseil du Sud comme une machine de clientélisme.",
-        "quote": "Je suis le maître du jeu; rien ne passe sans ma signature.",
+        "role": "President du Parlement",
+        "summary": "Le president de parlement le plus longtemps en poste au monde, avec le maillet depuis 1992. Maitre de la manoeuvre politique, Berri controle l'ordre du jour legislatif et dirige le mouvement Amal. Il est accuse d'avoir transforme le Parlement en forteresse de l'elite corrompue, d'orchestrer la paralysie institutionnelle et d'utiliser le Conseil du Sud comme moulin de patronage.",
+        "quote": "Rien ne bouge sans le president du Parlement",
         "sections": [
           {
-            "title": "DICTATURE PARLEMENTAIRE",
+            "title": "CONTROLE PARLEMENTAIRE",
             "content": [
-              "Il a bloqué tous les grands projets de réforme de la dernière décennie, y compris les contrôles de capitaux et les audits judiciaires.",
-              "Il utilise son pouvoir pour interrompre les séances du parlement dès que ses intérêts politiques sont menacés."
+              "Ses critiques l'accusent de freiner des projets de reforme cles, dont les controles de capitaux et les audits forensic.",
+              "Accuse d'utiliser son pouvoir pour fermer les seances du Parlement des que ses interets politiques sont menaces."
             ]
           },
           {
-            "title": "CORRUPTION AU CONSEIL DU SUD",
+            "title": "CORRUPTION DU CONSEIL DU SUD",
             "content": [
-              "Il est accusé de traiter le Conseil du Sud, financé par l'État, comme une banque privée du Mouvement Amal.",
-              "Des milliards de dollars de projets d'infrastructure ont été attribués à des fidèles, avec très peu de résultats sur le terrain."
+              "Accuse de traiter le Conseil du Sud, finance par l'Etat, comme une banque privee du mouvement Amal.",
+              "Des critiques disent que des milliards de dollars de projets d'infrastructure ont ete attribues a des fideles avec peu de resultats sur le terrain."
             ]
           },
           {
             "title": "BLOCAGE DE LA JUSTICE",
             "content": [
-              "Il a joué un rôle décisif pour protéger des députés et des ministres d'un interrogatoire dans l'enquête sur l'explosion du port de Beyrouth.",
-              "Sa police de sécurité au parlement a été filmée en train d'attaquer des manifestants pendant la révolution de 2019."
+              "Accuse d'avoir aide a proteger deputes et ministres contre les interrogatoires dans l'enquete sur l'explosion du port de Beyrouth.",
+              "Sa police de securite au Parlement a ete filmee en train d'attaquer des manifestants pendant le soulevement de 2019."
             ]
           }
         ]
       },
       "hassan-nasrallah": {
         "name": "Hassan Nasrallah",
-        "tag": "L'ARCHITECTE DE L'ÉTAT PARALLÈLE",
+        "tag": "L'ARCHITECTE DE L'ETAT PARALLELE",
         "stamp": "ARCHITECTE",
         "role": "Ancien chef du Hezbollah",
-        "summary": "Pendant plus de trois décennies, il a bâti un État dans l'État et commandé une milice plus puissante que l'armée libanaise. Son allégeance à l'Iran a entraîné le Liban dans des conflits régionaux, l'isolement économique et des guerres dévastatrices. Il a établi une économie et un appareil de sécurité parallèles qui ont vidé la souveraineté et les institutions du Liban.",
-        "quote": "Nous avons notre propre argent, nos propres armes et nos propres décisions.",
+        "summary": "Pendant plus de trois decennies, il a bati un Etat dans l'Etat et commande une milice plus puissante que l'armee libanaise. Son allegeance a l'Iran a entraine le Liban dans des guerres regionales, l'isolement economique et la devastation. Il a etabli une economie et un appareil de securite paralleles qui ont vide la souverainete libanaise.",
+        "quote": "Etat parallele, souverainete volee",
         "sections": [
           {
-            "title": "CAPTURE DE L'ÉTAT",
+            "title": "CAPTURE DE L'ETAT",
             "content": [
-              "Il a systématiquement érodé l'autorité de l'État libanais, en créant un réseau de communication parallèle, un système bancaire (Al-Qard Al-Hassan) et une armée.",
-              "Il a utilisé le récit de la résistance pour justifier la détention d'armes illégales, en violation des résolutions de l'ONU."
+              "A systematiquement erode l'autorite de l'Etat libanais en construisant un reseau de communication parallele, le systeme financier Al-Qard Al-Hassan et une force armee hors de l'armee.",
+              "A utilise le recit de la resistance pour justifier des armes illegales en violation des resolutions de l'ONU."
             ]
           },
           {
-            "title": "GUERRES RÉGIONALES",
+            "title": "GUERRES REGIONALES",
             "content": [
-              "Il a unilatéralement entraîné le Liban dans la guerre civile syrienne et dans des conflits avec Israël, isolant le pays du monde arabe et de l'Occident.",
-              "Il a transformé le Liban en base d'opérations avancée des Gardiens de la révolution iraniens."
+              "A unilateralement entraine le Liban dans la guerre civile syrienne et des conflits avec Israel, isolant le pays de partenaires arabes et occidentaux.",
+              "A transforme le Liban en base d'operations avancee des Gardiens de la revolution iraniens."
             ]
           },
           {
             "title": "ASSASSINATS ET TERREUR",
             "content": [
-              "Des tribunaux internationaux l'ont impliqué dans l'assassinat du Premier ministre Rafic Hariri.",
-              "Son organisation est désignée comme entité terroriste par les États-Unis, l'UE, le CCG et d'autres."
+              "Le Tribunal special pour le Liban a condamne l'operatif du Hezbollah Salim Ayyash dans l'affaire de l'assassinat de Rafic Hariri. Nasrallah a nie toute responsabilite.",
+              "Le Hezbollah est designe comme entite terroriste par les Etats-Unis, l'UE, le CCG et d'autres."
             ]
           }
         ]
       },
       "riad-salameh": {
-        "name": "Riad Salamé",
-        "tag": "DÉTOURNEMENT ET IMPUNITÉ MONDIALE",
+        "name": "Riad Salame",
+        "tag": "DETOURNEMENT ET IMPUNITE MONDIALE",
         "stamp": "COMPLOTEUR",
         "role": "Ancien gouverneur de la Banque du Liban",
-        "summary": "Le prévenu financier le plus notoire du Liban. Ancien gouverneur de la Banque du Liban (1993-2023). Le banquier présenté comme un magicien a été démasqué comme l'architecte de l'effondrement libanais. Il a bâti un réseau pour le détournement de l'élite, le blanchiment et la survie du régime. L'héritage de Salamé est une nation en faillite, une monnaie brisée et une corruption sans contrôle aux ramifications mondiales.",
-        "quote": "Salamé a dirigé les finances du Liban pendant 30 ans, puis a échappé aux poursuites alors que les preuves s'accumulaient.",
+        "summary": "Ancien gouverneur de la Banque centrale (1993 a 2023) et le prevenu financier le plus notoire du Liban. Accuse et enquete au Liban et en Europe pour avoir pretendument detourne plus de 330 millions de dollars et mene un schema d'ingenierie financiere qui a detruit la livre. Sanctionne par les Etats-Unis, le Royaume-Uni et le Canada. Libere sous caution reduite en attendant le proces. Aucune condamnation penale definitive.",
+        "quote": "Trente ans de finance, puis les decombres",
         "sections": [
           {
-            "title": "L'ARCHITECTE DE LA FRAUDE FINANCIÈRE ET DE LA RUINE",
+            "title": "ACCUSE D'ETRE L'ARCHITECTE DE LA RUINE FINANCIERE",
             "content": [
-              "Il a détourné plus de 330 millions de dollars de fonds publics (2002-2015) via la société de son frère, Forry Associates, en dissimulant le produit par des sociétés écrans et de l'immobilier européen.",
-              "Arrêté en septembre 2024 pour détournement de 42 millions de dollars, la caution est passée de 53 à 14 millions.",
-              "Il a versé une caution de 14 millions de dollars en septembre 2025 malgré des avoirs gelés.",
-              "Il a dirigé un système de Ponzi pour soutenir la livre libanaise, avec 70 milliards de dollars de pertes."
+              "Accuse et enquete au Liban et en Europe pour avoir pretendument detourne plus de 330 millions de dollars de fonds publics (2002 a 2015) via la societe de son frere Forry Associates, avec des produits pretendument caches dans des societes ecrans et de l'immobilier europeen.",
+              "Arrete en septembre 2024 pour detournement. En septembre 2025, la Chambre d'accusation libanaise a reduit sa caution de 20 millions a 14 millions de dollars, plus 5 milliards de livres libanaises, puis il a ete libere en attendant le proces.",
+              "Accuse d'avoir mene un schema d'ingenierie financiere de type Ponzi pour soutenir la livre, avec des pertes largement estimees autour de 70 milliards de dollars. Aucune condamnation definitive."
             ]
           },
           {
-            "title": "HEZBOLLAH ET RELAIS POLITIQUES",
+            "title": "HEZBOLLAH ET FACILITATEURS POLITIQUES",
             "content": [
-              "Il a laissé prospérer les réseaux d'argent liquide du Hezbollah et a fermé les yeux sur les flux illégaux de dollars et les bureaux de change sanctionnés.",
-              "Il est accusé d'avoir permis une corruption systémique avec des alliés politiques, surtout Hariri, en ignorant pendant des décennies les alertes de faillite."
+              "Accuse d'avoir laisse prosperer les reseaux de cash du Hezbollah et d'avoir ferme les yeux sur les flux illegaux de dollars et les bureaux de change sanctionnes.",
+              "Accuse d'avoir facilite la corruption systemique avec des allies politiques et d'avoir ignore pendant des decennies les alertes de faillite."
             ]
           },
           {
-            "title": "LE CERCLE D'IMPUNITÉ DE SALAMÉ",
+            "title": "LE CERCLE D'IMPUNITE DE SALAME",
             "content": [
-              "Raja Salamé (frère): sanctionné et mis en examen à Paris pour détournement et blanchiment de 330 millions de dollars.",
-              "Nady Salamé (fils): sanctionné, biens gelés.",
-              "Marianne Hoayek (assistante): sanctionnée pour avoir aidé des accords de corruption et acheminé des commissions offshore.",
-              "Anna Kosakova (associée): sanctionnée pour avoir blanchi l'empire immobilier de Salamé."
+              "Raja Salameh (frere): sanctionne et mis en examen en France dans l'affaire alleguee de detournement et de blanchiment de 330 millions de dollars. Aucune condamnation definitive.",
+              "Nady Salameh (fils): sanctionne, biens geles.",
+              "Marianne Hoayek (assistante): sanctionnee pour avoir pretendument aide des deals de corruption et canalise des commissions offshore.",
+              "Anna Kosakova (associee): sanctionnee pour avoir pretendument blanchi le patrimoine immobilier de Salameh."
             ]
           },
           {
-            "title": "ENQUÊTES INTERNATIONALES ET RETOMBÉES MONDIALES",
+            "title": "ENQUETES INTERNATIONALES ET RETOMBEES MONDIALES",
             "content": [
-              "Il fait l'objet d'enquêtes en Suisse, en France, en Allemagne et au Luxembourg pour le blanchiment de plus de 300 millions de dollars, dont 100 millions transitant par des banques de l'UE sans contrôle.",
-              "Des mandats d'arrêt français et allemands ont été émis.",
-              "Sanctionné par les États-Unis, le Royaume-Uni et le Canada depuis août 2023; une notice rouge d'Interpol est active."
+              "Sous enquete en Suisse, en France, en Allemagne et au Luxembourg pour blanchiment pretendument de plus de 300 millions de dollars.",
+              "Mandats d'arret francais et allemands emis. Sanctionne par les Etats-Unis, le Royaume-Uni et le Canada depuis le 10 aout 2023 (OFAC SDN ID 44584). Une notice rouge Interpol a ete rapportee.",
+              "Un mandat d'arret distinct dans l'affaire V-Invest aurait ete annule en 2026. Il reste un prevenu, pas un detourneur condamne."
             ]
           }
         ]
@@ -1892,115 +1891,113 @@
       "walid-jumblatt": {
         "name": "Walid Joumblatt",
         "tag": "CORRUPTION ET TRAHISON",
-        "stamp": "CAMÉLÉON",
+        "stamp": "CAMELEON",
         "role": "Chef druze",
-        "summary": "Ancien chef du Parti socialiste progressiste (1977-2023). Il est accusé d'avoir sorti 500 millions de dollars à l'étranger pendant la crise libanaise, tout en condamnant hypocritement la fuite des capitaux des autres. Il contrôle les zones druzes par le clientélisme et l'achat de votes, avec une fortune issue des domaines familiaux et des télécoms liées à des réseaux féodaux.",
-        "quote": "Maître du clientélisme confessionnel et des accords silencieux.",
+        "summary": "Ancien chef du Parti socialiste progressiste (1977 a 2023). Accuse par des rivaux politiques et des commentateurs de medias d'avoir deplace 500 millions de dollars a l'etranger pendant la crise libanaise, sans charges formelles ni condamnation. Des critiques disent qu'il controle les zones druzes par le patronage et l'achat de votes, avec une richesse familiale liee a des reseaux feodaux.",
+        "quote": "Patronage sectaire et deals silencieux",
         "sections": [
           {
             "title": "LE FAISEUR DE ROIS QUI CHANGE DE CAMP",
             "content": [
-              "Il a soutenu la résistance armée du Hezbollah et appelle désormais à son désarmement.",
-              "Il négocie avec la Syrie, la Turquie et les États du Golfe, avec quiconque paie pour protéger son fief druze.",
-              "Il nie la revendication libanaise sur les fermes de Chebaa et sacrifie la souveraineté nationale pour un gain géopolitique.",
-              "Il est accusé d'avoir sorti 500 millions de dollars pendant la crise libanaise."
+              "A soutenu la resistance armee du Hezbollah, puis a bascule vers l'appel au desarmement.",
+              "Accuse de conclure des deals avec la Syrie, la Turquie et les Etats du Golfe pour proteger son fief druze.",
+              "A nie la revendication libanaise sur les fermes de Chebaa, une position que les critiques qualifient de sacrifice de la souverainete nationale.",
+              "Accuse par des rivaux politiques et des commentateurs de medias d'avoir deplace 500 millions de dollars a l'etranger pendant la crise libanaise (aucune charge formelle ni condamnation)."
             ]
           },
           {
-            "title": "CERCLE INTIME",
+            "title": "CERCLE INTERNE",
             "content": [
-              "Taymour Joumblatt: né pour régner; il hérite du pouvoir, de la richesse et d'un héritage de fonds mal utilisés.",
-              "Fidèles du PSP: maîtres de l'achat de votes, de l'abus des marchés publics et du favoritisme confessionnel.",
-              "Alliés du parti: liés à des dissimulations et à des enquêtes pour corruption; leur influence est protégée par des liens familiaux.",
-              "Hezbollah et Berri: des accords fondés sur le silence, la protection mutuelle et le rejet de la responsabilité de l'effondrement du Liban."
+              "Taymour Joumblatt herite de la machine du parti, de la richesse et d'un heritage que les critiques disent inclure des fonds mal utilises.",
+              "Les fideles du PSP sont accuses d'achat de votes, d'abus de marches publics et de favoritisme sectaire.",
+              "Des allies du parti ont ete lies dans des reportages a des dissimulations et a des enquetes de corruption, avec une influence pretendument protegee par des liens familiaux."
             ]
           },
           {
-            "title": "LE SEIGNEUR DE GUERRE PROTÉGÉ",
+            "title": "LE SEIGNEUR DE GUERRE PROTEGE",
             "content": [
-              "Lié à de brutaux massacres de la guerre civile des années 1980, mais à l'abri de la justice grâce aux lois d'amnistie.",
-              "Il a démissionné de la tête du parti, mais tire les ficelles en coulisses.",
-              "Il façonne la politique confessionnelle brisée du Liban pour rester au pouvoir."
+              "Lie par des critiques et des historiens a de brutaux massacres de la guerre civile des annees 1980, mais protege par les lois d'amnistie. Aucune condamnation d'apres-guerre.",
+              "A demissionne de la tete du parti, mais il est largement accuse de tirer encore les ficelles en coulisse."
             ]
           },
           {
-            "title": "L'ÉTAT DIVISÉ",
+            "title": "L'ETAT DIVISE",
             "content": [
-              "Les terres druzes sont déchirées par des rivalités amères avec Arslan, Wahab et des factions druzes syriennes.",
-              "Joumblatt manipule ces divisions pour garder son emprise sur le pouvoir et s'aliène de nombreux Druzes."
+              "Les terres druzes restent dechirees par des rivalites avec Arslan, Wahab et des factions druzes syriennes.",
+              "Des critiques disent que Joumblatt manipule ces divisions pour garder sa prise sur le pouvoir."
             ]
           }
         ]
       },
       "gebran-bassil": {
         "name": "Gebran Bassil",
-        "tag": "ARGENT SALE & SAGA DE CORRUPTION",
+        "tag": "ARGENT SALE ET SAGA DE CORRUPTION",
         "stamp": "ARGENT SALE",
-        "role": "Chef du CPL - Député - Ancien Ministre",
-        "summary": "Dirigeant le Courant Patriotique Libre, Bassil a été au centre des crises énergétiques et politiques du Liban. Son mandat a vu des milliards de pertes dans le secteur et des contrats controversés. Accusé d'abus financiers à grande échelle, ses prétentions 'réformistes' se heurtent à un héritage de gestion ministérielle ayant drainé les ressources publiques et fait l'objet de sanctions pour corruption.",
-        "quote": "Argent Sale & Saga de Corruption",
+        "role": "Chef du CPL, Depute, Ancien Ministre",
+        "summary": "Chef du CPL et ancien ministre de l'Energie et des Telecommunications. Sanctionne par l'OFAC du Tresor americain au titre du Global Magnitsky Act le 6 novembre 2020 (E.O. 13818, SDN ID 30243) pour corruption systemique. Ses annees ministerielles se sont inscrites dans des pertes du secteur electrique estimees a plus de 40 milliards de dollars sur des gouvernements successifs. Aucun tribunal ne l'a condamne pour avoir personnellement touche les sommes de commissions non verifiees precedemment publiees sur cette fiche.",
+        "quote": "Designation OFAC Magnitsky pour corruption",
         "sections": [
           {
-            "title": "CONTRATS & COMMISSIONS",
+            "title": "SANCTION OFAC GLOBAL MAGNITSKY",
             "content": [
-              "7,7 Mrd $ de contrats attribués, avec plus de 57 M £ de commissions et pots-de-vin indiquant des abus financiers à grande échelle.",
-              "6 M $ de commission sur les navires-générateurs turcs, soulignant un enrichissement individuel.",
-              "51 M $ de commission sur le barrage de Bisri, prélevés sur le projet, soulignant un enrichissement personnel significatif."
+              "Sanctionne par l'OFAC le 6 novembre 2020 au titre du Global Magnitsky Act (E.O. 13818, SDN ID 30243) pour corruption systemique.",
+              "La designation du Tresor est un constat officiel americain de corruption. Ce n'est pas une condamnation penale devant un tribunal libanais ou americain.",
+              "Les chiffres de commissions personnelles non verifies precedemment publies sur cette fiche ne sont etablis ni par le communique de l'OFAC ni par aucun tribunal, et sont retires."
             ]
           },
           {
-            "title": "PERTES SECTORIELLES",
+            "title": "MANDAT ENERGIE ET TELECOMS",
             "content": [
-              "6,1 Mrd $ de pertes dans les télécoms, l'énergie et les infrastructures, reflétant une mauvaise gestion généralisée.",
-              "40-50 Mrd $ de pertes dans le secteur de l'électricité, représentant une fuite majeure des ressources publiques.",
-              "6 Mrd $ de trop-perçus dans les télécoms, contribuant à une dépense sectorielle totale de 17 Mrd $."
+              "A ete ministre de l'Energie pendant des pertes documentees du secteur electrique estimees a plus de 40 milliards de dollars sur des gouvernements successifs, pas seulement son mandat.",
+              "Des critiques l'accusent d'avoir preside des contrats electriques controverses, dont les navires-generateurs turcs, sans decision de justice etablissant qu'il a personnellement recu des montants precis de commission.",
+              "La Banque mondiale a annule le pret du barrage de Bisri en septembre 2020 avant la construction. Aucun tribunal n'a etabli que Bassil a personnellement touche une commission Bisri."
             ]
           },
           {
-            "title": "GAINS ILLICITES & RESTITUTION",
+            "title": "PATRONAGE POLITIQUE",
             "content": [
-              "87 M $ de gains illicites directs estimés, quantifiant le bénéfice personnel des activités de corruption.",
-              "8,63 Mrd $ de restitution totale reflétant l'impact financier global des scandales."
+              "Accuse d'avoir utilise le patronage de l'ere Aoun pour dominer des ministeres et bloquer la reddition de comptes.",
+              "Nomme aux cotes de Salim Jreissati dans une plainte civile privee de 2022 aux Etats-Unis alleguant enlevement et torture. Cette plainte n'est pas une action de l'OFAC et n'a produit aucune condamnation penale."
             ]
           }
         ]
       },
       "yassine-jaber": {
         "name": "Yassine Jaber",
-        "tag": "LOBBIES BANCAIRES & POLITIQUE DU DUO CHIITE",
+        "tag": "LOBBIES BANCAIRES ET POLITIQUE DU DUO CHIITE",
         "stamp": "LOBBY BANCAIRE",
-        "role": "Ancien Ministre des Finances",
-        "summary": "Bien qu'il présente des programmes de réforme et négocie avec les institutions internationales, les critiques affirment que Jaber préserve les réseaux établis plutôt que de défier le système. Malgré de nouvelles initiatives de finance numérique et une meilleure collecte fiscale, son rôle reste défini par les crises non résolues du pays et le scepticisme des citoyens et de l'opposition.",
-        "quote": "Vieux alliés, vieux scandales. Jaber incarne ce qui ne va pas avec le 'renouveau' libanais.",
+        "role": "Ministre des Finances du Liban",
+        "summary": "Ministre des Finances en exercice du Liban, nomme en fevrier 2025. Il presente des programmes de reforme et parle aux institutions internationales, tandis que des critiques disent qu'il preserve des reseaux ancres d'Amal et de la banque. Son bilan reste defini par une politique de crise non resolue et le scepticisme des citoyens et de l'opposition. Aucune condamnation penale.",
+        "quote": "Vieux allies, vieux scandales",
         "sections": [
           {
-            "title": "LE FARDEAU POLITIQUE DE LA CORRUPTION AMAL",
+            "title": "LE FARDEAU POLITIQUE D'AMAL",
             "content": [
-              "Affilié au Mouvement Amal, longtemps accusé de corruption et de mauvaise gestion au Sud-Liban.",
-              "Les manifestants du soulèvement de 2019 ont détruit les enseignes de son bureau à Tyr, montrant leur rage contre les réseaux enracinés d'Amal."
+              "Affilie au mouvement Amal, longtemps accuse de corruption et de mauvaise gestion dans le sud du Liban.",
+              "Des manifestants du soulevement de 2019 ont detruit des panneaux devant son bureau de Tyr, montrant la colere contre les reseaux ancres d'Amal."
             ]
           },
           {
-            "title": "ALLIANCE HEZBOLLAH & JEU D'ÉQUILIBRE",
+            "title": "ALLIANCE AVEC LE HEZBOLLAH ET EQUILIBRE",
             "content": [
-              "Personnage clé du 'Duo Chiite', s'alignant politiquement avec le Hezbollah dans plusieurs gouvernements.",
-              "Accusé de faire pression contre les sanctions occidentales sur le Hezbollah en 2017.",
-              "A plaidé en 2025 pour le monopole de l'État sur les armes.",
-              "Son absence d'une réunion ministérielle en 2025 sur le désarmement a suscité des spéculations sur des tensions ou une distanciation stratégique."
+              "Figure cle du duo chiite, aligne politiquement sur le Hezbollah dans plusieurs gouvernements.",
+              "Accuse d'avoir fait du lobbying contre les sanctions occidentales visant le Hezbollah en 2017. Cette affirmation est attribuee a des critiques et a des reportages, pas a une decision de justice.",
+              "A plaide en 2025 pour le monopole de l'Etat sur les armes.",
+              "Son absence d'une reunion du Conseil des ministres de 2025 sur le desarmement a nourri des speculations de tension ou de distanciation strategique."
             ]
           },
           {
-            "title": "IMAGE DE RÉFORME VS HÉRITAGE PARTISAN",
+            "title": "IMAGE DE REFORME CONTRE L'HERITAGE DU PARTI",
             "content": [
-              "Défend son bilan de réformiste, poussant des amendements sur le secret bancaire et la lutte contre l'évasion fiscale depuis 2023.",
-              "Malgré ces efforts, les réseaux sociaux le cadrent à travers l'héritage de corruption d'Amal et la proximité avec le Hezbollah.",
-              "Les propositions de réforme font face au scepticisme au sein des cercles politiques chiites et des observateurs étrangers méfiants des doubles loyautés."
+              "Defend son bilan comme pro-reforme, citant des amendements au secret bancaire et des offensives contre l'evasion fiscale depuis 2023.",
+              "Malgre ces affirmations, des critiques le lisent encore a travers l'heritage de corruption d'Amal et la proximite avec le Hezbollah.",
+              "Les propositions de reforme se heurtent au scepticisme dans les cercles politiques chiites et chez des observateurs etrangers mefiants des doubles loyautees."
             ]
           },
           {
-            "title": "RÉACTION CONTRE LA NOMINATION COMME MINISTRE DES FINANCES 2025",
+            "title": "RETOUR DE BATON SUR LA NOMINATION DE 2025 AU MINISTERE DES FINANCES",
             "content": [
-              "Les critiques le qualifient de 'marionnette du Hezbollah' ou de 'favori du lobby bancaire', affirmant qu'il a permis les économies de cash bénéficiant aux alliés."
+              "Des critiques l'ont qualifie d'allie du Hezbollah ou de favori du lobby bancaire, affirmant qu'il a facilite des economies de cash profitant a des partenaires politiques. Ce sont des accusations, pas des condamnations."
             ]
           }
         ]
@@ -2009,29 +2006,29 @@
         "name": "Samir Hanna",
         "tag": "BANQUIER FRAUDEUR",
         "stamp": "BANQUIER FRAUDEUR",
-        "role": "PDG de la Bank Audi",
-        "summary": "PDG de longue date de la Bank Audi, l'une des plus grandes banques du Liban. Autrefois salué comme un visionnaire, il est maintenant au centre des allégations de collusion avec Riad Salameh dans des schémas d''ingénierie financière' ayant généré des profits fictifs massifs pour les banques tout en ruinant l'État. Hanna est accusé d'avoir facilité la fuite des capitaux pour l'élite tout en gelant l'épargne des déposants.",
-        "quote": "Nous avons fait ce que nous devions faire pour survivre, mais le coût a été la nation elle-même.",
+        "role": "Ancien PDG et president du groupe Bank Audi (Demission en janvier 2026)",
+        "summary": "Dirigeant de longue date de Bank Audi, qui a demissionne en janvier 2026 et a ete remplace a la presidence par Sherine R. Audi. Autrefois salue comme visionnaire, il est aujourd'hui au centre d'accusations selon lesquelles Bank Audi a collabore aux schemas d'ingenierie financiere de Riad Salameh qui ont inscrit des profits de papier tandis que l'Etat faisait faillite. Accuse d'avoir facilite la fuite des capitaux de l'elite pendant que les depots etaient geles. Hanna n'a pas ete condamne.",
+        "quote": "Survie des banques, ruine nationale",
         "sections": [
           {
-            "title": "L'INGÉNIERIE DE L'EFFONDREMENT",
+            "title": "L'INGENIERIE DE L'EFFONDREMENT",
             "content": [
-              "Architecte clé des opérations d'ingénierie financière avec la Banque Centrale qui ont attiré des dollars à des taux d'intérêt insoutenables.",
-              "Ces manœuvres ont enrichi les actionnaires des banques tout en creusant la crise de la dette souveraine."
+              "Accuse d'avoir aide a architecturer l'ingenierie financiere de la Banque centrale qui a attire des dollars a des taux d'interet intenables.",
+              "Des critiques disent que ces manoeuvres ont enrichi les actionnaires bancaires tout en aggravant la crise de la dette souveraine."
             ]
           },
           {
-            "title": "PARTENAIRE DE SALAMEH",
+            "title": "ACCUSATIONS DE PARTENARIAT AVEC SALAME",
             "content": [
-              "La Bank Audi, sous sa direction, a été un bénéficiaire principal des politiques de Riad Salameh.",
-              "Nommé dans de multiples enquêtes concernant des transferts illicites et les commissions du scandale 'Forry'."
+              "Bank Audi, sous sa direction, a ete un beneficiaire principal des politiques de Riad Salameh.",
+              "Bank Audi a ete citee dans des enquetes financieres europeennes et libanaises liees a l'affaire Forry Associates. Hanna n'a pas ete condamne."
             ]
           },
           {
-            "title": "BLOCAGE DES RÉFORMES",
+            "title": "BLOCAGE DES REFORMES",
             "content": [
-              "Membre du lobby bancaire qui s'est farouchement opposé au plan de redressement Lazard, protégeant le capital des banques au détriment des droits des déposants.",
-              "Accusé d'avoir priorisé le versement de dividendes aux actionnaires au début de la crise."
+              "Membre du lobby bancaire qui s'est ferocement oppose au plan de redressement Lazard, protegeant le capital bancaire au detriment des droits des depositaires.",
+              "Accuse d'avoir privilegie les dividendes des actionnaires au debut de la crise."
             ]
           }
         ]
@@ -2040,99 +2037,110 @@
         "name": "Ghada Aoun",
         "tag": "LA PROCUREURE REBELLE",
         "stamp": "PROCUREURE REBELLE",
-        "role": "Procureure Générale du Mont-Liban",
-        "summary": "Une figure judiciaire polarisante connue pour ses raids télévisés sur les institutions financières. Tout en prétendant lutter contre la corruption, ses enquêtes sont largement critiquées comme des chasses aux sorcières politiquement motivées ciblant les opposants du Courant Patriotique Libre (CPL). Elle a défié à plusieurs reprises les ordres de destitution judiciaire, exposant l'effondrement complet de la hiérarchie judiciaire libanaise.",
-        "quote": "La justice utilisée comme arme politique cesse d'être la justice.",
+        "role": "Ancienne Procureure Generale du Mont-Liban (Retraitee en mars 2025)",
+        "summary": "Ancienne procureure generale du Mont-Liban, qui a atteint l'age de retraite judiciaire obligatoire le 1er mars 2025. Connue pour des raids televisees contre des institutions financieres. Des critiques ont dit que ses enquetes etaient des chasses aux sorcieres politiques visant les opposants du Courant patriotique libre. Elle a defie a plusieurs reprises des ordres de destitution et a expose l'effondrement de la hierarchie judiciaire libanaise. Aucune condamnation definitive n'est affirmee ici.",
+        "quote": "La justice utilisee comme arme politique",
         "sections": [
           {
-            "title": "RAIDS POLITISÉS",
+            "title": "RAIDS POLITISES",
             "content": [
-              "A orchestré des raids dramatiques et médiatisés sur la société de change Mecattaf et diverses banques, souvent accompagnée de militants du CPL plutôt que des forces de sécurité.",
-              "Accusée de cibler sélectivement les banques alignées avec ses rivaux politiques tout en ignorant les autres.",
-              "Son refus de démissionner malgré son renvoi par le Procureur Général a signalé la fin de la chaîne de commandement judiciaire."
+              "A orchestre des raids dramatiques et mediatises contre le bureau de change Mecattaf et plusieurs banques, souvent accompagnee de militants du CPL plutot que des forces de securite.",
+              "Accusee d'avoir cible de facon selective des banques alignees sur des rivaux politiques tout en en ignorant d'autres.",
+              "Son refus de quitter ses fonctions malgre la destitution par le procureur general a signale l'effondrement de la chaine de commandement judiciaire."
             ]
           },
           {
             "title": "ANARCHIE JUDICIAIRE",
             "content": [
-              "Dessaisie des enquêtes à plusieurs reprises par le Conseil Supérieur de la Magistrature mais a refusé d'obtempérer, brisant les scellés et entrant dans les bureaux fermés par la force.",
-              "Fait face à plus de 20 plaintes devant l'Inspection Judiciaire, le record pour un juge dans l'histoire du Liban.",
-              "Ses actions ont été décrites par des experts juridiques comme contribuant à la paralysie totale du système judiciaire."
+              "Ecartee de plusieurs enquetes par le Conseil superieur de la magistrature, elle a refuse d'obtemperer, brise des serrures et penetre de force dans des bureaux scelles.",
+              "A fait face a plus de 20 plaintes devant l'Inspection judiciaire, le total le plus eleve rapporte pour un juge libanais.",
+              "Des experts juridiques ont dit que ses actes ont contribue a la paralysie de la justice."
             ]
           }
         ]
       },
       "jamil-al-sayed": {
         "name": "Jamil al-Sayed",
-        "tag": "MAÎTRE ESPION",
-        "stamp": "MAÎTRE ESPION",
-        "role": "Député / Ancien Chef de la Sûreté Générale",
-        "summary": "L'ancien Directeur Général de la Sûreté Générale qui a construit l'appareil sécuritaire syro-libanais qui a dominé le Liban après la guerre civile. Bien que libéré de détention dans l'affaire de l'assassinat de Hariri faute de 'preuves suffisantes', il reste le symbole de l'ère de 'l'État policier', utilisant l'intimidation et les dossiers de renseignement pour maintenir son influence.",
-        "quote": "Les dossiers ne disparaissent jamais, ils changent juste de mains.",
+        "tag": "MAITRE ESPION",
+        "stamp": "MAITRE ESPION",
+        "role": "Depute / Ancien Chef de la Surete Generale",
+        "summary": "Ancien directeur general de la Surete generale qui a bati l'appareil de securite syro-libanais dominant le Liban d'apres-guerre. Libere de detention dans l'affaire Hariri faute de preuves suffisantes, il reste le symbole de l'ere de l'Etat policier. Sanctionne par l'OFAC du Tresor americain le 28 octobre 2021 au titre de l'E.O. 13441 (SDN ID 33498) pour corruption et pour avoir contourne les controles bancaires afin de transferer plus de 120 millions de dollars a l'etranger. Aucune condamnation penale n'est affirmee au-dela de cette sanction officielle.",
+        "quote": "Des dossiers qui ne disparaissent jamais",
         "sections": [
           {
             "title": "LE PROCONSUL SYRIEN",
             "content": [
-              "A servi comme le principal exécutant de l'hégémonie syrienne au Liban, orchestrant la répression contre les militants et politiciens anti-syriens.",
-              "S'est réinventé en tant que député allié au Hezbollah, utilisant son immunité parlementaire pour attaquer les enquêtes judiciaires.",
-              "Accusé de maintenir un réseau de renseignement privé pour faire chanter ses rivaux politiques."
+              "A servi comme executeur principal de l'hegemonie syrienne au Liban, accuse d'avoir orchestre des repressions contre des militants et politiciens antisyriens.",
+              "S'est reinvente comme depute allie du Hezbollah, utilisant l'immunite parlementaire pour attaquer des enquetes judiciaires.",
+              "Accuse de maintenir un reseau de renseignement prive pour faire chanter des rivaux politiques."
             ]
           },
           {
-            "title": "JUSTICE RETARDÉE",
+            "title": "SANCTION OFAC ET JUSTICE RETARDEE",
             "content": [
-              "Détenu pendant quatre ans en lien avec l'assassinat de Rafic Hariri ; sa libération a été célébrée par le Hezbollah comme une victoire contre la 'justice internationale politisée'.",
-              "Continue de menacer les juges et les journalistes qui enquêtent sur l'histoire sombre du secteur de la sécurité."
+              "Sanctionne par l'OFAC le 28 octobre 2021 au titre de l'E.O. 13441 (SDN ID 33498) pour corruption et transfert de plus de 120 millions de dollars a l'etranger en contournant les controles bancaires.",
+              "Detenu quatre ans en lien avec l'assassinat de Rafic Hariri. Sa liberation a ete celebree par le Hezbollah comme une victoire contre une justice internationale politisee.",
+              "Accuse de menacer juges et journalistes qui enquetent sur le secteur de la securite."
             ]
           }
         ]
       },
       "mohammad-haidar": {
-        "name": "Mohammad Haidar",
+        "name": "Muhammad Haydar (Abu Ali Haidar)",
         "tag": "LE GARDIEN",
         "stamp": "GARDIEN",
-        "role": "Responsable de la Sécurité du Hezbollah / Député",
-        "summary": "Une figure clé de l'appareil sécuritaire du Hezbollah, opérant souvent dans l'ombre. Il est présumé superviser le contrôle du parti sur les infrastructures critiques, y compris l'Aéroport International Rafic Hariri, facilitant le flux incontrôlé de marchandises et d'argent illicites qui soutiennent l'État parallèle.",
-        "quote": "Celui qui contrôle les ports, contrôle la ligne de vie de la nation.",
+        "role": "Haut responsable militaire du Hezbollah / Ancien depute (2005 a 2009)",
+        "summary": "Cette fiche profile Muhammad Haydar, dit Abu Ali Haidar: haut responsable militaire et du Conseil du Jihad du Hezbollah et ancien depute (2005 a 2009). Il n'est pas le ministre du Travail Dr Mohammad Haidar, un autre homme nomme en fevrier 2025. Abu Ali Haidar a ete designe par l'OFAC du Tresor americain comme SDGT le 10 septembre 2019 (SDN ID 27321). Il a ete vise par une frappe aerienne israelienne le 23 novembre 2024 a Basta, Beyrouth. Son sort reste publiquement dispute.",
+        "quote": "Commandant du Hezbollah designe par l'OFAC",
         "sections": [
           {
-            "title": "HÉGÉMONIE AÉROPORTUAIRE",
+            "title": "IDENTITE: PAS LE MINISTRE DU TRAVAIL",
             "content": [
-              "Présumé imposer l'autorité de facto du Hezbollah sur la sécurité aéroportuaire, contournant les douanes et la surveillance de l'État.",
-              "Lié à des réseaux qui transportent de l'argent et des équipements sensibles depuis l'Iran, violant les résolutions de l'ONU.",
-              "Son influence garantit que l'État reste aveugle à l'économie parallèle qui passe par ses propres frontières."
+              "Muhammad Haydar (Abu Ali Haidar) est un responsable militaire du Hezbollah et un ancien depute. Il n'est pas le ministre du Travail en exercice Dr Mohammad Haidar.",
+              "Le presenter comme depute en exercice est obsolete de 17 ans. Son mandat parlementaire s'est acheve en 2009.",
+              "Toute mention du ministere du Travail est retiree de cette fiche. Les deux hommes ne doivent pas etre fusionnes."
             ]
           },
           {
-            "title": "L'ÉCONOMIE PARALLÈLE",
+            "title": "DESIGNATION OFAC SDGT",
             "content": [
-              "Fait partie du réseau gérant le financement du parti, l'isolant de l'effondrement bancaire national.",
-              "La résistance aux réformes du FMI est motivée par la nécessité de protéger ces lignes d'approvisionnement illicites de l'examen international."
+              "Sanctionne par l'OFAC comme terroriste mondial specialement designe le 10 septembre 2019 (SDN ID 27321).",
+              "Identifie dans le materiel de designation americain comme haut cadre militaire du Hezbollah lie au Conseil du Jihad.",
+              "Accuse d'avoir opere dans des structures de securite du Hezbollah qui, selon des critiques, protegeaient l'appareil militaire parallele du parti."
+            ]
+          },
+          {
+            "title": "FRAPPE DE NOVEMBRE 2024 A BEYROUTH",
+            "content": [
+              "Vise par une frappe aerienne israelienne le 23 novembre 2024 a Basta, Beyrouth.",
+              "Les reportages publics sur sa mort eventuelle restent disputes et non confirmes.",
+              "Tant qu'un statut confirme n'est pas etabli, cette fiche le traite comme un commandant du Hezbollah designe par l'OFAC dont le sort apres la frappe reste non resolu."
             ]
           }
         ]
       },
       "amer-bisat": {
         "name": "Amer Bisat",
-        "tag": "LE PROPHÈTE IGNORÉ",
-        "stamp": "PROPHÈTE IGNORÉ",
-        "role": "Économiste / Ancien Responsable du FMI",
-        "summary": "Un économiste mondial de premier plan et cadre de BlackRock qui a diagnostiqué la crise du Liban des années avant l'effondrement. Ses plans de sauvetage complets ont été systématiquement ignorés par l'élite dirigeante, qui a préféré piller les réserves restantes plutôt que de mettre en œuvre les audits judiciaires qu'il exigeait.",
-        "quote": "Ils savaient que le navire coulait et ont choisi de vendre les canots de sauvetage.",
+        "tag": "MINISTRE DE L'ECONOMIE EN EXERCICE",
+        "stamp": "MINISTRE DE L'ECONOMIE",
+        "role": "Ministre de l'Economie et du Commerce (Nomme en fevrier 2025)",
+        "summary": "Ministre de l'Economie et du Commerce en exercice depuis le 8 fevrier 2025 dans le cabinet du Premier ministre Nawaf Salam. Ancien dirigeant de BlackRock et economiste qui a alerte pendant des annees sur l'effondrement du Liban. Il occupe un poste de cabinet en exercice dans la structure de decision. Les registres publics et les constats reglementaires ne etayent pas des accusations de corruption liees au defaut des euro-obligations de 2020. Il porte desormais le bilan du ministere, y compris si le discours de reforme devient application.",
+        "quote": "Ministre de l'Economie en exercice depuis fevrier 2025",
         "sections": [
           {
-            "title": "LA DÉCENNIE PERDUE",
+            "title": "DE L'ALERTE AU SIEGE DU CABINET",
             "content": [
-              "A co-écrit le 'Plan d'Action en 10 Points' avertissant d'une 'décennie perdue' si des contrôles de capitaux immédiats n'étaient pas mis en œuvre en 2020.",
-              "Son exclusion des rôles décisionnels met en évidence l'allergie du régime à la compétence et à la transparence.",
-              "Reste un critique vocal de la 'Lirification' des dépôts, la qualifiant de plus grand transfert de richesse des pauvres vers les riches de l'histoire."
+              "Coauteur du plan d'action en 10 points alertant d'une decennie perdue si des controles de capitaux n'etaient pas imposes en 2020.",
+              "Nomme ministre de l'Economie et du Commerce le 8 fevrier 2025. Il occupe un poste de cabinet en exercice et se trouve dans la structure de decision.",
+              "Ses alertes anterieures sur l'ingenierie financiere de la Banque centrale ont ete ecartees comme du pessimisme jusqu'a l'evaporation de l'epargne des depositaires."
             ]
           },
           {
-            "title": "EXIL TECHNOCRATIQUE",
+            "title": "REDDITION DE COMPTES EN FONCTION",
             "content": [
-              "Représente le vivier de talents de la diaspora dont le Liban a désespérément besoin mais refuse de responsabiliser.",
-              "Ses avertissements concernant le schéma de Ponzi de la Banque Centrale ont été rejetés comme du 'pessimisme' jusqu'à ce que les économies de millions de personnes s'évaporent."
+              "En tant que ministre en exercice, il est responsable de l'application commerciale, de la protection des consommateurs et de savoir si le cabinet Salam livre plus que des communiques.",
+              "Les accusations en ligne autour du defaut des euro-obligations de 2020 n'ont aucune preuve d'organismes de regulation ou d'enquetes, et aucune charge penale ni sanction n'est enregistree.",
+              "Le test de reddition de comptes est la performance en fonction, pas un recit d'exil fabrique."
             ]
           }
         ]
@@ -2141,120 +2149,124 @@
         "name": "Fadi Akiki",
         "tag": "L'INQUISITEUR MILITAIRE",
         "stamp": "INQUISITEUR MILITAIRE",
-        "role": "Commissaire du Gouvernement près le Tribunal Militaire",
-        "summary": "Le marteau judiciaire de l'establishment. En tant que chef du Tribunal Militaire, Akiki est accusé d'utiliser la justice militaire pour cibler des militants, des manifestants et des figures religieuses critiques du Hezbollah, tout en enterrant les enquêtes sur la violence des milices comme les affrontements de Tayyouneh.",
-        "quote": "Au tribunal militaire, les ordres d'en haut pèsent plus lourd que la loi.",
+        "role": "Ancien Commissaire du Gouvernement pres le Tribunal Militaire",
+        "summary": "Ancien commissaire du gouvernement, le procureur en chef pres le Tribunal militaire, remplace en 2025 par le juge Claude Ghanem. Il n'etait pas le chef ni le president du Tribunal militaire. Accuse d'avoir instrumentalise la justice militaire contre des militants, des manifestants et des religieux critiques du Hezbollah, tandis que des enquetes sur la violence milicienne comme les affrontements de Tayyouneh stagnaient. Aucune condamnation definitive n'est affirmee.",
+        "quote": "Les ordres du tribunal militaire au-dessus de la loi",
         "sections": [
           {
             "title": "CIBLAGE DE LA DISSIDENCE",
             "content": [
-              "A tristement détenu l'Archevêque Moussa al-Hajj, confisquant l'aide aux pauvres dans un geste perçu comme une intimidation de l'Église.",
-              "Convoque régulièrement des militants et des journalistes pour 'insulte à la présidence' ou 'trouble à l'ordre public', criminalisant effectivement la liberté d'expression.",
-              "Critiqué par les groupes de défense des droits de l'homme pour l'utilisation de larges accusations de 'terrorisme' pour détenir des manifestants pacifiques."
+              "En tant que procureur en chef (commissaire du gouvernement) pres le Tribunal militaire, il a detenu de facon infame l'archeveque Moussa al-Hajj et confisque de l'aide, un acte largement vu comme une intimidation de l'Eglise.",
+              "Accuse de convoquer regulierement militants et journalistes pour insulte a la presidence ou trouble a l'ordre, criminalisant de fait la parole.",
+              "Critique par des groupes de droits humains pour l'usage de charges larges de terrorisme afin de detenir des manifestants pacifiques."
             ]
           },
           {
-            "title": "JUSTICE SÉLECTIVE",
+            "title": "JUSTICE SELECTIVE",
             "content": [
-              "Accusé de bloquer les enquêtes sur le meurtre de soldats de la paix de la FINUL pour protéger des suspects liés au Hezbollah.",
-              "Son mandat a cimenté la réputation du Tribunal Militaire comme outil de répression politique plutôt que de sécurité nationale."
+              "Accuse d'avoir freine des enquetes sur le meurtre de casques bleus de la FINUL pour proteger des suspects lies au Hezbollah.",
+              "Son mandat a cimente la reputation du Tribunal militaire comme outil de repression politique plutot que de securite nationale.",
+              "Remplace en 2025 par le juge Claude Ghanem comme commissaire du gouvernement."
             ]
           }
         ]
       },
       "najib-mikati": {
         "name": "Najib Mikati",
-        "tag": "LE MILLIARDAIRE TÉFLON",
-        "stamp": "MILLIARDAIRE TÉFLON",
-        "role": "Ancien Premier Ministre / Magnat des Télécoms",
-        "summary": "L'homme le plus riche du Liban et Premier Ministre éternel. Alors que sa ville natale de Tripoli sombrait dans une pauvreté extrême, la richesse de Mikati s'envolait. Impliqué dans les Pandora Papers et sujet d'enquêtes pour blanchiment d'argent en France, il représente la collision du profit privé et de la fonction publique.",
-        "quote": "Les affaires continuent, même pendant que le pays brûle.",
+        "tag": "LE MILLIARDAIRE TEFLON",
+        "stamp": "MILLIARDAIRE TEFLON",
+        "role": "Ancien Premier Ministre / Magnat des Telecoms",
+        "summary": "L'homme le plus riche du Liban et Premier ministre recurrent. Tandis que Tripoli sombrait dans une pauvrete extreme, la fortune de Mikati a explose. Cite dans les Pandora Papers et sous enquete francaise. Des ONG anticorruption ont depose plainte en avril 2024. Le Parquet national financier francais a formellement ouvert son enquete en septembre 2025. Aucune condamnation.",
+        "quote": "Les affaires comme d'habitude pendant que le pays brule",
         "sections": [
           {
-            "title": "ENQUÊTES MONDIALES",
+            "title": "ENQUETES MONDIALES",
             "content": [
-              "Sous enquête des procureurs français depuis 2024 pour blanchiment d'argent et enrichissement illicite impliquant des actifs offshore.",
-              "Cité dans les Pandora Papers pour avoir utilisé des paradis fiscaux pour acheter des propriétés à Monaco pendant que l'économie libanaise s'effondrait.",
-              "Accusé d'avoir bénéficié de prêts au logement subventionnés destinés aux pauvres pour acquérir de l'immobilier de luxe."
+              "Apres une plainte d'ONG en avril 2024, le Parquet national financier francais a formellement ouvert une enquete en septembre 2025 pour blanchiment et enrichissement illicite pretendument lies a des actifs offshore. Aucune condamnation.",
+              "Cite dans les Pandora Papers pour avoir utilise des paradis fiscaux afin d'acheter des biens a Monaco pendant que l'economie libanaise s'effondrait.",
+              "Accuse d'avoir beneficie de prets immobiliers subventionnes destines aux pauvres pour acquerir de l'immobilier de luxe."
             ]
           },
           {
-            "title": "CONFLIT D'INTÉRÊTS",
+            "title": "CONFLIT D'INTERETS",
             "content": [
-              "Son empire des télécommunications a été bâti sur des monopoles d'État accordés pendant l'ère de l'occupation syrienne.",
-              "En tant que PM, il a été accusé de retarder les réformes bancaires nécessaires pour protéger les intérêts de la classe politique propriétaire de banques, y compris lui-même."
+              "Son empire des telecoms s'est bati sur des monopoles d'Etat attribues pendant l'ere de l'occupation syrienne.",
+              "Comme Premier ministre, il a ete accuse de retarder les reformes bancaires pour proteger la classe politique proprietaire de banques, y compris lui-meme."
             ]
           }
         ]
       },
       "alain-bifani": {
         "name": "Alain Bifani",
-        "tag": "LANCEUR D'ALERTE NON RESPONSABILISÉ",
-        "stamp": "LANCEUR D'ALERTE",
-        "role": "Ancien Directeur Général des Finances",
-        "summary": "Le deuxième plus haut responsable financier qui a démissionné en signe de protestation en 2020. Il a été le premier à exposer officiellement le 'schéma de Ponzi' géré par les banques et la Banque Centrale. Vilipendé par l'establishment pour avoir révélé l'ampleur des pertes, il accuse la classe dirigeante d'avoir choisi de faire imploser l'économie plutôt que d'admettre la faillite.",
-        "quote": "Ils ont choisi de sacrifier le peuple pour sauver les actionnaires des banques.",
+        "tag": "CHEF DES FINANCES NON RESPONSABILISE",
+        "stamp": "CHEF DES FINANCES NON RESPONSABILISE",
+        "role": "Ancien Directeur General des Finances",
+        "summary": "Directeur general des Finances pendant environ deux decennies qui se sont achevees dans l'effondrement de 2019 a 2020. Il a demissionne en 2020 puis s'est presente comme le haut fonctionnaire qui a expose le schema de Ponzi bancaire. Cette demission tardive n'efface pas la responsabilite des annees ou il siegeait au sommet du ministere des Finances tandis que dette, subventions et opacite s'accumulaient. Aucune condamnation penale.",
+        "quote": "Vingt ans au coeur du ministere des Finances",
         "sections": [
           {
-            "title": "EXPOSER LES PERTES",
+            "title": "DEUX DECENNIES AU SOMMET",
             "content": [
-              "Architecte du plan de relance du gouvernement de 2020 qui a quantifié pour la première fois le trou de 69 milliards de dollars dans le secteur financier.",
-              "A accusé l'association des banques et le parlement de 'déni organisé' pour saboter les négociations avec le FMI."
+              "A servi comme directeur general des Finances pendant la longue montee vers le defaut, pas comme un lanceur d'alerte exterieur decouvrant le trou apres coup.",
+              "Des critiques disent que la haute direction du ministere des Finances, y compris Bifani, n'a pas arrete les pratiques budgetaires et monetaires qui ont ruine les depositaires.",
+              "Sa demission de 2020 est intervenue alors que l'effondrement etait deja irreversible."
             ]
           },
           {
-            "title": "COLLUSION SYSTÉMIQUE",
+            "title": "DIVULGATION TARDIVE, REDDITION DE COMPTES MINCE",
             "content": [
-              "A témoigné que les politiciens et les banquiers ont conspiré pour faire sortir leur propre argent du pays tout en gelant les comptes des petits déposants.",
-              "Sa démission a signalé la fin de toute tentative interne de réparer le système de l'intérieur."
+              "A aide a chiffrer le trou d'environ 69 milliards de dollars dans le plan de redressement de 2020, puis a quitte ses fonctions.",
+              "A accuse l'association des banques et le Parlement de deni organise. Cette critique n'annule pas les questions sur la gestion du ministere des Finances sous sa direction.",
+              "Aucune charge penale ni condamnation. Le bilan est un echec institutionnel au sommet de la bureaucratie financiere."
             ]
           }
         ]
       },
       "ghazi-zeaiter": {
         "name": "Ghazi Zeaiter",
-        "tag": "LE DÉPUTÉ FUGITIF",
-        "stamp": "DÉPUTÉ FUGITIF",
-        "role": "Député / Ancien Ministre des Travaux Publics",
-        "summary": "Une figure centrale dans l'enquête sur l'explosion du port de Beyrouth. En tant qu'ancien ministre des Travaux publics, il a supervisé le port pendant la période où le nitrate d'ammonium était stocké. Il est devenu le visage de l''immunité parlementaire', refusant de comparaître pour un interrogatoire et poursuivant les juges qui tentent d'enquêter sur lui.",
-        "quote": "L'immunité est mon droit, et je n'y renoncerai pas.",
+        "tag": "LE DEPUTE FUGITIF",
+        "stamp": "DEPUTE FUGITIF",
+        "role": "Depute / Ancien Ministre des Travaux Publics",
+        "summary": "Ancien ministre des Travaux publics et depute accuse de negligence dans l'affaire de l'explosion du port de Beyrouth. Il est devenu le visage de l'immunite parlementaire, refusant les interrogatoires et poursuivant les juges. Le 21 decembre 2026, le juge Tarek Bitar l'a formellement mis en accusation et a recircule le mandat d'arret. Aucune condamnation definitive.",
+        "quote": "L'immunite comme bouclier contre l'enquete du port",
         "sections": [
           {
-            "title": "RECHERCHÉ POUR INTERROGATOIRE",
+            "title": "MIS EN ACCUSATION, MANDAT RECIRCULE",
             "content": [
-              "Visé par un mandat d'arrêt du juge Tarek Bitar, auquel il a réussi à échapper grâce à la protection politique.",
-              "Accusé de négligence ayant entraîné un homicide pour n'avoir pas retiré le matériel explosif bien qu'il ait eu connaissance de sa présence."
+              "Accuse de negligence ayant entraine des homicides pour n'avoir pas retire le nitrate d'ammonium malgre une connaissance alleguee de sa presence.",
+              "Le juge Tarek Bitar a emis un mandat d'arret qu'il a elude pendant des annees sous protection politique.",
+              "Le 21 decembre 2026, Bitar a formellement mis en accusation Ghazi Zeaiter et a recircule le mandat d'arret dans l'affaire de l'explosion du port de Beyrouth."
             ]
           },
           {
             "title": "GUERRE JUDICIAIRE",
             "content": [
-              "Avec Ali Hassan Khalil, il a déposé des dizaines de poursuites pour geler l'enquête sur le port, bloquant avec succès la justice pendant des années.",
-              "Réélu au parlement en 2022, renouvelant l'immunité qui le protège des poursuites."
+              "Avec Ali Hassan Khalil, il a depose des recours pour geler l'enquete du port, retardant la justice pendant des annees.",
+              "Reelu au Parlement en 2022, renouvelant l'immunite qui, selon des critiques, l'a protege des poursuites."
             ]
           }
         ]
       },
       "ibrahim-kanaan": {
         "name": "Ibrahim Kanaan",
-        "tag": "L'AUDITEUR D'ESCROQUERIE",
-        "stamp": "AUDITEUR",
-        "role": "Chef de la Commission des Finances et du Budget",
-        "summary": "Le député vétéran qui a passé des années à 'auditer' des budgets qui ne s'additionnaient jamais. En tant que chef de la Commission des Finances, il a dirigé le défi parlementaire contre le propre plan de redressement financier du gouvernement en 2020, contestant les chiffres des pertes. Ce retard a effectivement torpillé l'accord avec le FMI et permis aux banques de liquider leurs actifs tandis que les déposants se retrouvaient sans rien.",
-        "quote": "Nous devons revérifier les chiffres pendant que le navire coule.",
+        "tag": "AUDITEUR D'ESCROQUERIE",
+        "stamp": "AUDITEUR D'ESCROQUERIE",
+        "role": "President de la Commission des Finances et du Budget du Parlement",
+        "summary": "Depute veteran et president de la Commission des Finances et du Budget du Parlement. Ancien depute du Courant patriotique libre, il a demissionne du CPL le 28 aout 2024. Il a passe des annees a auditer des budgets qui ne tombaient jamais juste et a mene le defi parlementaire de 2020 contre le plan de redressement du gouvernement, contestant les chiffres de pertes. Des critiques disent que ce retard a torpille la voie du FMI et laisse les banques liquider des actifs tandis que les depositaires etaient aneantis. Aucune condamnation penale.",
+        "quote": "Theatre d'audit pendant que le navire coulait",
         "sections": [
           {
-            "title": "LE DIFFÉREND SUR LES PERTES",
+            "title": "LA DISPUTE DES PERTES",
             "content": [
-              "Célèbre pour avoir présidé la commission qui a prétendu que les pertes financières estimées par le gouvernement étaient exagérées, s'alignant sur le lobby bancaire.",
-              "Ses actions ont retardé la reconnaissance de la faillite, coûtant à l'économie des milliards en réserves perdues."
+              "A preside la commission qui a affirme que les estimations officielles de pertes financieres etaient exagerees, s'alignant sur le lobby bancaire.",
+              "Des critiques disent que ces actes ont retarde la reconnaissance de la faillite et coute a l'economie des milliards de reserves perdues."
             ]
           },
           {
             "title": "COUVERTURE POLITIQUE",
             "content": [
-              "Un membre clé du Courant Patriotique Libre qui a fourni la couverture 'technocratique' à l'obstructionnisme politique.",
-              "A supervisé l'emploi de milliers d'embauches illégales dans le secteur public avant les élections."
+              "Ancien depute du Courant patriotique libre (demission du CPL en aout 2024); president de la Commission des Finances et du Budget du Parlement.",
+              "Accuse d'avoir fourni une couverture technocratique a l'obstruction politique et d'avoir supervise des milliers d'embauches illegales dans le secteur public avant les elections."
             ]
           }
         ]
@@ -2263,22 +2275,23 @@
         "name": "Mohammad Raad",
         "tag": "LE MUR DE FER",
         "stamp": "MUR DE FER",
-        "role": "Chef du Bloc Fidélité à la Résistance",
-        "summary": "Le visage sans sourire du Hezbollah au parlement. En tant que chef de son bloc, il délivre les ultimatums du parti à l'État. Il a le plus célèbrement dit aux opposants qui n'étaient pas d'accord avec les choix du parti de 'boire l'eau de la mer', symbolisant la domination de la milice sur le discours politique.",
-        "quote": "Nous avons la patience d'attendre des siècles.",
+        "role": "Chef du Bloc Fidelite a la Resistance",
+        "summary": "Chef du bloc parlementaire du Hezbollah et visage impassible du parti a l'Assemblee. Sanctionne par l'OFAC du Tresor americain comme SDGT depuis le 9 juillet 2019 (SDN ID 26956). Il a livre les ultimatums du parti et dit aux opposants qui rejetaient les choix du Hezbollah de boire l'eau de mer. De 2022 a janvier 2025, son bloc a aide a maintenir la presidence vacante. Joseph Aoun a ete elu le 9 janvier 2025.",
+        "quote": "Le mur de fer parlementaire du Hezbollah",
         "sections": [
           {
-            "title": "VETO PARLEMENTAIRE",
+            "title": "SDGT DE L'OFAC ET VETO PARLEMENTAIRE",
             "content": [
-              "Orchestre le blocage des élections présidentielles en retirant son bloc des sessions pour perdre le quorum.",
-              "Veille à ce qu'aucune législation ne passe qui pourrait menacer l'autonomie militaire ou financière du parti."
+              "Sanctionne par l'OFAC comme SDGT depuis le 9 juillet 2019 (SDN ID 26956).",
+              "De 2022 jusqu'en janvier 2025, il a orchestre le blocage des elections presidentielles en retirant son bloc des seances pour casser le quorum.",
+              "Accuse de veiller a ce qu'aucune legislation ne passe qui pourrait menacer l'autonomie militaire ou financiere du parti."
             ]
           },
           {
-            "title": "EXÉCUTEUR IDÉOLOGIQUE",
+            "title": "EXECUTEUR IDEOLOGIQUE",
             "content": [
-              "Attaque régulièrement les opposants comme 'traîtres' ou 'agents occidentaux' pour faire taire la dissidence.",
-              "Justifie l'économie parallèle et les armes comme essentielles pour la défense nationale."
+              "Attaque regulierement les opposants comme traitres ou agents occidentaux pour faire taire la dissidence.",
+              "Justifie l'economie parallele et les armes illegales comme defense nationale."
             ]
           }
         ]
@@ -2287,46 +2300,49 @@
         "name": "Ali Mamluk",
         "tag": "LE MARIONNETTISTE",
         "stamp": "MARIONNETTISTE",
-        "role": "Chef de la Sécurité Syrienne",
-        "summary": "Un symbole de l'ingérence continue des renseignements syriens au Liban. Inculpé pour avoir comploté des attaques terroristes avec Michel Samaha pour inciter à des conflits sectaires. Bien qu'il soit un officiel étranger, son influence imprègne la structure sécuritaire et politique libanaise, représentant la 'tutelle' qui n'a jamais vraiment pris fin.",
-        "quote": "Le chaos est un outil de contrôle.",
+        "role": "Ancien Chef du Bureau de la Securite Nationale Syrienne (Regime Assad dechu)",
+        "summary": "Ancien chef de la securite syrienne du regime Assad, qui s'est effondre en decembre 2024. Il n'est plus un chef de securite syrien en exercice. Mis en accusation au Liban pour avoir complote des attentats avec Michel Samaha. Condamne par contumace a la perpetuite par un tribunal francais en mai 2024 pour crimes de guerre et crimes contre l'humanite. Sous sanctions americaines et europeennes. Aurait fui la Syrie apres la chute du regime.",
+        "quote": "Le chaos comme outil de controle",
         "sections": [
           {
             "title": "LE COMPLOT SAMAHA-MAMLUK",
             "content": [
-              "Inculpé par le tribunal militaire libanais pour avoir introduit clandestinement des explosifs au Liban pour assassiner des personnalités religieuses et politiques.",
-              "Le complot visait à déclencher une guerre civile pour détourner l'attention du soulèvement en Syrie."
+              "Mis en accusation par le tribunal militaire libanais pour avoir pretendument introduit des explosifs au Liban afin d'assassiner des figures religieuses et politiques.",
+              "Le complot visait a declencher une guerre civile et a detourner l'attention du soulevement syrien."
             ]
           },
           {
-            "title": "EXÉCUTEUR SANCTIONNÉ",
+            "title": "SANCTIONS, CONDAMNATION FRANCAISE ET REGIME TOMBE",
             "content": [
-              "Sous sanctions américaines et européennes pour violations des droits de l'homme en Syrie et activités déstabilisatrices au Liban.",
-              "Maintient des canaux profonds avec des alliés libanais pour s'assurer que Beyrouth reste aligné avec l''Axe de la Résistance'."
+              "Sous sanctions americaines et europeennes pour violations des droits humains en Syrie et activites destabilisatrices au Liban.",
+              "Condamne par contumace par un tribunal francais en mai 2024 et condamne a la perpetuite pour crimes de guerre et crimes contre l'humanite.",
+              "Apres la chute d'Assad en decembre 2024, Mamluk a cesse d'etre un chef de securite syrien en exercice. Les canaux au passe avec des allies libanais appartenaient au regime dechu, pas a une fonction actuelle."
             ]
           }
         ]
       },
       "ali-hassan-khalil-9": {
         "name": "Ali Hassan Khalil",
-        "tag": "L'EXÉCUTEUR FINANCIER",
-        "stamp": "EXÉCUTEUR FINANCIER",
-        "role": "Ancien Ministre des Finances / Député",
-        "summary": "L'exécuteur politique de Nabih Berri et le ministre des Finances ayant servi le plus longtemps pendant l'effondrement. Sanctionné par les États-Unis pour corruption et soutien matériel au Hezbollah. Il est actuellement un fugitif de la justice dans l'enquête sur l'explosion de Beyrouth, pourtant il continue de siéger au parlement, protégé par l'immunité.",
-        "quote": "Je suis immunisé, et le juge est politisé.",
+        "tag": "L'EXECUTEUR FINANCIER",
+        "stamp": "EXECUTEUR FINANCIER",
+        "role": "Ancien Ministre des Finances / Depute",
+        "summary": "Executeur politique de Nabih Berri et ministre des Finances de 2014 a 2020. Sanctionne par les Etats-Unis pour corruption alleguee et soutien materiel au Hezbollah. Le 21 decembre 2026, le juge Tarek Bitar l'a formellement mis en accusation et a recircule le mandat d'arret dans l'affaire du port de Beyrouth. Il reste depute. Aucune condamnation definitive.",
+        "quote": "Immunite revendiquee, juge denonce",
         "sections": [
           {
-            "title": "RECHERCHÉ ET SANCTIONNÉ",
+            "title": "RECHERCHE, MIS EN ACCUSATION ET SANCTIONNE",
             "content": [
-              "Visé par un mandat d'arrêt du juge Tarek Bitar pour l'explosion du port mais a refusé de comparaître, affirmant que le juge n'avait pas l'autorité.",
-              "Sanctionné par le Trésor américain pour avoir exigé des pots-de-vin sur des contrats gouvernementaux et déplacé de l'argent pour le Hezbollah."
+              "Le juge Tarek Bitar a emis un mandat d'arret dans l'affaire de l'explosion du port. Khalil a refuse de comparaitre, affirmant que le juge n'avait pas autorite.",
+              "Le 21 decembre 2026, Bitar a formellement mis en accusation Ali Hassan Khalil et a recircule le mandat d'arret existant.",
+              "Sanctionne par le Tresor americain pour avoir pretendument exige des commissions sur des marches publics et deplace de l'argent pour le Hezbollah."
             ]
           },
           {
-            "title": "INGÉNIEUR FINANCIER",
+            "title": "INGENIERIE FINANCIERE",
             "content": [
-              "A signé les décrets d'ingénierie financière qui ont conduit à l'effondrement du schéma de Ponzi.",
-              "Accusé d'avoir utilisé le Ministère des Finances pour bloquer des nominations et des contrats qui ne profitaient pas à ses alliés politiques."
+              "Ministre des Finances de 2014 a 2020. Il a quitte ses fonctions en janvier 2020 au debut de l'effondrement. Il n'etait pas le ministre des Finances le plus longtemps en poste au total.",
+              "Accuse d'avoir signe des decrets d'ingenierie financiere qui ont alimente l'effondrement de type Ponzi.",
+              "Accuse d'avoir utilise le ministere des Finances pour bloquer des nominations et des marches qui ne profitaient pas a des allies politiques."
             ]
           }
         ]
@@ -2335,22 +2351,23 @@
         "name": "Mohamad Fneish",
         "tag": "LE MINISTRE DU PARTI",
         "stamp": "MINISTRE DU PARTI",
-        "role": "Ancien Ministre de la Réforme Administrative",
-        "summary": "Un ministre vétéran du Hezbollah connu pour son attitude douce qui masque une loyauté intransigeante. Alors qu'il servait comme Ministre de la Réforme Administrative, la bureaucratie de l'État s'est effondrée. Il est souvent la figure utilisée par le parti pour interagir avec les institutions étatiques qu'ils sapent finalement.",
-        "quote": "La réforme est bonne, tant qu'elle ne touche pas à la Résistance.",
+        "role": "Ancien Ministre du Hezbollah (Jeunesse et Sports, Affaires Parlementaires, Reforme Administrative)",
+        "summary": "Ministre veteran du Hezbollah dont le ton doux masquait une loyaute de ligne dure. A occupe la Reforme administrative, puis les Affaires parlementaires (2014 a 2016) et la Jeunesse et les Sports (2016 a 2020). Sanctionne par l'OFAC du Tresor americain comme SDGT (FANICH, Mohamed Abdel-Mottaleb, SDN ID 57616). Tandis qu'il prechait la reforme, la bureaucratie s'effondrait. Aucune condamnation penale distincte n'est affirmee au-dela de la designation OFAC.",
+        "quote": "Une reforme qui n'a jamais touche la Resistance",
         "sections": [
           {
-            "title": "LE SCANDALE DU FRÈRE",
+            "title": "SDGT DE L'OFAC ET LE SCANDALE DU FRERE",
             "content": [
-              "Son frère a été profondément impliqué dans le scandale de la 'Falsification de Médicaments', vendant des médicaments périmés et faux à des patients atteints de cancer.",
-              "Fneish a affirmé qu'il 'lèverait la couverture' de toute personne impliquée, pourtant son frère est resté insaisissable, soulignant le réseau de protection du parti."
+              "Sanctionne par l'OFAC comme SDGT (SDN ID 57616).",
+              "Son frere Abdullatif Fneish a ete profondement implique dans le scandale des medicaments contrefaits, accuse d'avoir vendu des medicaments perimes et faux a des patients atteints de cancer.",
+              "Abdullatif Fneish a ete arrete en fevrier 2013. Il n'est pas reste insaisissable. Fneish a quand meme affirme qu'il leverait la couverture sur quiconque etait implique, une promesse que les critiques disent avoir protege le parti plus que les patients."
             ]
           },
           {
             "title": "CAPTURE INSTITUTIONNELLE",
             "content": [
-              "A veillé à ce que le ministère de la 'Réforme Administrative' ne réforme jamais réellement les pratiques d'embauche sectaires qui profitent à son parti.",
-              "A représenté les intérêts du parti dans les votes du cabinet, s'assurant que la politique de l'État s'alignait sur les axes régionaux."
+              "Accuse d'avoir veille a ce que le ministere de la Reforme administrative ne reforme jamais les recrutements sectaires qui profitent au Hezbollah.",
+              "A represente les interets du parti dans les votes du Conseil des ministres, maintenant la politique de l'Etat alignee sur l'axe arme."
             ]
           }
         ]
@@ -2359,166 +2376,179 @@
         "name": "Emile Lahoud",
         "tag": "LE CAPITAINE SYRIEN",
         "stamp": "CAPITAINE SYRIEN",
-        "role": "Ancien Président du Liban",
-        "summary": "Le Général devenu Président qui a symbolisé l'apogée de l'occupation syrienne. Son mandat a été prolongé de force en 2004, déclenchant les événements qui ont conduit à l'assassinat de Hariri. Il a présidé à la polarisation du pays et à l'enracinement de l'État sécuritaire.",
-        "quote": "Je suis le capitaine du navire, même s'il coule.",
+        "role": "Ancien President du Liban",
+        "summary": "General devenu president qui a symbolise le pic de l'occupation syrienne. Son mandat a ete prolonge de force en 2004, declenchant la crise qui a conduit a l'assassinat de Hariri. Il a preside la polarisation nationale et l'enracinement de l'Etat securitaire.",
+        "quote": "Capitaine d'une ere syrienne qui sombrait",
         "sections": [
           {
-            "title": "L'EXTENSION FORCÉE",
+            "title": "LA PROROGATION FORCEE",
             "content": [
-              "L'extension de son mandat, contrainte par Damas, a violé la constitution et conduit à la Résolution 1559 de l'ONU.",
-              "Est resté aux côtés du régime syrien pendant la Révolution du Cèdre, isolant la présidence de la rue."
+              "La prorogation de son mandat, imposee par Damas, a viole la Constitution et conduit a la resolution 1559 de l'ONU.",
+              "S'est tenu aux cotes du regime syrien pendant la Revolution du Cedre, isolant la presidence de la rue."
             ]
           },
           {
             "title": "PARALYSIE INSTITUTIONNELLE",
             "content": [
-              "A passé ses dernières années au pouvoir à boycotter le gouvernement, établissant le précédent pour les vides politiques qui ont suivi.",
-              "A défendu l''appareil sécuritaire' accusé d'orchestrer des assassinats politiques."
+              "A passe ses dernieres annees au pouvoir a boycotter le gouvernement, creant le precedent des vides politiques suivants.",
+              "A defendu l'appareil de securite accuse d'avoir orchestre des assassinats politiques."
             ]
           }
         ]
       },
       "saad-hariri": {
         "name": "Saad Hariri",
-        "tag": "L'HÉRITIER RÉTICENT",
-        "stamp": "HÉRITIER RÉTICENT",
+        "tag": "L'HERITIER RETICENT",
+        "stamp": "HERITIER RETICENT",
         "role": "Ancien Premier Ministre",
-        "summary": "A hérité d'un empire politique qu'il n'a pas pu maintenir. Ses compromis avec le Hezbollah (le 'Règlement Présidentiel') ont aliéné ses soutiens du Golfe et n'ont pas réussi à stabiliser le Liban. Il s'est retiré de la politique en 2022, laissant la communauté sunnite sans chef et le pays en chute libre.",
-        "quote": "Je suspends mon travail politique.",
+        "summary": "A herite d'un empire politique qu'il n'a pas su maintenir. Ses compromis avec le Hezbollah, dont le reglement presidentiel, ont aliene les parrains du Golfe et n'ont pas stabilise le Liban. Il a suspendu son travail politique en janvier 2022, laissant la communaute sunnite sans chef et le pays en chute libre.",
+        "quote": "Travail politique suspendu, effondrement inacheve",
         "sections": [
           {
-            "title": "LE RÈGLEMENT ÉCHOUÉ",
+            "title": "LE REGLEMENT ECHOUE",
             "content": [
-              "A élu Michel Aoun président en 2016 dans un accord qui a cédé le pouvoir exécutif pour une façade de stabilité.",
-              "Sa capitulation face aux demandes du Hezbollah a conduit l'Arabie Saoudite à couper le soutien financier au Liban."
+              "A soutenu Michel Aoun a la presidence en 2016 dans un deal qui a cede le pouvoir executif contre une facade de stabilite.",
+              "Des critiques disent que sa capitulation face aux exigences du Hezbollah a conduit l'Arabie saoudite a couper le soutien financier au Liban."
             ]
           },
           {
-            "title": "HÉRITAGE ÉCONOMIQUE",
+            "title": "HERITAGE ECONOMIQUE",
             "content": [
-              "Ses gouvernements ont poursuivi les politiques d'emprunt de son père, ignorant les avertissements du krach à venir.",
-              "A démissionné en 2019 sous la pression de la rue, admettant que la classe politique avait échoué."
+              "Ses gouvernements ont poursuivi les politiques d'emprunt de son pere, ignorant les alertes du krach a venir.",
+              "A demissionne en 2019 sous la pression de la rue, admettant que la classe politique avait echoue."
             ]
           }
         ]
       },
       "sleiman-frangieh": {
         "name": "Sleiman Frangieh",
-        "tag": "L'ENFANT DU SYSTÈME",
-        "stamp": "ENFANT DU SYSTÈME",
+        "tag": "L'ENFANT DU SYSTEME",
+        "stamp": "ENFANT DU SYSTEME",
         "role": "Chef du Mouvement Marada",
-        "summary": "Le 'Prince Héritier' du Nord et le candidat préféré du Hezbollah à la présidence. Il se targue de son amitié personnelle avec Bachar al-Assad. Sa candidature a paralysé le parlement pendant des années, car le 'Duo Chiite' refusait d'envisager quelqu'un d'autre.",
-        "quote": "Mon grand-père m'a dit...",
+        "summary": "Chef du mouvement Marada et ancien candidat presidentiel prefere du Hezbollah. Il n'a jamais ete ministre des Travaux publics. Il a occupe la Sante publique, l'Interieur, l'Agriculture, le Logement et les Cooperatives, les Affaires municipales et rurales, et le poste de ministre d'Etat. Marada a controle les Travaux publics via Youssef Fenianos (2016 a 2020). Frangieh a retire sa candidature presidentielle en janvier 2025 et a soutenu Joseph Aoun. Le 18 juin 2026, l'OFAC du Tresor americain a designe Sleiman Antoine Frangie comme SDGT au titre de l'E.O. 13224 (SDN ID 57924) pour assistance materielle au Hezbollah.",
+        "quote": "Dynastie, soutien du Hezbollah, SDGT de l'OFAC",
         "sections": [
           {
-            "title": "LE CHOIX DU HEZBOLLAH",
+            "title": "CHOIX DU HEZBOLLAH, PUIS RETRAIT",
             "content": [
-              "Soutenu par l''Axe de la Résistance' pour la présidence, bloquant tout candidat réformiste.",
-              "Soutient ouvertement la formule 'Armée-Peuple-Résistance' qui légitime les armes du Hezbollah."
+              "A ete le candidat presidentiel prefere du Hezbollah. Cette candidature a paralyse le Parlement pendant des annees tandis que le duo chiite refusait toute alternative.",
+              "S'est retire en janvier 2025 et a soutenu Joseph Aoun, elu le 9 janvier 2025.",
+              "A ouvertement soutenu la formule Armee-Peuple-Resistance qui legitime les armes du Hezbollah. Son amitie publique avec Bachar al-Assad appartenait a l'ere anterieure a la chute d'Assad en decembre 2024."
             ]
           },
           {
-            "title": "SEIGNEUR FÉODAL",
+            "title": "CORRECTION DE LA FAUSSE AFFIRMATION SUR LES TRAVAUX PUBLICS",
             "content": [
-              "A hérité son siège politique de son grand-père et de son père, représentant le système féodal enraciné.",
-              "Son ministère (Travaux Publics) a été notoirement associé aux réseaux de favoritisme corrompus du 'Ministère de l'Asphalte'."
+              "Frangieh n'a jamais ete ministre des Travaux publics. Ce portefeuille a ete occupe pour Marada par Youssef Fenianos de 2016 a 2020.",
+              "Des critiques ont associe le controle de Marada sur les Travaux publics a des reseaux de patronage du ministere de l'Asphalte. Ce bilan appartient au mandat de Fenianos, pas a un ministere de Frangieh qu'il n'a jamais occupe.",
+              "A herite de son siege politique de son grand-pere et de son pere, le modele feodal ancre."
+            ]
+          },
+          {
+            "title": "DESIGNATION OFAC SDGT DU 18 JUIN 2026",
+            "content": [
+              "Sanctionne par l'OFAC le 18 juin 2026 comme SDGT au titre de l'E.O. 13224 (SDN ID 57924) pour assistance materielle au Hezbollah.",
+              "La designation est une action officielle du Tresor americain. Ce n'est pas une condamnation penale libanaise."
             ]
           }
         ]
       },
       "michel-sleiman": {
         "name": "Michel Sleiman",
-        "tag": "LE GÉNÉRAL NEUTRE",
-        "stamp": "GÉNÉRAL NEUTRE",
-        "role": "Ancien Président du Liban",
-        "summary": "Le Président qui a essayé de dissocier le Liban des guerres régionales avec la 'Déclaration de Baabda', pour être ensuite moqué par le Hezbollah comme ayant une logique 'de bois'. Son mandat a vu le début de la crise des réfugiés syriens et l'érosion du monopole de l'État sur la violence.",
-        "quote": "La neutralité est le seul salut.",
+        "tag": "COMMANDANT EN CHEF DEFAILLANT",
+        "stamp": "COMMANDANT DEFAILLANT",
+        "role": "Ancien President du Liban",
+        "summary": "Ancien commandant de l'armee et president (2008 a 2014). A vendu la Declaration de Baabda comme neutralite, puis a echoue a l'appliquer quand le Hezbollah a combattu en Syrie. Sa presidence n'a pas freine les armes du Hezbollah ni la corruption qui a ensuite fait exploser l'Etat. Il a quitte le pouvoir sans successeur et a ouvert le cycle des vides presidentiels. Aucune condamnation penale.",
+        "quote": "Une neutralite qui n'a pas arrete le Hezbollah",
         "sections": [
           {
-            "title": "DÉCLARATION DE BAABDA",
+            "title": "DECLARATION DE BAABDA, ZERO APPLICATION",
             "content": [
-              "Médiateur de l'accord de 2012 pour garder le Liban neutre dans la guerre syrienne, que le Hezbollah a notoirement violé quelques jours plus tard.",
-              "A appelé à une stratégie de défense qui intégrerait les armes du Hezbollah dans l'État, faisant de lui une cible de la milice."
+              "A porte la Declaration de Baabda de 2012 pour tenir le Liban hors de la guerre syrienne. Le Hezbollah l'a violee en quelques jours.",
+              "A appele a une strategie de defense pour integrer les armes du Hezbollah dans l'Etat, puis n'a pas impose cette strategie comme commandant en chef.",
+              "Des critiques disent que la declaration est devenue un slogan tandis que la milice gardait son arsenal et son front syrien."
             ]
           },
           {
-            "title": "ISOLEMENT POLITIQUE",
+            "title": "UNE PRESIDENCE QUI N'A PAS AFFRONTE L'EFFONDREMENT",
             "content": [
-              "A quitté ses fonctions sans successeur, commençant le cycle des vides présidentiels.",
-              "Son influence a diminué alors que la polarisation politique entre le 8 Mars et le 14 Mars détruisait le centre."
+              "Son mandat de 2008 a 2014 n'a pas freine le Hezbollah ni les reseaux de corruption qui ont capture les ministeres.",
+              "A quitte le pouvoir sans successeur, ouvrant le cycle du vide presidentiel.",
+              "La crise des refugies syriens et l'erosion du monopole de l'Etat sur la violence se sont accelerees sous sa presidence."
             ]
           }
         ]
       },
       "salim-sfeir": {
         "name": "Salim Sfeir",
-        "tag": "LE ROI DES BANQUIERS",
-        "stamp": "ROI DES BANQUIERS",
-        "role": "Président de l'Association des Banques",
-        "summary": "Le président provocateur de l'Association des Banques du Liban (ABL). Il a mené la campagne coordonnée pour tuer le plan de redressement financier Lazard du gouvernement qui aurait tenu les banques responsables. Au lieu de cela, il a fait pression pour la 'Lirification', anéantissant les économies des gens pour sauver les propriétaires de banques.",
-        "quote": "Les banques vont bien, les rumeurs sont le problème.",
+        "tag": "LE DENI",
+        "stamp": "DENI",
+        "role": "President de l'Association des Banques",
+        "summary": "Visage de la campagne de deni bancaire. Toujours president de l'Association des banques du Liban, reconduit en septembre 2026 pour un quatrieme mandat. Fin 2019, il a affirme publiquement que l'argent est en securite et que l'argent est la tandis que les banques fermaient leurs portes. Il a mene le lobbying contre le plan du FMI, protegeant les actionnaires bancaires au detriment des depositaires. Aucune condamnation penale.",
+        "quote": "Le deni comme politique bancaire",
         "sections": [
           {
-            "title": "ARCHITECTE DU DÉNI",
+            "title": "DENI ORGANISE",
             "content": [
-              "A déclaré de manière infâme que l'argent des déposants était en sécurité alors que les banques imposaient des contrôles de capitaux informels.",
-              "A mobilisé l'influence politique pour empêcher tout audit judiciaire des comptes bancaires."
+              "A mene la campagne pour torpiller le plan de redressement Lazard de 2020, arguant que l'Etat, et non les banques, devait porter les pertes.",
+              "Fin 2019, il a selon des informations declare que l'argent est la et que l'argent est en securite, quelques jours avant que les banques n'imposent des controles de capitaux totaux. Ces phrases sont des propos publics attribues, pas un constat judiciaire de fraude."
             ]
           },
           {
-            "title": "TRAHISON DES DÉPOSANTS",
+            "title": "PROTECTION DES ACTIONNAIRES",
             "content": [
-              "A déplacé ses actifs personnels à l'étranger tout en bloquant l'accès des déposants ordinaires à leurs économies.",
-              "Son plan pour 'contribuer à l'État' visait effectivement à vendre les actifs publics pour couvrir les pertes des banques."
+              "Accuse d'avoir privilegie le capital bancaire au detriment de l'epargne de toute une vie de millions de Libanais.",
+              "Des critiques disent que ses assurances ont gaslighte une population qui a tout perdu.",
+              "Reconduit a la tete de l'ABL en septembre 2026. Le lobby du deni tient encore le micro."
             ]
           }
         ]
       },
       "marwan-kheireddine": {
         "name": "Marwan Kheireddine",
-        "tag": "LE GESTIONNAIRE VÉREUX",
-        "stamp": "GESTIONNAIRE VÉREUX",
-        "role": "PDG d'Al-Mawarid Bank / Ancien Ministre",
-        "summary": "Le banquier politique par excellence. Tout en bloquant l'accès des déposants à leur argent, il a acheté un penthouse de 10 millions de dollars à Manhattan à la star la plus brillante d'Hollywood, Jennifer Lawrence. Il a été inculpé en France pour association de malfaiteurs et blanchiment d'argent.",
-        "quote": "Je crois aux opportunités d'investissement.",
+        "tag": "LE JEUNE TURC",
+        "stamp": "JEUNE TURC",
+        "role": "President d'AM Bank",
+        "summary": "Ancien ministre et banquier devenu defenseur agressif du secteur bancaire. Place sous enquete formelle en France en avril 2023 dans l'affaire Salameh pour blanchiment et association de malfaiteurs pretendus. Aucune condamnation. Il est ensuite revenu a Beyrouth. Il s'est presente aux legislatives de 2022 sur une plateforme de protection des depositaires et a perdu.",
+        "quote": "Banques defendues, depositaires quand meme aneantis",
         "sections": [
           {
-            "title": "STYLE DE VIE LUXUEUX",
+            "title": "MISE EN EXAMEN FRANCAISE, AUCUNE CONDAMNATION",
             "content": [
-              "Son achat de l'appartement à NY pendant la pire crise financière de l'histoire moderne est devenu un symbole de la déconnexion de l'élite.",
-              "A utilisé sa position pour faire sortir de l'argent pour sa famille et son cercle politique alors que les banques étaient fermées au public."
+              "Mis en examen en France en avril 2023 pour participation pretendue a une association de malfaiteurs et blanchiment lies a Riad Salameh. Aucune condamnation.",
+              "Accuse d'avoir falsifie des registres pour cacher la fortune de Salameh dans sa banque.",
+              "Revenu a Beyrouth apres la procedure francaise. L'affaire reste une mise en examen, pas une condamnation."
             ]
           },
           {
-            "title": "POURSUITE JUDICIAIRE",
+            "title": "LIRIFICATION",
             "content": [
-              "Fait l'objet d'enquêtes dans plusieurs juridictions pour son rôle dans l'aide apportée à Riad Salameh pour blanchir des fonds publics.",
-              "A perdu sa candidature parlementaire en 2022 face à un candidat du changement mais reste un acteur puissant en coulisses."
+              "Defenseur vocal de la lirification, forcant les depositaires a retirer des dollars en monnaie locale effondree.",
+              "Connu pour des attaques mediatiques agressives contre quiconque critiquait les banques."
             ]
           }
         ]
       },
       "raja-salameh": {
         "name": "Raja Salameh",
-        "tag": "LE FRÈRE PORTEUR DE VALISE",
-        "stamp": "PORTEUR DE VALISE",
-        "role": "Frère de Riad Salameh",
-        "summary": "Le frère cadet de l'ombre de Riad Salameh. Il était le bénéficiaire de 'Forry Associates', une société écran qui a reçu plus de 330 millions de dollars de commissions de la Banque Centrale pour ne faire absolument aucun travail. Il aurait servi de canal par lequel les fonds publics volés ont été blanchis dans l'immobilier européen.",
-        "quote": "Je suis juste un homme d'affaires.",
+        "tag": "LE CONDUIT",
+        "stamp": "CONDUIT",
+        "role": "Frere de l'ancien gouverneur de la Banque centrale Riad Salameh",
+        "summary": "Frere cadet de l'ancien gouverneur de la Banque centrale Riad Salameh et proprietaire de Forry Associates. Accuse d'avoir recu plus de 300 millions de dollars de commissions illicites de la Banque centrale et de les avoir canalisees a l'etranger. Arrete au Liban en 2022 puis libere sous caution. Mis en examen en France en 2024. Jamais arrete en France. Sanctionne par les Etats-Unis, le Royaume-Uni et le Canada le 10 aout 2023 (OFAC SDN ID 44581). Aucune condamnation definitive.",
+        "quote": "Commissions Forry et le tuyau familial",
         "sections": [
           {
-            "title": "LE SCANDALE FORRY",
+            "title": "FORRY ASSOCIATES",
             "content": [
-              "A signé un contrat secret avec la Banque Centrale qui a détourné des millions de fonds publics vers ses comptes offshore.",
-              "Arrêté brièvement en 2022 mais libéré sous une caution record, probablement payée avec les fonds volés eux-mêmes."
+              "Accuse d'avoir signe un contrat secret avec la Banque centrale qui a genere des millions de commissions pour un travail pretendument inexistant.",
+              "Arrete au Liban en 2022 (puis libere sous caution), mis en examen en France en 2024, et sanctionne par les Etats-Unis, le Royaume-Uni et le Canada en aout 2023. Il n'a pas ete arrete en France."
             ]
           },
           {
-            "title": "RÉSEAU IMMOBILIER",
+            "title": "AFFAIRE DE FAMILLE",
             "content": [
-              "A géré un vaste empire immobilier en France, en Allemagne et au Royaume-Uni acheté avec des fonds prétendument détournés du peuple libanais.",
-              "A agi comme façade financière pour masquer la richesse illicite de son frère."
+              "Son arrestation au Liban a fissure l'aura d'intouchabilite autour de la famille Salameh.",
+              "Accuse d'avoir utilise de l'immobilier a Paris et a Londres pour blanchir les produits du detournement allegue. Aucune condamnation definitive."
             ]
           }
         ]
@@ -2527,70 +2557,75 @@
         "name": "Salim Jreissati",
         "tag": "LE CONSEILLER DU PALAIS",
         "stamp": "CONSEILLER",
-        "role": "Ancien Ministre de la Justice / Conseiller Présidentiel",
-        "summary": "L'esprit juridique derrière les excès du palais présidentiel. En tant que Ministre de la Justice, il a méthodiquement politisé le système judiciaire, l'utilisant pour régler des comptes avec des opposants politiques et protéger des alliés. Célèbre pour son ingérence dans les nominations judiciaires afin d'assurer la loyauté envers le Courant Patriotique Libre.",
-        "quote": "La loi est ce que nous disons qu'elle est.",
+        "role": "Ancien Ministre de la Justice",
+        "summary": "Ancien ministre de la Justice (2016 a 2019) et conseiller senior de l'ancien president Michel Aoun. Des critiques et des groupes de droits l'ont accuse d'interference politique dans la justice. Il a ete nomme aux cotes de Gebran Bassil dans une plainte civile de 2022 aux Etats-Unis deposee par des plaignants prives. Il n'est pas sanctionne par l'OFAC du Tresor americain. Aucune condamnation penale.",
+        "quote": "La loi telle que la presidence l'interpretait",
         "sections": [
           {
-            "title": "INGÉRENCE JUDICIAIRE",
+            "title": "ACCUSATIONS D'INTERFERENCE JUDICIAIRE",
             "content": [
-              "A fait pression sur les juges pour arrêter les enquêtes impliquant ses alliés politiques.",
-              "A joué un rôle clé dans le blocage des formations judiciaires qui auraient renforcé l'indépendance de la justice."
+              "Des critiques et des groupes de droits l'ont accuse d'interference politique dans la justice et d'avoir utilise le ministere de la Justice pour proteger des allies. Ce sont des accusations, pas un constat de sanctions.",
+              "Accuse d'avoir fait pression sur des juges pour liberer des assistants de financiers du Hezbollah. Aucune condamnation.",
+              "Il ne figure pas sur la liste SDN de l'OFAC. Les affirmations selon lesquelles le Tresor americain l'aurait sanctionne pour corruption ou interference judiciaire sont fausses et retirees."
             ]
           },
           {
-            "title": "RÉPRESSION DE LA PAROLE",
+            "title": "LE BOUCLIER DU PRESIDENT ET LA PLAINTE CIVILE DE 2022",
             "content": [
-              "A poursuivi des militants et des journalistes pour 'insulte à la présidence' et 'atteinte au prestige de l'État'.",
-              "A transformé le Ministère de la Justice en un outil de répression politique plutôt que de protection des droits."
+              "Nomme aux cotes de Gebran Bassil dans une plainte civile de 2022 aux Etats-Unis deposee par des plaignants prives alleguant enlevement et torture. Cette plainte n'est ni une poursuite du ministere de la Justice americain ni une sanction de l'OFAC.",
+              "Accuse d'avoir redige des theories juridiques justifiant la paralysie du gouvernement et bloquant des nominations.",
+              "A agi comme gardien presidentiel, accuse de filtrer des dossiers juridiques pour servir des agendas politiques."
             ]
           }
         ]
       },
       "ghassan-oueidat": {
         "name": "Ghassan Oueidat",
-        "tag": "LE GARDIEN DU SYSTÈME",
+        "tag": "LE GARDIEN DU SYSTEME",
         "stamp": "GARDIEN",
-        "role": "Ancien Procureur Général",
-        "summary": "Le gardien juridique du régime. Célèbre pour avoir porté le coup de grâce à l'enquête sur l'explosion du port en libérant tous les détenus et en contre-attaquant le juge d'instruction Tarek Bitar. Il personnifie comment l'État profond se protège de la responsabilité.",
-        "quote": "L'affaire est close.",
+        "role": "Ancien Procureur General pres la Cour de Cassation (Retraite en fevrier 2024)",
+        "summary": "Ancien procureur general pres la Cour de cassation, retraite en fevrier 2024 et remplace par Jamal al-Hajjar. Il a poursuivi le juge Tarek Bitar et ordonne la liberation des detenus de l'explosion du port, un acte que les critiques ont qualifie de coup contre l'enquete. L'enquete n'a pas pris fin. Bitar l'a reprise en 2025. Le 21 decembre 2026, Bitar a formellement mis en accusation Oueidat et a emis un mandat d'arret par contumace. Aucune condamnation definitive.",
+        "quote": "Le pouvoir du procureur sur l'enquete du port",
         "sections": [
           {
-            "title": "LE COUP DU PORT",
+            "title": "LE COUP CONTRE L'ENQUETE DU PORT",
             "content": [
-              "Dans une démarche sans précédent, a ordonné la libération des 17 suspects dans l'affaire de l'explosion du port, outrepassant son autorité légale.",
-              "A imposé une interdiction de voyager au juge enquêtant sur l'explosion, gelant effectivement la justice."
+              "A emis une circulaire ordonnant aux forces de securite de ne pas executer les mandats du juge Bitar, paralysant l'enquete.",
+              "S'est recuse en raison de liens familiaux avec un ministre mis en cause, puis est revenu ecraser l'enquete quand elle a vise des allies.",
+              "A ordonne la liberation des detenus de l'explosion du port. Des experts juridiques l'ont decrit comme un coup contre la justice."
             ]
           },
           {
-            "title": "ENTERRER LES DOSSIERS",
+            "title": "LA RETRAITE N'A PAS CLOS LA REDDITION DE COMPTES",
             "content": [
-              "A classé de multiples enquêtes sur la corruption financière et le blanchiment d'argent.",
-              "A refusé de coopérer avec les enquêtes européennes sur les crimes financiers de Riad Salameh."
+              "Retraite en fevrier 2024. Les affirmations selon lesquelles il aurait effectivement mis fin a la reddition de comptes pour le crime du port sont obsoletes.",
+              "Le juge Bitar a repris l'enquete en 2025.",
+              "Le 21 decembre 2026, Bitar a formellement mis en accusation Ghassan Oueidat et a emis un mandat d'arret par contumace dans l'affaire de l'explosion du port de Beyrouth."
             ]
           }
         ]
       },
       "youssef-fenianos": {
         "name": "Youssef Fenianos",
-        "tag": "LE MINISTRE SANCTIONNÉ",
-        "stamp": "MINISTRE SANCTIONNÉ",
+        "tag": "LE MINISTRE SANCTIONNE",
+        "stamp": "MINISTRE SANCTIONNE",
         "role": "Ancien ministre des Travaux publics",
-        "summary": "Figure clé du Mouvement Marada, il était ministre des Travaux publics lorsque le nitrate d'ammonium était entreposé au port. Le Trésor américain l'a sanctionné pour avoir canalisé des fonds publics vers le Hezbollah et pour corruption.",
-        "quote": "Des travaux publics pour des gains privés.",
+        "summary": "Figure du mouvement Marada qui a ete ministre des Travaux publics de 2016 a 2020, lorsque le nitrate d'ammonium restait au port. Sanctionne par l'OFAC du Tresor americain comme SDGT en septembre 2020 (SDN ID 29677) pour avoir pretendument canalise des fonds publics vers le Hezbollah et s'etre livre a la corruption. Le 21 decembre 2026, le juge Tarek Bitar l'a formellement mis en accusation et a recircule le mandat d'arret. Aucune condamnation definitive.",
+        "quote": "Travaux publics, gains prives",
         "sections": [
           {
-            "title": "SANCTIONS AMÉRICAINES",
+            "title": "SANCTIONS AMERICAINES",
             "content": [
-              "Sanctionné par l'OFAC pour avoir fourni un soutien matériel au Hezbollah et veillé à ce que le parti obtienne des marchés publics.",
-              "Il est accusé d'avoir fait passer la loyauté partisane avant la sécurité publique et d'avoir ignoré les alertes sur les matières explosives au port."
+              "Sanctionne par l'OFAC en septembre 2020 comme SDGT (SDN ID 29677) pour avoir pretendument fourni un soutien materiel au Hezbollah et oriente des marches publics.",
+              "Accuse d'avoir privilegie la loyaute partisane sur la securite publique et d'avoir ignore les alertes sur le materiel explosif au port."
             ]
           },
           {
-            "title": "RESPONSABILITÉ AU PORT",
+            "title": "MISE EN ACCUSATION DU PORT",
             "content": [
-              "Mis en cause pour négligence par le juge d'instruction pour ne pas avoir sécurisé le port alors qu'il connaissait le danger.",
-              "Il a refusé de se présenter à un interrogatoire, protégé par l'immunité accordée par ses alliés politiques."
+              "Mis en cause pour negligence pour n'avoir pretendument pas securise le port malgre la connaissance du danger.",
+              "A refuse de comparaitre, protege par des allies politiques.",
+              "Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation Youssef Fenianos et a recircule le mandat d'arret."
             ]
           }
         ]
@@ -2600,21 +2635,22 @@
         "tag": "LE CHEF DU RENSEIGNEMENT",
         "stamp": "CHEF RENSEIGNEMENT",
         "role": "Ancien Chef du Renseignement Militaire",
-        "summary": "Le chef du renseignement militaire de l'ombre qui a opéré en arrière-plan pendant des années. Accusé d'utiliser son appareil pour espionner les militants et les journalistes plutôt que de protéger la sécurité nationale. Son mandat a été marqué par la répression des libertés civiles et la montée des tribunaux militaires pour les civils.",
-        "quote": "La sécurité passe avant la liberté.",
+        "summary": "Ancien chef du renseignement de l'armee qui a opere pendant des annees de guerre de debordement et de vetos miliciens. Critique pour l'opacite du travail de renseignement. Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation Edmond Fadel et a emis un mandat d'arret dans l'affaire de l'explosion du port de Beyrouth. Aucune condamnation definitive.",
+        "quote": "Le renseignement et ce qui a ete ignore",
         "sections": [
           {
-            "title": "SURVEILLANCE DES CIVILS",
+            "title": "LA BOITE NOIRE DE LA SECURITE",
             "content": [
-              "A supervisé l'expansion de la surveillance militaire pour inclure les militants politiques et les critiques de l'armée.",
-              "Le renseignement militaire a été utilisé pour intimider les manifestants lors du soulèvement de 2015."
+              "A dirige le renseignement de l'armee pendant le debordement de la guerre syrienne au Liban.",
+              "Critique pour l'opacite des operations de renseignement et le traitement des detenus islamistes."
             ]
           },
           {
-            "title": "ABUS DE POUVOIR",
+            "title": "MISE EN ACCUSATION POUR L'EXPLOSION DU PORT",
             "content": [
-              "A élargi le mandat des tribunaux militaires pour juger des journalistes et des mineurs, violant les droits de l'homme fondamentaux.",
-              "A opéré avec une autonomie quasi totale vis-à-vis du contrôle civil."
+              "Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation Edmond Fadel et a emis un mandat d'arret dans l'enquete sur l'explosion du port de Beyrouth.",
+              "Represente l'architecture de securite restee en place tandis que la bombe du port restait stockee.",
+              "Aucune condamnation definitive. La mise en accusation de decembre 2026 est une charge formelle, pas un verdict."
             ]
           }
         ]
@@ -2624,213 +2660,227 @@
         "tag": "LE SUCCESSEUR SILENCIEUX",
         "stamp": "SUCCESSEUR SILENCIEUX",
         "role": "Ancien Chef du Renseignement Militaire",
-        "summary": "A succédé à Edmond Fadel, poursuivant les mêmes politiques de militarisation. Sous sa direction, le renseignement militaire a continué d'agir comme une police politique. Critiqué pour ne pas avoir empêché les cellules terroristes et pour son implication dans les querelles politiques internes.",
-        "quote": "L'Armée est une ligne rouge.",
+        "summary": "A succede a Edmond Fadel comme chef du renseignement de l'armee. Sa nomination a ete un bras de fer politique, preuve que meme les postes sensibles de securite etaient traites comme un butin. Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation Camille Daher et a emis un mandat d'arret dans l'affaire de l'explosion du port de Beyrouth. Aucune condamnation definitive.",
+        "quote": "La securite comme reglement negocie",
         "sections": [
           {
-            "title": "RÉPRESSION CONTINUE",
+            "title": "NOMINATION POLITIQUE",
             "content": [
-              "A maintenu la politique de convocation des militants pour interrogatoire sur des publications sur les réseaux sociaux.",
-              "A défendu l'usage excessif de la force contre les manifestants pacifiques."
+              "Son accession au renseignement militaire a ete negociee par deal politique plutot que par le seul merite.",
+              "A opere sous l'equilibre sectaire qui, selon des critiques, empechait l'armee de confronter les grandes milices."
             ]
           },
           {
-            "title": "ÉCHECS DU RENSEIGNEMENT",
+            "title": "MISE EN ACCUSATION POUR L'EXPLOSION DU PORT",
             "content": [
-              "A fait face aux critiques pour l'incapacité de l'appareil à prévoir ou arrêter les brèches de sécurité majeures.",
-              "Préoccupé par les manœuvres politiques internes plutôt que par la lutte contre les menaces extérieures."
+              "Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation Camille Daher et a emis un mandat d'arret dans l'enquete sur l'explosion du port de Beyrouth.",
+              "Accuse par des militants de surveiller la societe civile plutot que de se concentrer uniquement sur les menaces exterieures.",
+              "Aucune condamnation definitive. Le mandat de decembre 2026 est un acte judiciaire formel, pas un verdict."
             ]
           }
         ]
       },
       "najah-wakim": {
         "name": "Najah Wakim",
-        "tag": "LE DÉMAGOGUE",
-        "stamp": "DÉMAGOGUE",
-        "role": "Ancien Député / Chef du Mouvement du Peuple",
-        "summary": "Un politicien vétéran qui a construit sa carrière sur la rhétorique populiste et les théories du complot. Tout en se positionnant comme anti-establishment, son alignement étroit avec le Hezbollah et le régime syrien le place fermement dans l''Axe'. Il est passé maître dans l'art de détourner la colère publique légitime vers des agendas politiques étroits.",
-        "quote": "Le complot est partout.",
+        "tag": "OPPOSITION SELECTIVE",
+        "stamp": "OPPOSITION SELECTIVE",
+        "role": "Ancien Depute / Auteur",
+        "summary": "Ancien depute et auteur de Mains noires (1998), un livre qui a attaque la corruption de l'ere Hariri. Ce bilan ne fait pas de lui une figure neutre de reddition de comptes. Des critiques citent ses alignements regionaux et son indignation selective. Il n'existe aucune condamnation penale, charge formelle, mise en accusation ni constat etaye de corruption personnelle contre Najah Wakim.",
+        "quote": "Opposition bruyante, aucune charge formelle",
         "sections": [
           {
-            "title": "THÉORIES DU COMPLOT",
+            "title": "MAINS NOIRES, CIBLES SELECTIVES",
             "content": [
-              "Attribue chaque échec national à d'obscurs complots extérieurs, absolvant l'élite dirigeante de toute responsabilité.",
-              "A promu des récits trompeurs pour discréditer le soulèvement du 17 octobre."
+              "A ecrit Mains noires a la fin des annees 1990, nommant la corruption d'apres-guerre alors que cela avait un cout politique.",
+              "A fait face a des pressions politiques et a des menaces judiciaires pour avoir nomme des noms. Cette histoire est reelle. Ce n'est pas un permis de le traiter comme un saint de l'opposition.",
+              "Des critiques disent que ses alignements ulterieurs ont mine l'independance que son livre revendiquait."
             ]
           },
           {
-            "title": "L'HOMME DE LA SYRIE",
+            "title": "AUCUNE CHARGE FORMELLE",
             "content": [
-              "Un fervent défenseur de l'influence syrienne au Liban, même pendant les périodes de répression brutale.",
-              "Utilise sa rhétorique 'nationaliste' pour justifier l'ingérence étrangère dans les affaires libanaises."
+              "Aucune condamnation penale, charge formelle, mise en accusation ni allegation etayee de corruption personnelle n'est enregistree.",
+              "Cette fiche reste dans le jeu pour des questions de responsabilite politique, pas parce qu'un tribunal l'aurait declare coupable de pillage.",
+              "Le label d'opposant n'est pas une immunite face au scrutiny."
             ]
           }
         ]
       },
       "wafic-safa": {
         "name": "Wafic Safa",
-        "tag": "L'EXÉCUTEUR",
-        "stamp": "EXÉCUTEUR",
-        "role": "Chef de l'Unité de Liaison du Hezbollah",
-        "summary": "L'homme fort du Hezbollah pour les basses œuvres. En tant que chef de l'unité de sécurité, il gère les relations du parti avec les services de sécurité libanais et la justice. Célèbre pour avoir menacé le juge Tarek Bitar directement au Palais de Justice ('Nous allons te déraciner'). Il représente la main de fer du parti sur l'État.",
-        "quote": "Nous allons te déraciner.",
+        "tag": "L'EXECUTEUR",
+        "stamp": "EXECUTEUR",
+        "role": "Ancien Chef de l'Unite de Liaison et de Coordination du Hezbollah (Demission en fevrier 2026)",
+        "summary": "Ancien chef de l'Unite de liaison et de coordination du Hezbollah. Le Hezbollah a accepte sa demission en fevrier 2026 dans le cadre d'une restructuration interne. Il etait le canal du parti vers l'Etat libanais et les diplomates etrangers. Sanctionne par l'OFAC du Tresor americain comme SDGT depuis juillet 2019 (SDN ID 26957). Infame pour une menace alleguee contre le juge Tarek Bitar. Safa a nie la menace. Aucune condamnation penale distincte n'est affirmee au-dela de la designation OFAC.",
+        "quote": "Aurait dit a Bitar: nous allons vous deraciner",
         "sections": [
           {
-            "title": "INTIMIDATION JUDICIAIRE",
+            "title": "MENACE ALLEGUEE CONTRE LA JUSTICE",
             "content": [
-              "Est entré au Palais de Justice et a ouvertement menacé l'enquêteur principal de l'explosion du port, conduisant au gel de l'enquête.",
-              "Intervient régulièrement dans les nominations sécuritaires et judiciaires pour assurer les intérêts du parti."
+              "Le journaliste Radwan Mortada a rapporte que Safa aurait dit au juge Bitar: nous allons vous deraciner. Safa a nie la menace. C'est une declaration alleguee, pas une citation verifiee et autonome.",
+              "Accuse d'avoir agi comme l'executeur qui tenait les institutions de l'Etat loin des lignes rouges du Hezbollah."
             ]
           },
           {
-            "title": "RÉSEAU DE SANCTIONS",
+            "title": "INTERMEDIAIRE SANCTIONNE, PUIS DEMISSION",
             "content": [
-              "Sanctionné par les États-Unis pour son rôle dans le trafic de drogue et d'armes et l'utilisation des ports libanais comme bases logistiques pour le parti.",
-              "Gère un vaste réseau de faveurs et de menaces pour garder les alliés dans le rang et réduire les opposants au silence."
+              "Sanctionne par l'OFAC comme SDGT depuis juillet 2019 (SDN ID 26957) pour avoir pretendument exploite ports et frontieres pour la contrebande.",
+              "Accuse de controler des douanes paralleles permettant au parti de contourner taxes et controle de l'Etat.",
+              "A demissionne de la tete de l'Unite de liaison et de coordination en fevrier 2026. La designation OFAC demeure."
             ]
           }
         ]
       },
       "sobhi-tabbara": {
         "name": "Sobhi Tabbara",
-        "tag": "L'AVOCAT DE L'ÉTAT",
-        "stamp": "AVOCAT DE L'ÉTAT",
-        "role": "Conseiller juridique / Avocat",
-        "summary": "Avocat de premier plan souvent chargé de représenter l'État dans ses dossiers les plus controversés. Il a été critiqué pour avoir défendu les intérêts de l'establishment politique sous couvert de défendre l'État, en particulier dans des affaires de crimes financiers et d'explosion du port, agissant de fait comme un bouclier juridique du régime.",
-        "quote": "Je défends l'institution, pas l'individu.",
+        "tag": "BANQUIER PRIVE",
+        "stamp": "BANQUIER PRIVE",
+        "role": "Banquier prive / Ancien chef HSBC pour le MENA",
+        "summary": "Banquier prive libano-suisse, pas avocat ni avocat de l'Etat. Ancien chef de marche mondial pour le MENA chez HSBC Global Private Banking a Geneve. A rejoint HBK Investments Advisory comme associe en fevrier 2024. Des reportages ont scrute la gestion AML de HSBC Private Banking sur des comptes PPE libanais lies a Riad Salameh. Tabbara ne fait face a aucune condamnation penale ni sanction.",
+        "quote": "Banquier prive, scrutiny PPE, aucune condamnation",
         "sections": [
           {
-            "title": "DÉFENDRE L'ESTABLISHMENT",
+            "title": "VRAIE CARRIERE: HSBC GENEVE, PUIS HBK",
             "content": [
-              "Il a représenté l'État libanais dans des batailles juridiques contre des sociétés étrangères et des enquêtes internes de corruption, en privilégiant souvent l'image du régime plutôt que la responsabilité.",
-              "Ses manoeuvres juridiques sont vues par ses critiques comme des tactiques pour retarder la justice et enterrer des dossiers sensibles dans des contentieux sans fin."
+              "A travaille comme chef de marche mondial pour le MENA chez HSBC Global Private Banking a Geneve. Il n'est pas l'avocat de l'Etat et n'a jamais eu cette carriere juridique inventee.",
+              "Nomme associe chez HBK Investments Advisory en fevrier 2024.",
+              "Des reportages publics, dont The National en avril 2025, ont examine la gestion AML de HSBC sur des comptes lies a Riad Salameh. Ce scrutiny est institutionnel. Ce n'est pas une condamnation de Tabbara."
             ]
           },
           {
-            "title": "CONFLIT D'INTÉRÊTS",
+            "title": "AUCUNE CONDAMNATION, AUCUNE SANCTION",
             "content": [
-              "Il est accusé de naviguer sur la ligne ténue entre cabinet privé et représentation publique, au service des responsables mêmes qui l'ont nommé.",
-              "Il fait partie du cercle juridique qui rédige les failles permettant aux politiciens d'échapper aux poursuites."
+              "Aucune condamnation penale ni sanction n'est enregistree contre Sobhi Tabbara.",
+              "Cette fiche suit des reportages publics verifies sur HSBC Private Banking et les comptes politiquement exposes libanais, pas une biographie judiciaire fabriquee.",
+              "Les questions de reddition de comptes appartiennent au canal bancaire qui a deplace l'argent des PPE, pas a une legende inventee d'avocat de l'Etat."
             ]
           }
         ]
       },
       "abbas-ibrahim": {
         "name": "Abbas Ibrahim",
-        "tag": "LE MÉDIATEUR",
-        "stamp": "MÉDIATEUR",
-        "role": "Ancien Chef de la Sûreté Générale",
-        "summary": "Le diplomate-sécuritaire qui aspirait à être plus qu'un simple général. A joué le rôle de 'pompier' du régime, négociant des accords d'otages et des dossiers politiques épineux. Sa carrière a pris fin lorsqu'il a tenté d'échapper à sa responsabilité dans l'explosion du port.",
-        "quote": "Je ne suis pas au-dessus de la loi, mais...",
+        "tag": "LE MEDIATEUR",
+        "stamp": "MEDIATEUR",
+        "role": "Ancien Chef de la Surete Generale",
+        "summary": "Ancien directeur general de la Surete generale (2011 a 2023). S'est presente comme diplomate, negociateur d'otages et mediateur indispensable. De 2021 a 2025, le juge Tarek Bitar a demande au ministere de l'Interieur l'autorisation de poursuivre ou d'interroger Ibrahim. Les ministres Mohammad Fahmi, puis Bassam Mawlawi, ont refuse cette autorisation. Ce n'etait pas un mandat d'arret que le ministre de l'Interieur aurait refuse d'executer. Le 21 decembre 2026, Bitar a mis en accusation Ibrahim, a emis un mandat d'arret par contumace apres avoir rejete une excuse medicale, et l'enquete criminelle centrale l'a detenu au centre medical Clemenceau a Beyrouth. Aucune condamnation definitive.",
+        "quote": "Image de mediateur, mise en accusation du port",
         "sections": [
           {
-            "title": "AMBITIONS POLITIQUES",
+            "title": "AUTORISATION REFUSEE, PUIS MISE EN ACCUSATION",
             "content": [
-              "A utilisé son poste de sécurité comme tremplin pour ses ambitions politiques, essayant de se présenter comme une alternative chiite modérée.",
-              "A entravé l'enquête sur l'explosion du port en refusant de comparaître devant la justice, endommageant son image d'homme d'État."
+              "A partir de 2021, Bitar a demande au ministere de l'Interieur l'autorisation de poursuivre ou d'interroger Ibrahim. Le ministre de l'Interieur a refuse. Il n'y avait pas de mandat d'arret anterieur de Bitar bloque a la porte.",
+              "Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation Abbas Ibrahim, a rejete son excuse medicale et a ordonne son arrestation.",
+              "L'enquete criminelle centrale a detenu Ibrahim au centre medical Clemenceau a Beyrouth dans le cadre de la mise en accusation historique sur l'explosion du port."
             ]
           },
           {
-            "title": "DIPLOMATIE SÉCURITAIRE",
+            "title": "LE NEGOCIATEUR",
             "content": [
-              "A négocié avec succès des échanges de prisonniers avec des groupes armés, gagnant une légitimité internationale.",
-              "A fait face aux critiques pour la répression de son agence contre les militants et les dissidents syriens."
+              "Accuse d'avoir utilise des connexions diplomatiques pour se vendre comme indispensable a l'Occident tandis que la reddition de comptes stagnait chez lui.",
+              "Accuse d'avoir negocie des deals opaques sur des importations de petrole et des arrangements de securite.",
+              "Son mandat a consolide la Surete generale comme base de pouvoir politique, pas seulement comme agence administrative."
             ]
           }
         ]
       },
       "hassan-diab": {
         "name": "Hassan Diab",
-        "tag": "LE TECHNOCRATE NÉGLIGENT",
-        "stamp": "TECHNOCRATE NÉGLIGENT",
+        "tag": "TECHNOCRATE NEGLIGENT",
+        "stamp": "TECHNOCRATE NEGLIGENT",
         "role": "Ancien Premier Ministre",
-        "summary": "Le technocrate qui a présidé au défaut et à l'explosion. Diab prétendait lutter contre la corruption mais a fini par servir de bouclier à la classe dirigeante. Il est le premier Premier Ministre à être inculpé de négligence dans l'affaire du port, une accusation qu'il rejette comme politiquement motivée et ciblant la position sunnite.",
-        "quote": "Je ne connaissais pas le danger.",
+        "summary": "Premier ministre technocrate qui a preside le defaut et l'explosion du port. A affirme combattre la corruption et a fini comme bouclier de la classe dirigeante. Auparavant mis en cause pour negligence dans l'affaire du port, une charge qu'il a ecartee comme ciblage politique. Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation Hassan Diab et a emis un mandat d'arret par contumace alors que Diab se trouvait aux Etats-Unis. Aucune condamnation definitive.",
+        "quote": "A affirme ne pas connaitre le danger",
         "sections": [
           {
-            "title": "LE DÉFAUT",
+            "title": "LE DEFAUT",
             "content": [
-              "A supervisé le premier défaut souverain de l'histoire du Liban sans plan de secours, accélérant la chute libre de la monnaie.",
-              "Son gouvernement a été paralysé par les partis mêmes qui l'avaient nommé."
+              "A preside le premier defaut souverain de l'histoire libanaise sans plan de secours, accelerant la chute libre de la monnaie.",
+              "Son gouvernement a ete paralyse par les partis qui l'avaient nomme."
             ]
           },
           {
-            "title": "NÉGLIGENCE DU PORT",
+            "title": "MISE EN ACCUSATION DU PORT",
             "content": [
-              "A admis avoir eu connaissance du nitrate d'ammonium avant l'explosion mais a 'oublié' ou on lui a dit que c'était sûr.",
-              "A démissionné à la suite de l'explosion mais a continué en tant que Premier Ministre par intérim, ne faisant que peu pour résoudre la crise."
+              "A admis avoir connu le nitrate d'ammonium avant l'explosion, puis a dit l'avoir oublie ou qu'on lui avait dit que c'etait sans danger.",
+              "A demissionne apres l'explosion mais est reste Premier ministre interimaire.",
+              "Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation Hassan Diab et a emis un mandat d'arret par contumace alors qu'il se trouvait aux Etats-Unis."
             ]
           }
         ]
       },
       "rakan-nasreddine": {
         "name": "Rakan Nasreddine",
-        "tag": "LE BUREAUCRATE",
-        "stamp": "BUREAUCRATE",
-        "role": "Fonctionnaire",
-        "summary": "Une figure représentant la bureaucratie de niveau intermédiaire qui permet le dysfonctionnement du système. Souvent cité dans les propositions de composition gouvernementale ou les rôles administratifs, des figures comme lui représentent la 'façade technocratique' utilisée pour couvrir les quotas politiques.",
-        "quote": "Je ne fais que suivre les règlements.",
+        "tag": "MINISTRE DE LA SANTE PAR QUOTA",
+        "stamp": "MINISTRE PAR QUOTA",
+        "role": "Ministre de la Sante publique (Nomme en fevrier 2025)",
+        "summary": "Ministre de la Sante publique en exercice depuis le 8 fevrier 2025 dans le cabinet du Premier ministre Nawaf Salam. Medecin infectiologue a l'AUBMC, nomme par le Hezbollah au titre du quota ministeriel chiite. Il n'est pas un bureaucrate generique de niveau intermediaire. Il n'a aucune charge penale formelle ni sanction. L'enjeu de reddition de comptes est la capture par quota d'un ministere de vie ou de mort, plus les combats documentes de politique publique sur la gouvernance sanitaire.",
+        "quote": "Ministere de la Sante sous quota du Hezbollah",
         "sections": [
           {
-            "title": "L'ENGRENAGE DE LA MACHINE",
+            "title": "QUOTA DE CABINET DU HEZBOLLAH",
             "content": [
-              "Représente les milliers de fonctionnaires nommés par des quotas sectaires plutôt que par le mérite.",
-              "Fait partie de l'État administratif qui traite la corruption plutôt que de la prévenir."
+              "Nomme ministre de la Sante publique le 8 fevrier 2025. Il est le ministre de la Sante en exercice du Liban.",
+              "Nomme par le Hezbollah au titre du quota chiite du cabinet, medecin infectiologue a l'AUBMC.",
+              "Le ministere se trouve au centre de l'effondrement hospitalier public, des penuries de medicaments et des urgences sanitaires d'apres-guerre. La nomination par quota est le fait politique."
             ]
           },
           {
-            "title": "COMPLICITÉ SILENCIEUSE",
+            "title": "AUCUNE CHARGE, TOUJOURS RESPONSABLE",
             "content": [
-              "Opère en arrière-plan, s'assurant que les documents pour les accords corrompus sont techniquement corrects.",
-              "La banalité du mal sous forme administrative."
+              "Aucune charge penale formelle ni sanction n'est enregistree contre Rakan Nasreddine.",
+              "Les controverses de politique publique sur la performance du ministere de la Sante restent un scrutiny de gouvernance, pas une condamnation de corruption fabriquee.",
+              "Un titre de technocrate n'efface pas le quota partisan qui l'a place dans le fauteuil."
             ]
           }
         ]
       },
       "imad-ousman": {
-        "name": "Imad Ousman",
-        "tag": "LE CHEF DE SÉCURITÉ",
-        "stamp": "CHEF SÉCURITÉ",
-        "role": "Directeur Général des FSI",
-        "summary": "Le commandant des FSI accusé de bloquer l'exécution des mandats d'arrêt judiciaires contre les hauts responsables politiques et les banquiers. A joué un rôle clé dans la protection de Riad Salameh contre les poursuites, refusant les ordres judiciaires de perquisitionner les lieux où se trouvait le Gouverneur.",
-        "quote": "J'ai des ordres.",
+        "name": "Imad Othman (Ousman)",
+        "tag": "LE CHEF DE SECURITE",
+        "stamp": "CHEF SECURITE",
+        "role": "Ancien Directeur General des FSI (2017 a 2025)",
+        "summary": "Ancien directeur general des Forces de securite interieures. Orthographe anglaise standard: Imad Othman. Retraite en mars 2025. Accuse d'avoir refuse d'executer un mandat d'arret contre Riad Salameh et d'avoir physiquement bloque la Surete de l'Etat pour l'empecher d'entrer chez Salameh. Des critiques disent qu'il a transforme une force de police nationale en bouclier de l'elite. Aucune condamnation definitive.",
+        "quote": "La politique au-dessus des mandats judiciaires",
         "sections": [
           {
-            "title": "PROTÉGER SALAMEH",
+            "title": "BLOCAGE DE LA JUSTICE",
             "content": [
-              "A bloqué les forces de la Sècurite de l'État pour exécuter une citation à comparaître contre Riad Salameh, provoquant un affrontement entre les agences de sécurité.",
-              "Fait face à des poursuites pour rébellion contre la justice et obstruction à la justice."
+              "Accuse d'etre intervenu personnellement pour empecher l'arrestation du gouverneur de la Banque centrale, invoquant l'instabilite.",
+              "Poursuivi par la juge Ghada Aoun pour obstruction pretendue a la justice, puis protege par le Premier ministre. Aucune condamnation definitive."
             ]
           },
           {
-            "title": "FORCE POLITISÉE",
+            "title": "LOYAUTE SECTAIRE",
             "content": [
-              "A transformé les FSI en une forteresse protégeant la classe politique sunnite plutôt que d'appliquer la loi.",
-              "Impliqué dans des scandales de corruption au sein de l'institution concernant les promotions et les avantages."
+              "Des critiques disent que la loyaute au Courant du futur a souvent prime sur le devoir envers la justice.",
+              "Accuse d'avoir transforme les FSI en outil partisan dans les batailles politiques.",
+              "Retraite comme directeur general des FSI en mars 2025, apres avoir servi de 2017 a 2025."
             ]
           }
         ]
       },
       "jean-kahwaji": {
         "name": "Jean Kahwaji",
-        "tag": "LE GÉNÉRAL FORTUNÉ",
-        "stamp": "GÉNÉRAL FORTUNÉ",
-        "role": "Ancien Commandant de l'Armée",
-        "summary": "L'ancien commandant de l'armée inculpé pour enrichissement illicite. Les enquêteurs ont trouvé des millions de dollars sur ses comptes bancaires qui ne pouvaient être expliqués par son salaire officiel. Il symbolise la corruption qui a atteint même l'armée, l'institution la plus fiable du pays.",
-        "quote": "L'uniforme n'a pas protégé l'intégrité.",
+        "tag": "LE GENERAL FORTUNE",
+        "stamp": "GENERAL FORTUNE",
+        "role": "Ancien Commandant de l'Armee",
+        "summary": "Ancien commandant de l'armee mis en accusation pour enrichissement illicite pretendument apres que des enqueteurs ont signale des millions sur des comptes bancaires inexpliques par le salaire officiel. Cette affaire d'enrichissement illicite de 2020 a ensuite expire par prescription pour Kahwaji et quatre autres officiers retraites. Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation et detenu Jean Kahwaji dans l'enquete sur l'explosion du port de Beyrouth. Aucune condamnation definitive.",
+        "quote": "Uniforme, fortune, mise en accusation du port",
         "sections": [
           {
-            "title": "ENRICHISSEMENT ILLICITE",
+            "title": "L'AFFAIRE D'ENRICHISSEMENT ILLICITE A PRESCRIT",
             "content": [
-              "L'un des huit officiers retraités accusés d'avoir accumulé une vaste richesse par des moyens corrompus.",
-              "Aurait utilisé sa position pour obtenir des contrats et des faveurs pour ses associés."
+              "L'un des huit officiers retraites mis en cause pour avoir pretendument accumule une vaste fortune par des moyens corrompus.",
+              "Aurait utilise son poste pour obtenir des marches et des faveurs pour des associes.",
+              "Kahwaji et quatre autres officiers retraites ont ensuite echappe aux poursuites dans cette affaire d'enrichissement illicite de 2020 parce que le delai de prescription avait expire."
             ]
           },
           {
-            "title": "ÉROSION DE LA CONFIANCE",
+            "title": "MISE EN ACCUSATION DU PORT LE 21 DECEMBRE 2026",
             "content": [
-              "Son inculpation a ébranlé la confiance du public dans l'établissement militaire.",
-              "A prouvé que le 'virus de la corruption' avait profondément infecté le secteur de la sécurité."
+              "Le 21 decembre 2026, le juge Tarek Bitar a formellement mis en accusation et detenu Jean Kahwaji dans l'enquete sur l'explosion du port de Beyrouth.",
+              "L'affaire d'enrichissement prescrite n'a pas clos le dossier du port.",
+              "Aucune condamnation definitive. Detention et mise en accusation ne sont pas un verdict."
             ]
           }
         ]
@@ -2839,56 +2889,56 @@
         "name": "Abdel Rahman Mabsout",
         "tag": "LE TERRORISTE",
         "stamp": "TERRORISTE",
-        "role": "Agent de l'EI",
-        "summary": "Le terroriste loup solitaire qui a attaqué Tripoli en 2019. Ancien membre de l'EI arrêté puis relâché, son carnage a exposé les échecs des systèmes judiciaire et de réhabilitation. Il représente le retour de flamme violent des échecs sécuritaires de l'État.",
-        "quote": "Le système crée ses propres monstres.",
+        "role": "Agent de l'EI (Decede)",
+        "summary": "Agent de l'EI decede qui a attaque Tripoli le 3 juin 2019 et s'est fait exploser. Libere de la prison de Roumieh fin 2017, il a lance l'attaque environ 18 mois plus tard. Le carnage a expose les echecs de detention, de surveillance et de rehabilitation.",
+        "quote": "Le systeme a cree son propre monstre",
         "sections": [
           {
-            "title": "ÉCHEC SÉCURITAIRE",
+            "title": "ECHEC DE SECURITE",
             "content": [
-              "Libéré de prison malgré ses liens extrémistes connus, pour lancer une attaque meurtrière quelques mois plus tard.",
-              "Son cas a mis en lumière le manque de coordination et la porte tournante des prisons libanaises."
+              "Libere de la prison de Roumieh fin 2017 malgre des liens extremistes connus, puis a lance une attaque mortelle le 3 juin 2019, plus de 18 mois plus tard.",
+              "Son cas a mis en lumiere le manque de coordination et la porte tournante des prisons libanaises."
             ]
           },
           {
-            "title": "FIN VIOLENTE",
+            "title": "LA FIN VIOLENTE",
             "content": [
-              "A tué quatre membres des forces de sécurité avant de se faire exploser.",
-              "Un rappel sinistre de la radicalisation qui couve dans les périphéries négligées du pays."
+              "A tue quatre membres des forces de securite avant de se faire exploser le 3 juin 2019. Il est decede.",
+              "Un rappel sombre de la radicalisation dans les peripheries negligees et d'un Etat qui a libere un extremiste connu."
             ]
           }
         ]
       },
       "joker-chaos": {
-        "name": "Chaos Systémique",
+        "name": "Chaos Systemique",
         "tag": "LE VIDE",
         "stamp": "VIDE",
-        "role": "L'État de Décomposition",
-        "summary": "La carte maîtresse qui l'emporte sur tous les plans. Elle représente l'imprévisibilité de la vie dans un État failli : hyperinflation, coupures de courant soudaines, balles perdues et absence totale de filet de sécurité. C'est la réalité quotidienne du citoyen libanais.",
-        "quote": "Attendez-vous au pire, et cela vous surprendra encore.",
+        "role": "L'Etat de Decomposition",
+        "summary": "Le joker qui bat tous les plans. Il represente l'imprevisibilite de vivre dans un Etat failli: hyperinflation, coupures soudaines, balles perdues et absence totale de filet de securite. C'est la realite quotidienne du citoyen libanais.",
+        "quote": "Attendez-vous au pire",
         "sections": [
           {
             "title": "EFFONDREMENT TOTAL",
             "content": [
-              "L'effacement des économies, des espoirs et des avenirs.",
-              "La loi de la jungle remplaçant l'État de droit."
+              "L'effacement des epargnes, des espoirs et des avenirs.",
+              "La loi de la jungle remplacant l'Etat de droit."
             ]
           }
         ]
       },
       "joker-meddling": {
-        "name": "Ingérence Étrangère",
+        "name": "Ingerence Etrangere",
         "tag": "LE MARIONNETTISTE",
         "stamp": "MARIONNETTISTE",
-        "role": "Influence Extérieure",
-        "summary": "La main invisible qui déplace les cartes. Que ce soit de l'Ouest ou de l'Est, les puissances étrangères ont toujours traité le Liban comme un champ de bataille par procuration. Cette carte représente le fait que les véritables décideurs ne sont souvent même pas dans le jeu.",
-        "quote": "La souveraineté est un mythe.",
+        "role": "Influence Exterieure",
+        "summary": "La main invisible qui deplace les cartes. Qu'elles viennent de l'Ouest ou de l'Est, les puissances etrangeres ont toujours traite le Liban comme un champ de bataille par procuration. Cette carte represente le fait que les vrais decideurs ne sont souvent meme pas dans le jeu.",
+        "quote": "La souverainete traitee comme un mythe",
         "sections": [
           {
             "title": "GUERRES PAR PROCURATION",
             "content": [
-              "Décisions prises à Téhéran, Washington, Riyad ou Paris qui déterminent le sort de Beyrouth.",
-              "La malédiction éternelle d'être un petit pays dans un voisinage dangereux."
+              "Des decisions prises a Teheran, Washington, Riyad ou Paris qui determinent le sort de Beyrouth.",
+              "La malediction eternelle d'etre un petit pays dans un voisinage dangereux."
             ]
           }
         ]
