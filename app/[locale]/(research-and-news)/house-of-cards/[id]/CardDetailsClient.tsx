@@ -107,12 +107,11 @@ export default function CardDetailsClient({ params }: { params: Promise<{ id: st
                                 </p>
                             </div>
 
-                            {/* Quote */}
+                            {/* Tagline */}
                             <div className="dossier-header-text relative max-w-2xl">
-                                <span className="absolute -top-5 -left-4 font-bebas text-7xl text-white/5 z-0">"</span>
-                                <blockquote className="relative z-10 font-bebas text-2xl md:text-3xl text-white/90 uppercase leading-tight tracking-wide italic">
-                                    "{card.quote}"
-                                </blockquote>
+                                <p className="relative z-10 font-bebas text-2xl md:text-3xl text-white/90 uppercase leading-tight tracking-wide">
+                                    {card.quote}
+                                </p>
                             </div>
                         </div>
                     </div>
